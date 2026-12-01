@@ -7,7 +7,8 @@ on:
       - main
 
 jobs:
-  test:
+  verify:
+    name: Check & test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -16,12 +17,12 @@ jobs:
       - name: Set up Vite+
         uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          node-version: '24'
+          node-version: '26'
           cache: true
-          run-install: false
+          run-install: true
 
       - name: Generate Paraglide messages
-        run: vp exec paraglide-js compile --project ./project.inlang --outdir ./src/paraglide
+        run: vpx paraglide-js compile --project ./project.inlang --outdir ./src/paraglide
 
       - name: Check code
         run: vp check
@@ -29,5 +30,5 @@ jobs:
       - name: Install Playwright Browsers
         run: vp exec playwright install
 
-      - name: Test code
+      - name: Run tests
         run: vp test
