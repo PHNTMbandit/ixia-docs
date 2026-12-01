@@ -1,0 +1,428 @@
+---
+title: オートコンプリート
+description: 入力に合わせて一致する候補を表示するテキスト入力です。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/autocomplete
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-autocomplete--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Autocomplete } from 'ixia-ui-react/autocomplete'
+```
+
+## 使い方
+
+Autocomplete では任意のテキストを入力できます。既存の選択肢から選ぶ必要がある場合は [Combobox](/docs/components/combobox) を使用してください。
+
+```tsx preview
+<Autocomplete items={['デザイン', '開発', '調査']} openOnInputClick>
+  <div className="flex w-full max-w-[24rem] flex-col gap-xs">
+    <label htmlFor="autocomplete-tags">タグ</label>
+    <Autocomplete.InputGroup>
+      <Autocomplete.InputGroupInput
+        id="autocomplete-tags"
+        placeholder="タグを検索または入力"
+      />
+    </Autocomplete.InputGroup>
+  </div>
+  <Autocomplete.Content>
+    <Autocomplete.Empty>タグが見つかりません。</Autocomplete.Empty>
+    <Autocomplete.List>
+      <Autocomplete.Collection>
+        {(tag) => <Autocomplete.Item key={tag} value={tag}>{tag}</Autocomplete.Item>}
+      </Autocomplete.Collection>
+    </Autocomplete.List>
+  </Autocomplete.Content>
+</Autocomplete>
+```
+
+`Content` はポータル、位置調整、ポップアップ、共通の余白を提供します。`Empty` と `Status` は `List` と並べて `Content` の直下に配置します。リストはこれらのメッセージとは独立してスクロールします。
+
+## トリガー付き
+
+```tsx preview
+import { CaretDownIcon } from '@phosphor-icons/react';
+import { Button } from 'ixia-ui-react/button';
+
+<Autocomplete items={['デザイン', '開発', '調査']}>
+  <div className="flex w-full max-w-[24rem] flex-col gap-xs">
+    <label htmlFor="autocomplete-trigger-tags">タグを参照</label>
+    <Autocomplete.InputGroup variant="outline">
+      <Autocomplete.InputGroupInput id="autocomplete-trigger-tags"/>
+      <Autocomplete.InputGroupAddon>
+        <Autocomplete.Trigger
+          aria-label="タグを表示"
+          render={<Button variant="ghost" size="small" />}
+        >
+          <CaretDownIcon aria-hidden="true" />
+        </Autocomplete.Trigger>
+      </Autocomplete.InputGroupAddon>
+    </Autocomplete.InputGroup>
+  </div>
+  <Autocomplete.Content>
+    <Autocomplete.Empty>タグが見つかりません。</Autocomplete.Empty>
+    <Autocomplete.List>
+      <Autocomplete.Collection>
+        {(tag) => <Autocomplete.Item key={tag} value={tag}>{tag}</Autocomplete.Item>}
+      </Autocomplete.Collection>
+    </Autocomplete.List>
+  </Autocomplete.Content>
+</Autocomplete>
+```
+
+## オブジェクトの項目
+
+`{ value, label }` 形式のオブジェクトでは、照合と入力テキストに `label` を使用します。`Item.value` にはオブジェクト全体を渡してください。
+
+```tsx preview
+<Autocomplete
+  items={[
+    { value: 'docs', label: 'ドキュメント' },
+    { value: 'feature', label: '新機能' },
+    { value: 'fix', label: 'バグ修正' },
+  ]}
+  openOnInputClick
+>
+  <div className="flex w-full max-w-[24rem] flex-col gap-xs">
+    <label htmlFor="autocomplete-issue-type">課題の種類</label>
+    <Autocomplete.InputGroup variant="secondary">
+      <Autocomplete.InputGroupInput id="autocomplete-issue-type"/>
+    </Autocomplete.InputGroup>
+  </div>
+  <Autocomplete.Content>
+    <Autocomplete.Empty>課題の種類が見つかりません。</Autocomplete.Empty>
+    <Autocomplete.List>
+      <Autocomplete.Collection>
+        {(item) => <Autocomplete.Item key={item.value} value={item}>{item.label}</Autocomplete.Item>}
+      </Autocomplete.Collection>
+    </Autocomplete.List>
+  </Autocomplete.Content>
+</Autocomplete>
+```
+
+## インライン補完
+
+`mode="both"` では、矢印キーを押すとハイライトされた候補が入力欄に一時的にプレビューされ、Enter キーで確定できます。
+
+```tsx preview
+<Autocomplete items={['デザイン', '開発', '調査']} mode="both">
+  <div className="flex w-full max-w-[24rem] flex-col gap-xs">
+    <label htmlFor="autocomplete-inline-tags">タグを補完</label>
+    <Autocomplete.InputGroup>
+      <Autocomplete.InputGroupInput
+        id="autocomplete-inline-tags"
+        placeholder="タグを入力"
+      />
+    </Autocomplete.InputGroup>
+  </div>
+  <Autocomplete.Content>
+    <Autocomplete.Empty>タグが見つかりません。</Autocomplete.Empty>
+    <Autocomplete.List>
+      <Autocomplete.Collection>
+        {(tag) => <Autocomplete.Item key={tag} value={tag}>{tag}</Autocomplete.Item>}
+      </Autocomplete.Collection>
+    </Autocomplete.List>
+  </Autocomplete.Content>
+</Autocomplete>
+```
+
+## グループ化された項目
+
+`Group` と `GroupLabel` で関連する候補をグループ化します。外側の `Collection` は絞り込まれたグループを表示し、各グループ内の `Collection` は一致する候補を表示します。型付きの項目では、`itemToStringValue` などのルートのコールバックは、グループ化されたリストでも個々の項目の型を推論します。
+
+```tsx preview
+export const groupedTags = [
+  {
+    value: '種類',
+    items: [
+      { id: 'feature', label: '機能' },
+      { id: 'fix', label: '修正' },
+      { id: 'docs', label: 'ドキュメント' },
+    ],
+  },
+  {
+    value: 'コンポーネント',
+    items: [
+      { id: 'accordion', label: 'コンポーネント: アコーディオン' },
+      { id: 'alert-dialog', label: 'コンポーネント: アラートダイアログ' },
+      { id: 'autocomplete', label: 'コンポーネント: オートコンプリート' },
+    ],
+  },
+];
+
+<Autocomplete
+  itemToStringValue={(tag) => tag.label}
+  items={groupedTags}
+  mode="both"
+  openOnInputClick
+>
+  <div className="flex w-full max-w-[24rem] flex-col gap-xs">
+    <label htmlFor="autocomplete-grouped-tags">グループ化されたタグを検索</label>
+    <Autocomplete.InputGroup>
+      <Autocomplete.InputGroupInput
+        id="autocomplete-grouped-tags"
+        placeholder="タグまたはコンポーネントを検索"
+      />
+    </Autocomplete.InputGroup>
+  </div>
+  <Autocomplete.Content>
+    <Autocomplete.Empty>一致する項目が見つかりません。</Autocomplete.Empty>
+    <Autocomplete.List>
+      <Autocomplete.Collection>
+        {(group) => (
+          <Autocomplete.Group key={group.value} items={group.items}>
+            <Autocomplete.GroupLabel>{group.value}</Autocomplete.GroupLabel>
+            <Autocomplete.Collection>
+              {(tag) => (
+                <Autocomplete.Item key={tag.id} value={tag}>
+                  {tag.label}
+                </Autocomplete.Item>
+              )}
+            </Autocomplete.Collection>
+          </Autocomplete.Group>
+        )}
+      </Autocomplete.Collection>
+    </Autocomplete.List>
+  </Autocomplete.Content>
+</Autocomplete>
+```
+
+## 非同期
+
+候補を状態に読み込み、非同期関数ではなく結果の配列を `items` に渡します。検索側ですでに結果を絞り込んでいる場合は `filter={null}` を設定します。映画のオブジェクトは表示と入力テキストに `label` を使用します。
+
+このデモは短い遅延でリクエストをシミュレートします。映画のタイトルまたは公開年で検索するか、`will_error` と入力してエラー状態を確認できます。
+
+```tsx preview
+<AsyncMovieAutocomplete locale="ja" />
+```
+
+以下は同じ検索パターンの例です。`searchMovies` を実際のリクエストに置き換えてください。クリーンアップにより、古い検索やアンマウントされたコンポーネントへの応答は無視されます。
+
+```tsx
+import { MagnifyingGlassIcon, SpinnerGapIcon } from '@phosphor-icons/react'
+import { Autocomplete } from 'ixia-ui-react/autocomplete'
+import { useEffect, useState } from 'react'
+
+interface Movie {
+  id: string
+  label: string
+  year: number
+}
+
+const movies: Movie[] = [
+  { id: '1', label: 'The Shawshank Redemption', year: 1994 },
+  { id: '2', label: 'The Godfather', year: 1972 },
+  { id: '3', label: 'The Dark Knight', year: 2008 },
+  { id: '4', label: 'Pulp Fiction', year: 1994 },
+  { id: '5', label: 'Fight Club', year: 1999 },
+  { id: '6', label: 'Inception', year: 2010 },
+  { id: '7', label: 'The Matrix', year: 1999 },
+  { id: '8', label: 'Interstellar', year: 2014 },
+  { id: '9', label: 'Parasite', year: 2019 },
+  { id: '10', label: 'Whiplash', year: 2014 },
+]
+
+async function searchMovies(query: string): Promise<{ movies: Movie[]; error?: string }> {
+  await new Promise<void>((resolve) => {
+    setTimeout(resolve, 400)
+  })
+
+  if (query.trim() === 'will_error') {
+    return { error: '映画の取得に失敗しました。もう一度お試しください。', movies: [] }
+  }
+
+  const search = query.trim().toLowerCase()
+  return {
+    movies: movies.filter(
+      (movie) => movie.label.toLowerCase().includes(search) 
+      || String(movie.year).includes(search),
+    ),
+  }
+}
+
+export function AsyncMovieAutocomplete() {
+  const [searchValue, setSearchValue] = useState(''),
+    [searchResults, setSearchResults] = useState<Movie[]>([]),
+    [error, setError] = useState<string>(),
+    [isLoading, setIsLoading] = useState(false),
+    hasQuery = searchValue.trim().length > 0
+
+  useEffect(() => {
+    if (!hasQuery) {
+      return undefined
+    }
+
+    let cancelled = false
+    void searchMovies(searchValue).then((result) => {
+      if (!cancelled) {
+        setSearchResults(result.movies)
+        setError(result.error)
+        setIsLoading(false)
+      }
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [hasQuery, searchValue])
+
+  function handleValueChange(value: string) {
+    if (value === searchValue) {
+      return
+    }
+    setSearchValue(value)
+    setSearchResults([])
+    setError(undefined)
+    setIsLoading(value.trim().length > 0)
+  }
+
+  function getStatus() {
+    if (isLoading) {
+      return '検索中...'
+    }
+    if (error) {
+      return error
+    }
+    if (!hasQuery) {
+      return '入力して映画を検索してください。'
+    }
+    if (searchResults.length === 1) {
+      return '1 件見つかりました'
+    }
+    return `${searchResults.length} 件見つかりました`
+  }
+
+  return (
+    <Autocomplete
+      filter={null}
+      itemToStringValue={(movie) => movie.label}
+      items={searchResults}
+      onValueChange={handleValueChange}
+      openOnInputClick
+      value={searchValue}
+    >
+      <div className="flex w-full max-w-[24rem] flex-col gap-xs">
+        <label htmlFor="autocomplete-async-movies">映画を検索</label>
+        <Autocomplete.InputGroup>
+          <Autocomplete.InputGroupInput
+            id="autocomplete-async-movies"
+            placeholder="タイトルまたは公開年で検索"
+          />
+          <Autocomplete.InputGroupAddon>
+            <MagnifyingGlassIcon aria-hidden="true" />
+          </Autocomplete.InputGroupAddon>
+        </Autocomplete.InputGroup>
+      </div>
+      <Autocomplete.Content>
+        {hasQuery && !isLoading && !error && (
+          <Autocomplete.Empty>一致する映画が見つかりません。</Autocomplete.Empty>
+        )}
+        <Autocomplete.Status>
+          {isLoading && <SpinnerGapIcon aria-hidden="true" className="size-xs animate-spin" />}
+          {getStatus()}
+        </Autocomplete.Status>
+        <Autocomplete.List>
+          <Autocomplete.Collection>
+            {(movie: Movie) => (
+              <Autocomplete.Item key={movie.id} value={movie}>
+                <span className="flex w-full items-center justify-between gap-sm">
+                  <span>{movie.label}</span>
+                  <span className="text-on-surface-variant">{movie.year}</span>
+                </span>
+              </Autocomplete.Item>
+            )}
+          </Autocomplete.Collection>
+        </Autocomplete.List>
+      </Autocomplete.Content>
+    </Autocomplete>
+  )
+}
+```
+
+## API リファレンス
+
+Autocomplete は [Base UI Autocomplete](https://base-ui.com/react/components/autocomplete) をラップしています。入力欄には表示される `label` または `aria-label` で名前を付けてください。プレースホルダーはアクセシブルな名前にはなりません。
+
+### Autocomplete
+
+ルートの `value` と `onValueChange` で選択状態ではなく入力テキストを制御します。`Collection` は絞り込まれた項目を表示します。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `items` | `AutocompleteProps['items']` | - | 候補を配列または `items` を含むグループとして指定します。 |
+| `defaultValue` | `AutocompleteProps['defaultValue']` | - | 非制御モードの初期入力テキストです。 |
+| `value` | `AutocompleteProps['value']` | - | 制御される入力テキストです。 |
+| `onValueChange` | `AutocompleteProps['onValueChange']` | - | 入力テキストと、項目の確定を含むイベントの詳細を受け取ります。 |
+| `name` | `string` | - | フォーム送信時に使用するフィールド名です。 |
+| `mode` | `'list'` \| `'both'` \| `'inline'` \| `'none'` | `'list'` | 絞り込みとインライン補完を制御します。 |
+| `autoHighlight` | `boolean` \| `'always'` | `false` | 入力中、または開いている間常に最初の一致をハイライトします。 |
+| `highlightItemOnHover` | `boolean` | `true` | ポインターを重ねた候補をハイライトします。 |
+| `keepHighlight` | `boolean` | `false` | ポインターがリストから離れてもハイライトを維持します。 |
+| `openOnInputClick` | `boolean` | `false` | 入力欄をクリックすると候補を開きます。 |
+| `grid` | `boolean` | `false` | 候補のグリッドナビゲーションを有効にします。 |
+| `disabled` | `boolean` | `false` | 入力とポップアップの操作を無効にします。 |
+| `defaultOpen` | `boolean` | `false` | 初期状態で候補を開きます。 |
+| `open` | `boolean` | - | ポップアップの表示を制御します。 |
+| `onOpenChange` | `AutocompleteProps['onOpenChange']` | - | ポップアップの表示状態とイベントの詳細を受け取ります。 |
+| `itemToStringValue` | `AutocompleteProps['itemToStringValue']` | - | カスタムオブジェクトの項目を入力テキストに変換します。 |
+| `filter` | `AutocompleteProps['filter']` | 組み込みの照合 | 項目が外部ですでに絞り込まれている場合は `null` を指定します。 |
+| `limit` | `number` | `-1` | 表示する結果の最大数です。`-1` は無制限を意味します。 |
+
+### Autocomplete.InputGroup
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `variant` | `'primary'` \| `'secondary'` \| `'outline'` \| `'ghost'` | `'primary'` | 入力コンテナーの外観です。 |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | 入力コンテナーのサイズです。 |
+| `children` | `React.ReactNode` | - | 入力欄と、必要に応じてアドオンまたはトリガーを配置します。 |
+
+### Autocomplete.InputGroupInput
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `id` | `string` | - | 入力欄と表示されるラベルを関連付けます。 |
+| `aria-label` | `string` | - | 表示されるラベルがない場合に入力欄の名前を指定します。 |
+| `placeholder` | `string` | - | 入力欄が空の場合に表示する任意のヒントです。 |
+
+### Autocomplete.Content
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `sideOffset` | `number` | `12` | 入力欄とポップアップの間隔をピクセル単位で指定します。 |
+| `children` | `React.ReactNode` | - | リストと、必要に応じて空状態やステータスのメッセージを配置します。 |
+
+### Autocomplete.List
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `children` | `AutocompleteListProps['children']` | - | スクロール可能なリスト内の項目、コレクション、またはグループです。 |
+| `className` | `string` | - | リストに追加するクラスです。 |
+
+### Autocomplete.Collection
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `children` | `AutocompleteCollectionProps['children']` | - | 絞り込まれた各項目に対して呼び出されるレンダー関数です。 |
+
+### Autocomplete.Item
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `value` | `AutocompleteItemProps['value']` | - | 項目が表す候補です。 |
+| `disabled` | `boolean` | `false` | この候補を確定できないようにします。 |
+
+### Autocomplete.GridContent
+
+`GridContent` とともにルートで `grid` を使用します。検索入力、空状態、および `Row` と `GridItem` の子要素用のリストが含まれるため、別の `List` を追加しないでください。`GridContent` の検索入力には個別のラベル用プロパティはありません。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `emptyText` | `string` | - | グリッドの候補に一致するものがない場合に表示するメッセージです。 |
+| `placeholder` | `string` | `'Search…'` | 検索入力のプレースホルダーとポップアップのラベルです。 |
+| `variant` | `'primary'` \| `'secondary'` \| `'outline'` \| `'ghost'` | `'primary'` | 検索入力コンテナーの外観です。 |
+| `sideOffset` | `number` | `4` | トリガーとポップアップの間隔をピクセル単位で指定します。 |
+
+`Trigger` は `render` を含む [Base UI Trigger のプロパティ](https://base-ui.com/react/components/autocomplete#trigger)を受け取ります。`Empty` は結果がない場合のメッセージを表示し、`Status` は更新を通知します。`Group` と `GroupLabel` は関連する候補にラベルを付けます。

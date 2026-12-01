@@ -1,0 +1,71 @@
+---
+title: Calendar
+description: Lets users view and select dates from a monthly grid.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/calendar
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-calendar--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Calendar } from 'ixia-ui-react/calendar'
+```
+
+`@daypicker/react` is an optional peer dependency of Ixia UI; install it to use this subpath. The subpath also imports DayPicker's stylesheet.
+
+## Usage
+
+```tsx preview
+<Calendar>
+  <Calendar.Panel>
+    <Calendar.Picker />
+  </Calendar.Panel>
+</Calendar>
+```
+
+The default mode is single-date selection. Use the arrow keys to move through days and Enter or Space to select; the default day labels include the date and selection context.
+
+## Range
+
+```tsx preview
+<Calendar>
+  <Calendar.Panel variant="outline">
+    <Calendar.Picker mode="range" numberOfMonths={2} />
+  </Calendar.Panel>
+</Calendar>
+```
+
+## API Reference
+
+`Calendar.Picker` accepts DayPicker's `PropsBase` options; see the [DayPicker API](https://daypicker.dev/api/interfaces/PropsBase) for localization, navigation, and modifier options.
+
+| Part | Description |
+| --- | --- |
+| `Calendar` | Provides selection state shared by its descendants. |
+| `Calendar.Panel` | Visual panel around the picker; accepts div props and `variant`. |
+| `Calendar.Picker` | DayPicker calendar; accepts DayPicker props plus the selection props below. |
+| `Calendar.Header` | Optional div wrapper for summary or custom header content. |
+| `Calendar.Summary` | Shows today's date and the current single date or completed range, formatted with `en-US`. |
+| `Calendar.Footer` | Optional div wrapper for actions below the calendar. |
+| `Calendar.Chevron` | Default DayPicker chevron component; receives the DayPicker orientation. |
+| `Calendar.DayButton` | Default DayPicker day button; receives `DayButton` props. |
+| `Calendar.Dropdown` | Default DayPicker month/year dropdown; receives dropdown props and optional children. |
+| `Calendar.NextMonthButton` | Default DayPicker next-month button. |
+| `Calendar.PreviousMonthButton` | Default DayPicker previous-month button. |
+
+| Part / prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `Calendar.defaultState` | `{ selectedDates: Date \| Date[] \| DateRange \| undefined }` | `{ selectedDates: undefined }` | Initializes the selection shared with the picker. |
+| `Calendar.Panel.variant` | `'elevated'` \| `'ghost'` \| `'outline'` | `'elevated'` | Sets the panel treatment. |
+| `Calendar.Picker.mode` | `'single'` \| `'multiple'` \| `'range'` | `'single'` | Selects one date, multiple dates, or a date range. |
+| `Calendar.Picker.selected` | `Date \| Date[] \| DateRange` | - | Controls the selection; otherwise the picker uses `Calendar` state. |
+| `Calendar.Picker.onSelect` | `(date: Date \| Date[] \| DateRange \| undefined) => void` | - | Runs after selection and receives the new value. |
+| `Calendar.Picker.defaultMonth` | `Date` | Current month | Sets the initial displayed month. |
+| `Calendar.Picker.numberOfMonths` | `number` | `1` | Sets how many months to display. |
+| `Calendar.Picker.disabled` | `Matcher \| Matcher[]` | - | Prevents selection of dates matching the supplied DayPicker matcher. |
+| `Calendar.Picker.showOutsideDays` | `boolean` | `false` | Shows days from adjacent months in the grid. |
+| `Calendar.Picker.fixedWeeks` | `boolean` | `false` | Makes each month grid use six weeks. |
+| `Calendar.Picker.captionLayout` | `'label'` \| `'dropdown'` \| `'dropdown-months'` \| `'dropdown-years'` | `'label'` | Chooses the month and year caption controls. |
+
+`DateRange` is DayPicker's `{ from: Date | undefined; to?: Date | undefined }` shape. `Calendar.Panel`, `Header`, `Summary`, and `Footer` accept native div attributes; navigation parts inherit their DayPicker component props.

@@ -1,0 +1,57 @@
+---
+title: スクロールエリア
+description: カスタムスタイルのスクロールバーを備えたスクロール可能なコンテナーです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/scroll-area
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-scroll-area--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { ScrollArea } from 'ixia-ui-react/scroll-area'
+```
+
+## 使い方
+
+```tsx preview
+<ScrollArea className="h-36 w-72">
+  <div className="space-y-sm">
+    <p>周囲のレイアウトに合わせて、このパネルの高さを適切に保ちます。</p>
+    <p>追加のコンテンツはビューポート内をスクロールして参照できます。</p>
+    <p>ビューポートはキーボードでフォーカスでき、ブラウザー標準のスクロール動作を使います。</p>
+  </div>
+</ScrollArea>
+```
+
+オーバーフローをスクロール可能にするには、高さまたは幅を制限します。内部ビューポートはキーボードでフォーカスできます。
+
+## 水平方向
+
+```tsx preview
+<div className="h-24 w-72">
+  <ScrollArea orientation="horizontal">
+    <div className="flex h-full gap-sm">
+      <div className="flex w-36 shrink-0 items-center justify-center rounded-lg bg-surface p-sm">
+        概要
+      </div>
+      <div className="flex w-36 shrink-0 items-center justify-center rounded-lg bg-surface p-sm">
+        アクティビティ
+      </div>
+      <div className="flex w-36 shrink-0 items-center justify-center rounded-lg bg-surface p-sm">
+        設定
+      </div>
+    </div>
+  </ScrollArea>
+</div>
+```
+
+## API リファレンス
+
+`ScrollArea` は [Base UI Scroll Area](https://base-ui.com/react/components/scroll-area) をラップしています。その他のルートプロパティは Base UI から継承されます。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal'` \| `'vertical'` | `'vertical'` | スクロール軸とスクロールバーの向きを設定します。 |
+| `variant` | `'default'` \| `'ghost'` \| `'outline'` | `'default'` | コンテナーの表面と枠線のスタイルを設定します。 |
+| `className` | `string` | - | CSS クラスを追加します。オーバーフローを有効にするにはサイズを制限します。 |

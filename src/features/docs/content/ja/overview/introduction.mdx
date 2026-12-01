@@ -1,0 +1,119 @@
+---
+title: はじめる
+description: Ixia UI は、組み合わせ可能なプリミティブ、Tailwind CSS によるスタイリング、アクセシブルな操作パターンで洗練されたプロダクト UI を構築するための React コンポーネントライブラリです。
+order: 1
+category: Overview
+---
+
+import { createElement } from 'react'
+import { HighlightedCode } from './src/features/docs/components/highlighted-code'
+
+<Preview>
+  <Button tone="brand">はじめる</Button>
+  <Button tone="accent" variant="soft">コンポーネントを見る</Button>
+  <Button tone="neutral" variant="outline">GitHub で見る</Button>
+</Preview>
+
+## Ixia UI を選ぶ理由
+
+- **標準でアクセシブル** — コンポーネントは [Base UI](https://base-ui.com) のプリミティブ上に構築されているため、フォーカス管理、キーボード操作、ARIA セマンティクスが組み込まれています。
+- **Tailwind CSS 4 によるスタイリング** — すべてのコンポーネントはセマンティックなデザイントークンでスタイリングされており、同じトークンを独自のマークアップでも使えます。
+- **テーマ対応** — 6 種類の組み込みカラーパレットとライト／ダークのカラースキームを備え、属性ひとつで実行時に切り替えられます。
+- **TypeScript ファースト** — コンポーネント、フック、ユーティリティには型定義が含まれています。
+- **組み合わせ可能** — `CodeBlock`、`Sidebar`、`Dialog` などの複雑なコンポーネントは複合コンポーネントなので、各パーツのレイアウトを自由に制御できます。
+
+## クイックスタート
+
+1. パッケージと React のピア依存関係をインストールします。
+
+export const snippet1Code = `pnpm add ixia-ui-react react react-dom`
+
+export const snippet1Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'getting-started-1.bash',
+    code: snippet1Code,
+    content: createElement(HighlightedCode, { language: 'bash', code: snippet1Code }),
+  },
+]
+
+<CodeBlock items={snippet1Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+2. アプリのメイン CSS ファイルでスタイルシートをインポートします。Tailwind CSS が含まれているため、Tailwind を別途インポートする必要はありません。
+
+export const snippet2Code = `@import 'ixia-ui-react/styles';`
+
+export const snippet2Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'getting-started-2.css',
+    code: snippet2Code,
+    content: createElement(HighlightedCode, { language: 'css', code: snippet2Code }),
+  },
+]
+
+<CodeBlock items={snippet2Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+3. コンポーネントをインポートして使います。
+
+export const snippet3Code = [
+  "import { Button } from 'ixia-ui-react/button'",
+  '',
+  'export function Example() {',
+  '  return <Button>Continue</Button>',
+  '}',
+].join('\n')
+
+export const snippet3Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'getting-started-3.tsx',
+    code: snippet3Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet3Code }),
+  },
+]
+
+<CodeBlock items={snippet3Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+パッケージマネージャーごとのコマンド、パレットのインポート、フレームワークの設定については [インストール](/docs/overview/quick-start) を参照してください。
+
+## 全体の構成
+
+Ixia UI はレイヤーで構成されています。このセクションの各ガイドがそれぞれのレイヤーを扱います。
+
+| レイヤー       | 制御する内容                             | ガイド                                 |
+| -------------- | ---------------------------------------- | -------------------------------------- |
+| トークン       | カラートーン、サーフェス、余白、角丸、影 | [基礎](/docs/overview/design-principles)              |
+| カラースキーム | ライト、ダーク、システムの外観           | [ダークテーマ](/docs/styling/dark-mode)       |
+| パレット       | ブランドカラーとアクセントカラー         | [カラーパレット](/docs/styling/colors) |
+| 文字           | フォント、可変サイズ、テキストスタイル   | [タイポグラフィ](/docs/styling/typography)     |
+| アイコン       | コンポーネント内で使われるアイコン       | [アイコン](/docs/styling/iconography)          |
+
+コンポーネントはこれらすべてを CSS 変数から読み取るため、パレットやカラースキームを変更するだけで、コンポーネントのコードに触れずにインターフェース全体のスタイルが変わります。
+
+## 次のステップ
+
+- 使用例と API の詳細は [コンポーネント](/docs/components) を参照してください。
+- ヘッダーのパレット、テーマ、言語セレクターを試して、このサイト上で Ixia UI のテーマをプレビューしてみましょう。
+- 問題の報告やコントリビュートは [GitHub](https://github.com/PHNTMbandit/ixia-ui-react) で受け付けています。

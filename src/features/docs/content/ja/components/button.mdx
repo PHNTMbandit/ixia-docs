@@ -1,0 +1,166 @@
+---
+title: ボタン
+description: アクションを実行するか、フォームを送信します。バリアントとトーンを使って、アクションの重要度やリスクを伝えます。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/button
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-button--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Button } from 'ixia-ui-react/button';
+```
+
+## 使い方
+
+テキストラベルを付けて `Button` をレンダーし、アクションを作成します。
+
+```tsx preview
+<Button>はじめる</Button>
+```
+
+## バリアント
+
+`Button` の `variant` プロパティで、塗りつぶしの `fill` からテキストのみの `link` まで、視覚的な強調度を変更します。
+
+```tsx preview
+<Button variant="fill">塗りつぶし</Button>
+<Button variant="secondary">セカンダリ</Button>
+<Button variant="outline">アウトライン</Button>
+<Button variant="ghost">ゴースト</Button>
+<Button variant="elevated">浮き出し</Button>
+<Button variant="link">リンク</Button>
+```
+
+## トーン
+
+`Button` の `tone` プロパティでセマンティックカラーを設定します。破壊的なアクションには `error` などを使います。
+
+```tsx preview
+<Button tone="brand">ブランド</Button>
+<Button tone="accent">アクセント</Button>
+<Button tone="neutral">ニュートラル</Button>
+<Button tone="info">情報</Button>
+<Button tone="success">成功</Button>
+<Button tone="warning">警告</Button>
+<Button tone="error">エラー</Button>
+```
+
+## バリアントとトーン
+
+`Button` の `variant` と `tone` プロパティを組み合わせて、アクションの重要度とリスクに合わせます。
+
+```tsx preview
+<Button variant="fill" tone="error">削除</Button>
+<Button variant="secondary" tone="error">削除</Button>
+<Button variant="outline" tone="error">削除</Button>
+<Button variant="ghost" tone="error">削除</Button>
+<Button variant="link" tone="error">削除</Button>
+```
+
+## サイズ
+
+`Button` の `size` プロパティで、高さ、余白、テキスト、アイコンの大きさを調整します。
+
+```tsx preview
+<Button size="extraSmall">極小</Button>
+<Button size="small">小</Button>
+<Button size="medium">中</Button>
+<Button size="large">大</Button>
+```
+
+## アイコン
+
+`Button` の中でラベルの前後にアイコンを配置します。アイコンはボタンの `size` に合わせて調整されます。
+
+```tsx preview
+import { ArrowRightIcon, PlusIcon } from '@phosphor-icons/react';
+
+<Button><PlusIcon /> 新規プロジェクト</Button>
+<Button variant="outline" tone="neutral">続ける <ArrowRightIcon /></Button>
+```
+
+## アイコンのみ
+
+`Button` の子要素をアイコン 1 つだけにすると、`size` プロパティに合わせた正方形のボタンになります。
+
+```tsx preview
+import { PlusIcon } from '@phosphor-icons/react';
+
+<Button size="extraSmall"><PlusIcon /></Button>
+<Button size="small"><PlusIcon /></Button>
+<Button size="medium"><PlusIcon /></Button>
+<Button size="large"><PlusIcon /></Button>
+```
+
+## 読み込み中
+
+処理中は `Button` に `disabled` プロパティを設定し、回転するアイコンを追加します。`focusableWhenDisabled` を追加すると、タブ順序にボタンを残せます。
+
+```tsx preview
+import { CircleNotchIcon } from '@phosphor-icons/react';
+
+<Button disabled focusableWhenDisabled><CircleNotchIcon className="animate-spin" /> 保存中...</Button>
+```
+
+## 無効状態
+
+`Button` の `disabled` プロパティで操作を無効にし、薄く表示します。
+
+```tsx preview
+<Button disabled>続ける</Button>
+<Button variant="outline" tone="neutral" disabled>キャンセル</Button>
+```
+
+## 全幅
+
+`Button` に `w-full` クラスを追加して、コンテナの幅いっぱいに広げます。
+
+```tsx preview
+<Button className="w-full">サインイン</Button>
+```
+
+## リンク
+
+`Button` の `render` プロパティでアンカー要素をレンダーします。要素が `<button>` ではなくなるため、`nativeButton` を `false` に設定します。
+
+```tsx preview
+import { ArrowSquareOutIcon } from '@phosphor-icons/react';
+
+<Button render={<a href="https://base-ui.com" target="_blank" rel="noreferrer" />} nativeButton={false}>
+  Base UI <ArrowSquareOutIcon />
+</Button>
+```
+
+## グループ化
+
+関連するボタンを [Button Group](/docs/components/button-group) の中に配置して、1 つのコントロールにまとめます。各 `Button` は独自の `variant`、`tone`、`size` を保持します。
+
+```tsx preview
+import { ButtonGroup } from 'ixia-ui-react/button-group';
+
+<ButtonGroup>
+  <Button variant="secondary" tone="neutral">日</Button>
+  <Button variant="secondary" tone="neutral">週</Button>
+  <Button variant="secondary" tone="neutral">月</Button>
+</ButtonGroup>
+```
+
+## API リファレンス
+
+Button は [Base UI Button](https://base-ui.com/react/components/button) をラップし、そのプロパティとネイティブのボタン属性を受け取ります。エクスポートされるプロパティ型は `ButtonExtendedProps` です。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `variant` | `'elevated'` \| `'fill'` \| `'ghost'` \| `'link'` \| `'outline'` \| `'secondary'` | `'fill'` | ボタンの視覚的なスタイルです。 |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | ボタンのセマンティックカラーです。 |
+| `size` | `'extraSmall'` \| `'small'` \| `'medium'` \| `'large'` | `'medium'` | ボタンとアイコンのサイズを設定します。 |
+| `disabled` | `boolean` | `false` | ボタンの操作を無効にし、無効状態のスタイルを適用します。 |
+| `focusableWhenDisabled` | `boolean` | `false` | 無効状態でもキーボードでフォーカスできるようにします。 |
+| `type` | `'button'` \| `'submit'` \| `'reset'` | `'button'` | ネイティブのフォーム動作を設定します。 |
+| `children` | `React.ReactNode` | - | ボタンのラベルと任意のアイコンです。 |
+| `onClick` | マウスイベントハンドラー | - | ボタンが操作されたときに呼び出されます。 |
+| `className` | `string` | - | ボタンに CSS クラスを追加します。 |
+| `render` | React 要素またはレンダー関数 | - | レンダーする要素を置き換えるか、別のコンポーネントと組み合わせます。 |
+| `nativeButton` | `boolean` | `true` | `render` がボタン以外の要素を生成する場合は `false` に設定します。 |

@@ -1,0 +1,158 @@
+---
+title: アバター
+description: 画像を表示し、利用できない場合はイニシャルやアイコンに切り替えます。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/avatar
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-avatar--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Avatar } from 'ixia-ui-react/avatar'
+```
+
+## 使い方
+
+`Avatar.Image` の `src` にユーザー画像の URL を指定し、画像がない場合や読み込みに失敗した場合に備えて `Avatar.Fallback` 内にイニシャルを配置します。
+
+```tsx preview
+<Avatar>
+  <Avatar.Image src="https://github.com/PHNTMbandit.png" alt="PHNTMbandit" />
+  <Avatar.Fallback>PB</Avatar.Fallback>
+</Avatar>
+```
+
+## サイズ
+
+`Avatar` の `size` プロパティで、アバターの大きさ、フォールバックテキスト、バッジのサイズを設定します。
+
+```tsx preview
+<Avatar size="small"><Avatar.Fallback>AL</Avatar.Fallback></Avatar>
+<Avatar size="medium"><Avatar.Fallback>AL</Avatar.Fallback></Avatar>
+<Avatar size="large"><Avatar.Fallback>AL</Avatar.Fallback></Avatar>
+```
+
+## アイコンのフォールバック
+
+`Avatar.Fallback` 内にアイコンを配置すると、画像が利用できない場合にイニシャルの代わりに表示できます。
+
+```tsx preview
+import { UserIcon } from '@phosphor-icons/react';
+
+<Avatar>
+  <Avatar.Fallback>
+    <UserIcon />
+  </Avatar.Fallback>
+</Avatar>
+```
+
+## ステータスバッジ
+
+`Avatar.Badge` の `tone` プロパティで、バッジの色を設定します。
+
+```tsx preview
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="brand" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="accent" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="neutral" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="error" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="info" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="success" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="warning" />
+</Avatar>
+```
+
+## アイコン付きバッジ
+
+`Avatar.Badge` 内にアイコンを配置すると、単純なステータスドットの代わりに表示できます。
+
+```tsx preview
+import { WarningIcon } from '@phosphor-icons/react';
+
+<Avatar>
+  <Avatar.Fallback>JK</Avatar.Fallback>
+  <Avatar.Badge tone="warning">
+    <WarningIcon />
+  </Avatar.Badge>
+</Avatar>
+```
+
+## バッジの位置
+
+`Avatar.Badge` の `position` プロパティで、アバターのどの角にバッジを表示するかを指定します。
+
+```tsx preview
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge position="topLeft" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge position="topRight" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge position="bottomLeft" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge position="bottomRight" />
+</Avatar>
+```
+
+## API リファレンス
+
+Avatar は [Base UI Avatar](https://base-ui.com/react/components/avatar) をラップしています。バッジは Ixia 独自の機能で、周囲のアバターに合わせてサイズが決まります。
+
+### Avatar
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | アバター、フォールバックテキスト、バッジのサイズを設定します。 |
+| `children` | `React.ReactNode` | - | 画像、フォールバック、任意のバッジです。 |
+
+### Avatar.Image
+
+画像は表示前にプリロードされます。読み込み中は Ixia がスケルトンを表示します。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `src` | `string` | - | 画像 URL です。 |
+| `alt` | `string` | - | 画像の代替テキストです。 |
+
+### Avatar.Fallback
+
+`Avatar.Fallback` の `delay` プロパティで表示までの待機時間を設定すると、画像の読み込み中にイニシャルが一瞬表示されるのを防げます。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `delay` | `number` | `0` | フォールバックを表示するまで待機する時間をミリ秒で指定します。 |
+| `children` | `React.ReactNode` | - | 画像が利用できない場合に表示するイニシャルまたはアイコンです。 |
+
+### Avatar.Badge
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'success'` | バッジのセマンティックカラーです。 |
+| `position` | `'topLeft'` \| `'topRight'` \| `'bottomLeft'` \| `'bottomRight'` | `'bottomRight'` | バッジを配置する角です。 |
+| `children` | `React.ReactNode` | - | バッジ内に表示する任意のアイコンです。 |

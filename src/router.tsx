@@ -4,7 +4,6 @@ import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query
 import { getContext } from './integrations/tanstack-query/root-provider'
 import { routeTree } from './routeTree.gen'
 
-// Central router defaults and SSR-aware Query integration live here.
 export function getRouter() {
   const context = getContext(),
     router = createTanStackRouter({
@@ -14,6 +13,7 @@ export function getRouter() {
       defaultPreloadStaleTime: 0,
       routeTree,
       scrollRestoration: true,
+      scrollRestorationBehavior: 'instant',
     })
 
   setupRouterSsrQueryIntegration({ queryClient: context.queryClient, router })

@@ -1,0 +1,51 @@
+---
+title: ナビゲーションメニュー
+description: サイトナビゲーション用リンクをまとめたもので、任意のドロップダウンパネルを追加できます。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/navigation-menu
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-navigation-menu--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { NavigationMenu } from 'ixia-ui-react/navigation-menu'
+```
+
+## 使い方
+
+```tsx preview
+<NavigationMenu>
+  <NavigationMenu.List>
+    <NavigationMenu.Item>
+      <NavigationMenu.Trigger>リソース</NavigationMenu.Trigger>
+      <NavigationMenu.Content>
+        <NavigationMenu.ContentLink>
+          <NavigationMenu.Link href="/guides">ガイド</NavigationMenu.Link>
+        </NavigationMenu.ContentLink>
+      </NavigationMenu.Content>
+    </NavigationMenu.Item>
+    <NavigationMenu.Item>
+      <NavigationMenu.Link href="/about">概要</NavigationMenu.Link>
+    </NavigationMenu.Item>
+  </NavigationMenu.List>
+  <NavigationMenu.Popup />
+</NavigationMenu>
+```
+
+`NavigationMenu.Popup` は `NavigationMenu.List` と兄弟要素として配置してください。メニューコンテンツ用の共通ポータルとフローティングビューポートを提供します。`NavigationMenu.ContentLink` はスタイル付きの `div` なので、カードから移動できるようにするには、その中に実際の `NavigationMenu.Link` を配置します。
+
+## API リファレンス
+
+`NavigationMenu` は Base UI の [Navigation Menu](https://base-ui.com/react/components/navigation-menu) をラップしています。ルートと構造パーツは、対応する Base UI プロパティを受け取ります。
+
+| パーツ / プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `NavigationMenu` `defaultValue` | `Value` \| `null` | `null` | 非制御モードで初期状態から開く項目です。 |
+| `NavigationMenu.Trigger` `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | トリガーのサイズです。 |
+| `NavigationMenu.Trigger` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | トリガーのカラー表現です。 |
+| `NavigationMenu.Link` `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | 最上位リンクのサイズです。 |
+| `NavigationMenu.Link` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | 最上位リンクのカラー表現です。 |
+| `NavigationMenu.ContentLink` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | カード表面のカラー表現です。 |
+
+`NavigationMenu.Link` はアンカーをレンダーし、`href` や `active` など Base UI のリンクプロパティをサポートします。`active` 状態は現在のページを示します。

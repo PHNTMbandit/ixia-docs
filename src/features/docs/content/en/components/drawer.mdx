@@ -1,0 +1,58 @@
+---
+title: Drawer
+description: A panel that slides in from the edge of the screen.
+baseUI: https://base-ui.com/react/components/drawer
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/drawer
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-drawer--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Drawer } from 'ixia-ui-react/drawer'
+```
+
+## Usage
+
+```tsx preview
+<Drawer swipeDirection="right">
+  <Drawer.Trigger>
+    <Button>Open settings</Button>
+  </Drawer.Trigger>
+  <Drawer.Popup>
+    <Drawer.Content>
+      <Drawer.Header>
+        <div>
+          <Drawer.Title>Settings</Drawer.Title>
+          <Drawer.Description>Manage your workspace preferences.</Drawer.Description>
+        </div>
+        <Drawer.Close>Close</Drawer.Close>
+      </Drawer.Header>
+      <p>Notifications are enabled.</p>
+    </Drawer.Content>
+  </Drawer.Popup>
+</Drawer>
+```
+
+The root defaults to a bottom sheet (`swipeDirection="down"`). `Drawer.Popup` supplies the portal, backdrop, and viewport; wrap the tree in `Drawer.Provider` only when using its app-layout indent effect.
+
+## API Reference
+
+`Drawer` wraps Base UI Drawer. Parts accept their Base UI props unless listed here; give each drawer an accessible title or an `aria-label`.
+
+### `Drawer`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `swipeDirection` | `'down'` \| `'left'` \| `'right'` \| `'up'` | `'down'` | Sets the edge the drawer enters from and the swipe direction that dismisses it. |
+| `defaultOpen` | `boolean` | `false` | Opens the drawer initially when uncontrolled. |
+| `open` | `boolean` | - | Controls whether the drawer is open. |
+
+### `Drawer.Popup`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | - | Adds classes to the popup panel. |
+
+`Drawer.Provider` composes Base UI Provider and Indent around its children. `Drawer.Content` allows text selection without interfering with swipe gestures; `Title` and `Description` provide the accessible dialog name and description. See the [Base UI API reference](https://base-ui.com/react/components/drawer#api-reference).

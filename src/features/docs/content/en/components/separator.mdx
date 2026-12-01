@@ -1,0 +1,53 @@
+---
+title: Separator
+description: A visual divider between groups of content.
+baseUI: https://base-ui.com/react/components/separator
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/separator
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-separator--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Separator } from 'ixia-ui-react/separator'
+```
+
+## Usage
+
+```tsx preview
+<div className="w-full max-w-sm space-y-sm">
+  <div>
+    <strong>Profile settings</strong>
+    <p>Manage your account details.</p>
+  </div>
+  <Separator weight="thin" />
+  <div>
+    <strong>Notifications</strong>
+    <p>Choose how you receive updates.</p>
+  </div>
+</div>
+```
+
+## Vertical
+
+```tsx preview
+<div className="flex h-12 items-center gap-sm">
+  <span>Overview</span>
+  <Separator orientation="vertical" variant="strong" />
+  <span>Activity</span>
+</div>
+```
+
+## API Reference
+
+`Separator` wraps [Base UI Separator](https://base-ui.com/react/components/separator) and accepts its separator props. The `style` prop is an Ixia visual variant, not the native React `style` object.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | Sets the divider direction. |
+| `variant` | `'default'` \| `'strong'` | `'default'` | Sets the divider color emphasis. |
+| `weight` | `'thick'` \| `'medium'` \| `'thin'` \| `'thinnest'` | `'thinnest'` | Sets the divider thickness. |
+| `style` | `'rounded'` \| `'square'` | `'rounded'` | Sets the line's corner treatment. |
+| `children` | `React.ReactNode` | - | Renders an optional centered label. |
+| `labelClassName` | `string` | - | Adds CSS classes to the label. |

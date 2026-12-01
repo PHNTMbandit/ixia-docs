@@ -1,6 +1,6 @@
+import { getThemeByValue } from 'ixia-ui-react/hooks'
+import type { ThemeValue } from 'ixia-ui-react/hooks'
 import {
-  cn,
-  getThemeByValue,
   Select,
   SelectItem,
   SelectList,
@@ -8,8 +8,8 @@ import {
   SelectTitle,
   SelectTrigger,
   SelectValue,
-} from 'dawn-ui-react'
-import type { ThemeValue } from 'dawn-ui-react'
+} from 'ixia-ui-react/select'
+import { cn } from 'ixia-ui-react/utils'
 import type { ComponentProps } from 'react'
 
 import { useTheme } from '@/hooks/use-theme'
@@ -17,7 +17,6 @@ import { themes } from '@/utils/themes'
 
 type ThemeSelectProps = ComponentProps<typeof SelectTrigger>
 
-// Add or remove available choices in `@/utils/themes`.
 export function ThemeSelect({ className, ref, ...props }: ThemeSelectProps) {
   const { theme, setTheme } = useTheme(),
     handleThemeChange = (value: ThemeValue | null) => {
@@ -25,7 +24,6 @@ export function ThemeSelect({ className, ref, ...props }: ThemeSelectProps) {
         return
       }
 
-      console.log(value)
       setTheme(value)
     }
 
@@ -45,7 +43,7 @@ export function ThemeSelect({ className, ref, ...props }: ThemeSelectProps) {
             if (!selectedTheme) {
               return undefined
             }
-            return <selectedTheme.icon weight="bold" />
+            return <selectedTheme.icon />
           }}
         </SelectValue>
       </SelectTrigger>
@@ -54,7 +52,7 @@ export function ThemeSelect({ className, ref, ...props }: ThemeSelectProps) {
           {themes.map((themeOption) => (
             <SelectItem key={themeOption.value} value={themeOption.value}>
               <SelectTitle>
-                <themeOption.icon weight="bold" />
+                <themeOption.icon />
                 {themeOption.label}
               </SelectTitle>
             </SelectItem>

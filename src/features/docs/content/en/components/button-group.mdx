@@ -1,0 +1,306 @@
+---
+title: Button Group
+description: Groups related buttons together into a single connected control.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/button-group
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-button-group--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Button } from 'ixia-ui-react/button';
+import { ButtonGroup, ButtonGroupDivider, ButtonGroupText } from 'ixia-ui-react/button-group';
+```
+
+The composition examples also use these components:
+
+```tsx
+import { Input } from 'ixia-ui-react/input';
+import { InputGroup } from 'ixia-ui-react/input-group';
+import { Menu } from 'ixia-ui-react/menu';
+```
+
+## Usage
+
+Place `Button` components inside `ButtonGroup` to join related actions. Use [Toggle Group](/docs/components/toggle-group) when the controls need a selected state.
+
+```tsx preview
+<ButtonGroup>
+  <Button>Cut</Button>
+  <Button>Copy</Button>
+  <Button>Paste</Button>
+</ButtonGroup>
+```
+
+## Variants
+
+`ButtonGroup` only handles layout, so set the `variant` prop on each `Button` to choose its visual style. See [Button](/docs/components/button) for every `tone`.
+
+```tsx preview
+<ButtonGroup>
+  <Button variant="fill">Fill</Button>
+  <Button variant="fill">Action</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button variant="secondary">Secondary</Button>
+  <Button variant="secondary">Action</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button variant="outline">Outline</Button>
+  <Button variant="outline">Action</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button variant="ghost">Ghost</Button>
+  <Button variant="ghost">Action</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button variant="elevated">Elevated</Button>
+  <Button variant="elevated">Action</Button>
+</ButtonGroup>
+```
+
+## Sizes
+
+Use the `size` prop on each `Button` to set its size; grouped buttons keep the same dimensions as standalone buttons.
+
+```tsx preview
+<ButtonGroup>
+  <Button size="extraSmall">Extra small</Button>
+  <Button size="extraSmall">Action</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button size="small">Small</Button>
+  <Button size="small">Action</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button size="medium">Medium</Button>
+  <Button size="medium">Action</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button size="large">Large</Button>
+  <Button size="large">Action</Button>
+</ButtonGroup>
+```
+
+## Mixed Styles
+
+Because each `Button` is styled independently, buttons in the same `ButtonGroup` can use different `size`, `tone`, and `variant` values.
+
+```tsx preview
+<ButtonGroup>
+  <Button variant="secondary" tone="neutral">Save</Button>
+  <Button variant="ghost" tone="error">Discard</Button>
+</ButtonGroup>
+```
+
+## Orientation
+
+Use the `orientation` prop on `ButtonGroup` to arrange buttons horizontally or vertically.
+
+```tsx preview
+import { MinusIcon, PlusIcon } from '@phosphor-icons/react';
+
+<ButtonGroup orientation="horizontal">
+  <Button variant="secondary" tone="neutral">Undo</Button>
+  <Button variant="secondary" tone="neutral">Redo</Button>
+</ButtonGroup>
+<ButtonGroup orientation="vertical">
+  <Button variant="secondary" tone="neutral"><PlusIcon /></Button>
+  <Button variant="secondary" tone="neutral"><MinusIcon /></Button>
+</ButtonGroup>
+```
+
+## Separator
+
+`ButtonGroup` draws a short divider between adjacent buttons by default. Set the `separator` prop on `ButtonGroup` to `false` to hide it.
+
+```tsx preview
+<ButtonGroup>
+  <Button variant="secondary" tone="neutral">Left</Button>
+  <Button variant="secondary" tone="neutral">Center</Button>
+  <Button variant="secondary" tone="neutral">Right</Button>
+</ButtonGroup>
+<ButtonGroup separator={false}>
+  <Button variant="secondary" tone="neutral">Left</Button>
+  <Button variant="secondary" tone="neutral">Center</Button>
+  <Button variant="secondary" tone="neutral">Right</Button>
+</ButtonGroup>
+```
+
+## Divider
+
+Place a `ButtonGroupDivider` between buttons for a full-height divider. Set its `orientation` prop to `horizontal` inside a vertical `ButtonGroup`.
+
+```tsx preview
+<ButtonGroup>
+  <Button>Save</Button>
+  <ButtonGroupDivider />
+  <Button>Save as</Button>
+</ButtonGroup>
+<ButtonGroup orientation="vertical">
+  <Button>Increase</Button>
+  <ButtonGroupDivider orientation="horizontal" />
+  <Button>Decrease</Button>
+</ButtonGroup>
+```
+
+## Nested
+
+Nest `ButtonGroup` components to space out related sets of actions while each set stays connected.
+
+```tsx preview
+import { ArrowClockwiseIcon, ArrowCounterClockwiseIcon } from '@phosphor-icons/react';
+
+<ButtonGroup>
+  <ButtonGroup>
+    <Button variant="outline" tone="neutral"><ArrowCounterClockwiseIcon /></Button>
+    <Button variant="outline" tone="neutral"><ArrowClockwiseIcon /></Button>
+  </ButtonGroup>
+  <ButtonGroup>
+    <Button variant="outline" tone="neutral">Save</Button>
+    <Button variant="outline" tone="neutral">Discard</Button>
+  </ButtonGroup>
+</ButtonGroup>
+```
+
+## Icons
+
+Place an icon inside `Button` with or without a label; icon-only buttons automatically become square.
+
+```tsx preview
+import { ArrowClockwiseIcon, ArrowCounterClockwiseIcon, MinusIcon, PlusIcon } from '@phosphor-icons/react';
+
+<ButtonGroup>
+  <Button tone="neutral"><ArrowCounterClockwiseIcon /> Undo</Button>
+  <Button tone="neutral"><ArrowClockwiseIcon /> Redo</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button tone="neutral"><MinusIcon /></Button>
+  <Button tone="neutral"><PlusIcon /></Button>
+</ButtonGroup>
+```
+
+## Text
+
+Place a `ButtonGroupText` inside `ButtonGroup` to add a static label. Use its `render` prop to render a `label` for an adjacent input.
+
+```tsx preview
+<ButtonGroup separator={false}>
+  <ButtonGroupText render={<label htmlFor="button-group-amount" />}>Amount</ButtonGroupText>
+  <Input id="button-group-amount" variant="outline" defaultValue="10" />
+  <Button variant="outline" tone="neutral">Apply</Button>
+</ButtonGroup>
+```
+
+## With an Input
+
+Place an `Input` beside a `Button` inside `ButtonGroup`, and set `separator={false}` on the group so the bordered controls meet cleanly.
+
+```tsx preview
+<ButtonGroup separator={false}>
+  <Input variant="outline" placeholder="Search files..." />
+  <Button variant="outline" tone="neutral">Search</Button>
+</ButtonGroup>
+```
+
+## With an Input Group
+
+Place an `InputGroup` between buttons in `ButtonGroup` to combine add-ons with actions.
+
+```tsx preview
+import { PlusIcon } from '@phosphor-icons/react';
+
+<ButtonGroup className="w-full max-w-[20rem]">
+  <Button variant="secondary" tone="neutral"><PlusIcon /></Button>
+  <InputGroup variant="secondary">
+    <InputGroup.Addon>@</InputGroup.Addon>
+    <InputGroup.Input placeholder="username" />
+  </InputGroup>
+  <Button variant="secondary" tone="neutral">Send</Button>
+</ButtonGroup>
+```
+
+## Split Button
+
+Place a `Menu` after a `Button` and a `ButtonGroupDivider` in `ButtonGroup` to offer additional actions.
+
+```tsx preview
+import { CaretDownIcon } from '@phosphor-icons/react';
+
+<ButtonGroup>
+  <Button>Publish</Button>
+  <ButtonGroupDivider />
+  <Menu>
+    <Menu.Trigger>
+      <Button>More <CaretDownIcon /></Button>
+    </Menu.Trigger>
+    <Menu.Popup align="end">
+      <Menu.Item>Schedule</Menu.Item>
+      <Menu.Item>Save as draft</Menu.Item>
+    </Menu.Popup>
+  </Menu>
+</ButtonGroup>
+```
+
+## Disabled Buttons
+
+Set `disabled` on each `Button` to disable individual actions or every action in the group.
+
+```tsx preview
+<ButtonGroup>
+  <Button variant="secondary" tone="neutral">Copy</Button>
+  <Button variant="secondary" tone="neutral" disabled>Paste</Button>
+  <Button variant="secondary" tone="neutral">Share</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button variant="secondary" tone="neutral" disabled>Copy</Button>
+  <Button variant="secondary" tone="neutral" disabled>Paste</Button>
+</ButtonGroup>
+```
+
+## Full Width
+
+Set `className="w-full"` on `ButtonGroup` and `className="flex-1"` on its buttons to distribute them across the available width.
+
+```tsx preview
+<ButtonGroup className="w-full">
+  <Button tone="neutral" className="flex-1">Copy</Button>
+  <Button tone="neutral" className="flex-1">Paste</Button>
+</ButtonGroup>
+```
+
+## API Reference
+
+### ButtonGroup
+
+`ButtonGroup` renders a `div` with `role="group"`, accepts [common DOM props](https://react.dev/reference/react-dom/components/common), and exports `ButtonGroupProps`. It only handles layout; set `size`, `tone`, and `variant` on each `Button`.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | Sets the direction of the group. |
+| `separator` | `boolean` | `true` | Draws a short divider between adjacent items. Nested groups and `ButtonGroupDivider` are skipped. |
+| `children` | `React.ReactNode` | - | Buttons, inputs, text, dividers, and nested groups. |
+| `className` | `string` | - | Adds CSS classes to the group. |
+| `ref` | `React.Ref<HTMLDivElement>` | - | Ref to the group element. |
+
+### ButtonGroupDivider
+
+`ButtonGroupDivider` wraps Base UI's [Separator](https://base-ui.com/react/components/separator), accepts its props, and exports `ButtonGroupDividerProps`.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal'` \| `'vertical'` | `'vertical'` | Sets the divider direction. Use `'horizontal'` in a vertical group. |
+| `className` | `string` | - | Adds CSS classes to the divider. |
+| `ref` | `React.Ref<HTMLDivElement>` | - | Ref to the divider element. |
+
+### ButtonGroupText
+
+`ButtonGroupText` renders a `div`, accepts [common DOM props](https://react.dev/reference/react-dom/components/common), and exports `ButtonGroupTextProps`.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `render` | `React.ReactElement` \| `(props, state) => React.ReactElement` | - | Replaces the rendered element, such as with a `label`. |
+| `children` | `React.ReactNode` | - | Text or icons to display. |
+| `className` | `string` | - | Adds CSS classes to the text. |
+| `ref` | `React.Ref<HTMLDivElement>` | - | Ref to the text element. |

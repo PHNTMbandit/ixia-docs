@@ -1,0 +1,75 @@
+---
+title: Table
+description: Displays structured data in rows and columns.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/table
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-table--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { useAppTable } from 'ixia-ui-react/table'
+```
+
+## Usage
+
+Build typed columns, create a table with `useAppTable` inside a React component, then render the generated parts.
+
+```tsx preview
+<ProductsTable />
+```
+
+The hook must run inside a React component. Its table setup for this preview is:
+
+```tsx
+export const ProductsTable = () => {
+  const table = useAppTable({
+    columns: [
+      { accessorKey: 'name', header: 'Product' },
+      { accessorKey: 'category', header: 'Category' },
+    ],
+    data: [
+      { name: 'Notebook', category: 'Stationery' },
+      { name: 'Desk lamp', category: 'Office' },
+    ],
+    key: 'products',
+  })
+
+  return (
+    <table.AppTable>
+      <table.Container>
+        <table.Viewport>
+          <table.Header />
+          <table.Body />
+        </table.Viewport>
+      </table.Container>
+    </table.AppTable>
+  )
+}
+```
+
+`Table.Body` renders rows from the table model, so provide columns and data rather than writing table rows by hand.
+
+## API Reference
+
+The public subpath exports TanStack Table helpers and renderer parts; `useAppTable` returns the `table` object used below. Parts accept their corresponding native element props unless noted.
+
+| Part / prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `useAppTable(options)` | TanStack table options plus Ixia feature options | — | Creates the table model and returns its generated `AppTable` and parts. The library adds filtering, pagination, selection, dataset, and view-mode features. |
+| `createAppColumnHelper<TData>()` | `AppColumnHelper<TData>` | — | Creates typed column definitions. Cell renderers can use registered `cell.*Cell` helpers. |
+| `table.Layout` | `div` props | — | Optional outer vertical layout. |
+| `table.Container` `variant` | `'ghost'` \| `'outline'` | `'outline'` | Optional frame around table content. |
+| `table.Viewport` `grow` | `boolean` | `false` | Lets the viewport grow within a constrained layout. |
+| `table.Header` | `thead` props | — | Renders headers from the column definitions. |
+| `table.Body` `showDivider` | `boolean` | `true` | Shows dividers between rows. |
+| `table.TopBar`, `table.Toolbar`, `table.BottomBar` | `div` props | — | Optional areas for controls, results, and pagination. |
+| `table.Search` `variant` | `'ghost'` \| `'outline'` \| `'primary'` \| `'secondary'` | `'outline'` | Input appearance. |
+| `table.Search` `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | Input size. |
+| `table.Search` other props | `input` props | — | Includes `placeholder`, `name`, and `aria-*` attributes. |
+| `table.Results` `children` | `(start: number, end: number, totalRows: number) => React.ReactElement` | Required | Renders the current result range. |
+| `table.Pagination` | `div` props | — | Pagination controls container. |
+| `table.Paging` `min` | `number` | `3` | Number of leading page buttons to show. |
+| `table.Paging` `max` | `number` | `1` | Number of trailing page buttons to show. |
+| `cell.TextCell`, `cell.NumberCell`, and other registered cells | Cell-specific props | — | Render cell values; available helpers include text, number, date/time, currency, percent, progress, boolean, badge, avatar, image, link, and tags cells. |

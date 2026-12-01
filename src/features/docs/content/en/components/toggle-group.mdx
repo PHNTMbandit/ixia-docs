@@ -1,0 +1,44 @@
+---
+title: Toggle Group
+description: A set of toggles where one or more can be pressed.
+baseUI: https://base-ui.com/react/components/toggle-group
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/toggle-group
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-toggle-group--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { ToggleGroup } from 'ixia-ui-react/toggle-group'
+import { Toggle } from 'ixia-ui-react/toggle'
+```
+
+## Usage
+
+Give each toggle a unique `value`. Selection is single-choice by default; set `multiple` to allow more than one pressed item.
+
+```tsx preview
+<ToggleGroup aria-label="Text formatting" defaultValue={['bold']} multiple>
+  <Toggle value="bold">Bold</Toggle>
+  <Toggle value="italic">Italic</Toggle>
+  <Toggle value="underline">Underline</Toggle>
+</ToggleGroup>
+```
+
+## API Reference
+
+`ToggleGroup` wraps [Base UI Toggle Group](https://base-ui.com/react/components/toggle-group) and accepts its root props.
+
+| Part / prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string[]` | — | Controlled pressed values. |
+| `defaultValue` | `string[]` | `[]` | Initial pressed values. |
+| `onValueChange` | `(value: string[], eventDetails) => void` | — | Called when the selected values change. |
+| `multiple` | `boolean` | `false` | Allows multiple toggles to be pressed. |
+| `disabled` | `boolean` | `false` | Disables the group. |
+| `orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | Keyboard and layout orientation. |
+| `loopFocus` | `boolean` | `true` | Wraps arrow-key focus at either end of the group. |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | Group size, inherited by child `Toggle`s unless overridden. |
+| `variant` | `'default'` \| `'ghost'` \| `null` | `'default'` | Group background style; `null` removes it. |
+| Other props | Base UI `ToggleGroup` props | — | Includes `aria-*`, `className`, and `render`. |

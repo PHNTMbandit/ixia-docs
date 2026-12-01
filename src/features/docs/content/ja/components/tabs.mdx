@@ -1,0 +1,52 @@
+---
+title: タブ
+description: 関連するコンテンツパネルを切り替えます。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/tabs
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-tabs--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Tabs } from 'ixia-ui-react/tabs'
+```
+
+## 使い方
+
+対応する `value` プロパティを使って、各タブとパネルを関連付けます。`Tabs.List` にはアクティブ状態のインジケーターが含まれています。
+
+```tsx preview
+<Tabs defaultValue="account">
+  <Tabs.List>
+    <Tabs.Tab value="account">アカウント</Tabs.Tab>
+    <Tabs.Tab value="security">セキュリティ</Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel value="account">
+    <p>プロフィールと設定を管理します。</p>
+  </Tabs.Panel>
+  <Tabs.Panel value="security">
+    <p>パスワードとサインイン方法を更新します。</p>
+  </Tabs.Panel>
+</Tabs>
+```
+
+Base UI のタブリストはキーボード操作とタブ／パネルのセマンティクスを提供します。タブのラベルは簡潔にし、それぞれのタブの値に対応するパネルを用意してください。
+
+## API リファレンス
+
+`Tabs` は [Base UI Tabs](https://base-ui.com/react/components/tabs) をラップしています。ルートと各パーツは対応する Base UI プロパティを受け取ります。
+
+| パーツ / プロパティ | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `Tabs` `value` | `TabsTabValue` | — | 制御されるアクティブタブです。 |
+| `Tabs` `defaultValue` | `TabsTabValue` | `0` | 非制御モードでの初期アクティブタブです。 |
+| `Tabs` `onValueChange` | `(value: TabsTabValue, eventDetails) => void` | — | アクティブタブが変わったときに呼び出されます。 |
+| `Tabs` `variant` | `'default'` \| `'ghost'` \| `'underline'` | `'default'` | タブリストの外観です。 |
+| `Tabs` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | アクティブタブの色です。 |
+| `Tabs` `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | タブのサイズです。 |
+| `Tabs` `fill` | `boolean` | `false` | default と ghost のバリアントで、利用可能な幅いっぱいに広げます。 |
+| `Tabs` `showBorder` | `boolean` | `true` | underline バリアントの下線を表示します。 |
+| `Tabs.Tab` `value` | `TabsTabValue` | 必須 | 対応するパネルの値です。 |
+| `Tabs.Panel` `value` | `TabsTabValue` | 必須 | このパネルを制御するタブの値です。 |
+| `Tabs.List`、`Tabs.Indicator` | Base UI パーツのプロパティ | — | リストはインジケーターを自動でレンダーします。独自に組み合わせる必要がない限り、追加しないでください。 |

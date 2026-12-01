@@ -1,0 +1,46 @@
+---
+title: ナビゲーションバー
+description: 主要なナビゲーションリンクを並べるバーです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/nav-bar
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-nav-bar--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { NavBar } from 'ixia-ui-react/nav-bar'
+```
+
+## 使い方
+
+```tsx preview
+<nav aria-label="主要ナビゲーション">
+  <NavBar>
+    <NavBar.Item isActive>
+      <NavBar.ItemLabel>ホーム</NavBar.ItemLabel>
+    </NavBar.Item>
+    <NavBar.Item>
+      <NavBar.ItemLabel>検索</NavBar.ItemLabel>
+    </NavBar.Item>
+    <NavBar.Item>
+      <NavBar.ItemLabel>プロフィール</NavBar.ItemLabel>
+    </NavBar.Item>
+  </NavBar>
+</nav>
+```
+
+`NavBar.Item` はリンクではなくボタンをレンダーします。ラベル付きのナビゲーションランドマーク内に配置し、ページに移動する項目には実際のリンクを使用してください。
+
+## API リファレンス
+
+`NavBar` はスタイル付きの `div` で、各項目はネイティブのボタンです。`NavBar.ItemIcon` と `NavBar.ItemLabel` は任意のレイアウトパーツです。
+
+| パーツ / プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `NavBar` `variant` | `'floating'` \| `'outline'` | `'outline'` | バーの表面スタイルです。 |
+| `NavBar` `itemOrientation` | `'horizontal'` \| `'vertical'` | `'vertical'` | 各項目のアイコンとラベルの配置方向です。 |
+| `NavBar` `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | バーと項目のサイズです。 |
+| `NavBar.Item` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | 項目のカラー表現です。 |
+| `NavBar.Item` `isActive` | `boolean` | `false` | アクティブ状態の視覚スタイルを適用します。 |
+| `NavBar.Item` `children` | `React.ReactNode` | — | 通常は `NavBar.ItemIcon` と `NavBar.ItemLabel` を指定します。 |

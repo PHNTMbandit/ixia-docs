@@ -1,0 +1,46 @@
+---
+title: リサイズ可能パネル
+description: ハンドルをドラッグしてユーザーがサイズを変更できるパネルです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/resizeable
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-resizeable--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import {
+  ResizeableHandle,
+  ResizeablePanel,
+  ResizeablePanelGroup,
+} from 'ixia-ui-react/resizeable'
+```
+
+## 使い方
+
+```tsx preview
+<ResizeablePanelGroup orientation="horizontal" className="h-40 rounded-xl border">
+  <ResizeablePanel defaultSize="35%">
+    <div className="flex h-full items-center justify-center">ファイル</div>
+  </ResizeablePanel>
+  <ResizeableHandle withHandle />
+  <ResizeablePanel defaultSize="65%">
+    <div className="flex h-full items-center justify-center">エディター</div>
+  </ResizeablePanel>
+</ResizeablePanelGroup>
+```
+
+パネルが表示領域を確保できるよう、グループに高さを指定してください。区切り線はキーボードでサイズ変更できます。`withHandle` を指定すると、つまみを表示します。
+
+## API リファレンス
+
+`ResizeablePanelGroup`、`ResizeablePanel`、`ResizeableHandle` は [`react-resizable-panels`](https://react-resizable-panels.vercel.app/) の対応するプリミティブをラップしています。一覧にないプロパティは各プリミティブに転送されます。
+
+| パーツ / プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `ResizeablePanelGroup.orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | パネルを横並びまたは縦積みに配置します。 |
+| `ResizeablePanelGroup.onLayoutChanged` | `ResizeablePanelGroupProps['onLayoutChanged']` | - | グループのレイアウトが変わった後に呼び出されます。 |
+| `ResizeablePanel.defaultSize` | `number \| string` | 自動設定 | パネルの初期サイズを設定します。数値はピクセル単位、文字列には単位を含められます。 |
+| `ResizeablePanel.minSize` | `number \| string` | `'0%'` | パネルの最小サイズを設定します。 |
+| `ResizeablePanel.maxSize` | `number \| string` | `'100%'` | パネルの最大サイズを設定します。 |
+| `ResizeableHandle.withHandle` | `boolean` | `false` | 区切り線の中につまみを表示します。 |

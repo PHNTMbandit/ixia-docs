@@ -1,0 +1,39 @@
+---
+title: 入力グループ
+description: 入力フィールドにアイコン、テキスト、ボタンなどのアドオンを組み合わせます。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/input-group
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-input-group--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { InputGroup } from 'ixia-ui-react/input-group'
+```
+
+## 使い方
+
+```tsx preview
+<InputGroup>
+  <InputGroup.Addon>https://</InputGroup.Addon>
+  <InputGroup.Input aria-label="ウェブサイトのアドレス" placeholder="example.com" />
+</InputGroup>
+```
+
+`InputGroup.Addon` でテキスト、アイコン、その他のインラインコンテンツを追加します。隣接するパーツの間に視覚的な区切り線を追加するには `InputGroup.Separator` を使います。
+
+## API リファレンス
+
+`InputGroup.Input` は Base UI の [Input](https://base-ui.com/react/components/input) をラップしています。グループのルートと各パーツは、対応する HTML または Base UI の入力プロパティを受け取ります。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `variant` | `'ghost'` \| `'outline'` \| `'primary'` \| `'secondary'` | `'primary'` | グループの表面スタイルです。 |
+| `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | グループに適用するサイズです。 |
+| `InputGroup.Input` `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | 入力フィールドのサイズです。 |
+| `InputGroup.Addon` `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | アドオンのテキストとアイコンのサイズです。 |
+| `children` | `React.ReactNode` | — | `InputGroup.Input`、`InputGroup.Addon`、`InputGroup.Separator` などのグループコンテンツです。 |
+| `className` | `string` | — | グループに CSS クラスを追加します。 |
+
+入力には、表示される `<label>` または `aria-label` でアクセシブルな名前を付けてください。アドオンのテキストは自動的にラベルとして使われません。

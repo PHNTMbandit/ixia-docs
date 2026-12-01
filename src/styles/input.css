@@ -1,13 +1,32 @@
-/* Import Dawn UI tokens and components; place application-wide CSS overrides below. */
-@import 'dawn-ui-react/styles';
+@import 'ixia-ui-react/styles';
+@import 'ixia-ui-react/themes/hogarth';
+@import 'ixia-ui-react/themes/mabel';
+@import 'ixia-ui-react/themes/maculata';
+@import 'ixia-ui-react/themes/monadelpha';
+@import 'ixia-ui-react/themes/venus';
+@import 'ixia-ui-react/themes/viridiflora';
 
-@media (prefers-color-scheme: dark) {
-  .shiki,
-  .shiki span {
-    color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
-    font-style: var(--shiki-dark-font-style) !important;
-    font-weight: var(--shiki-dark-font-weight) !important;
-    text-decoration: var(--shiki-dark-text-decoration) !important;
-  }
+.shiki {
+  font-family: var(--font-mono);
+}
+
+.shiki,
+.shiki span {
+  background-color: transparent !important;
+}
+
+html.light .shiki,
+html.light .shiki span {
+  color: var(--shiki-light) !important;
+  font-style: var(--shiki-light-font-style, normal) !important;
+  font-weight: var(--shiki-light-font-weight, normal) !important;
+  text-decoration: var(--shiki-light-text-decoration, none) !important;
+}
+
+html.dark .shiki,
+html.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style, normal) !important;
+  font-weight: var(--shiki-dark-font-weight, normal) !important;
+  text-decoration: var(--shiki-dark-text-decoration, none) !important;
 }

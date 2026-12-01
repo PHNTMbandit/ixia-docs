@@ -1,0 +1,56 @@
+---
+title: アイコン
+description: 一貫したサイズと色でアイコンを表示します。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/icon
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-icon--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Icon, IconProvider } from 'ixia-ui-react/icon'
+```
+
+## 使い方
+
+```tsx preview
+<IconProvider weight="bold">
+  <p>
+    <Icon name="success" className="size-md" /> 変更を保存しました
+  </p>
+</IconProvider>
+```
+
+アイコンは装飾用で、既定では `aria-hidden` になります。アイコンのみのコントロールには、そのアイコンではなく、含まれているボタンに名前を付けてください。
+
+## ウェイトのカスタマイズ
+
+```tsx preview
+<div className="flex items-center gap-md">
+  <Icon name="search" className="size-md" />
+  <IconProvider weight="duotone">
+    <Icon name="search" className="size-md" />
+  </IconProvider>
+</div>
+```
+
+## API リファレンス
+
+### `Icon`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `name` | `'3d'` \| `'add'` \| `'chevronDown'` \| `'chevronLeft'` \| `'chevronRight'` \| `'chevronUp'` \| `'chevronsUpDown'` \| `'close'` \| `'columnFilter'` \| `'copy'` \| `'delete'` \| `'download'` \| `'ellipsis'` \| `'error'` \| `'fieldError'` \| `'fileUpload'` \| `'filter'` \| `'firstPage'` \| `'folder'` \| `'folderExpandAll'` \| `'folderOpen'` \| `'hidden'` \| `'info'` \| `'lastPage'` \| `'layers'` \| `'locked'` \| `'minus'` \| `'percent'` \| `'search'` \| `'selected'` \| `'sort'` \| `'sortAscending'` \| `'sortDescending'` \| `'spinner'` \| `'success'` \| `'unlocked'` \| `'upload'` \| `'visible'` \| `'warning'` | - | 登録済みのシステムアイコンを選択します。必須です。 |
+| `weight` | `'thin'` \| `'light'` \| `'regular'` \| `'bold'` \| `'fill'` \| `'duotone'` | - | このアイコンのプロバイダーのウェイトを上書きします。指定がなければ最も近いプロバイダーを使い、それもない場合は Phosphor の既定値 `regular` を使います。 |
+| `aria-hidden` | `boolean` | `true` | 支援技術に対してアイコンを装飾用として扱います。 |
+| `className` | `string` | - | SVG にクラスを追加します。 |
+
+### `IconProvider`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `icons` | `Partial<Record<IconName, IconComponent>>` | - | 子孫のコンポーネントで、指定したアイコンを置き換えます。 |
+| `weight` | `IconWeight` | - | 子孫コンポーネントの既定ウェイトを設定します。指定がなければ最も近いプロバイダーから継承します。 |
+
+入れ子になったプロバイダーでは、アイコンの置き換えがマージされます。内側のウェイトは外側のウェイトを上書きします。

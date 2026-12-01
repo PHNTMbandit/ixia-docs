@@ -1,0 +1,41 @@
+---
+title: Menu
+description: A list of actions or options opened from a trigger.
+baseUI: https://base-ui.com/react/components/menu
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-menu--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Menu } from 'ixia-ui-react/menu'
+```
+
+## Usage
+
+```tsx preview
+<Menu>
+  <Menu.Trigger>Actions</Menu.Trigger>
+  <Menu.Popup>
+    <Menu.Item>Edit</Menu.Item>
+    <Menu.Separator />
+    <Menu.Item tone="error">Delete</Menu.Item>
+  </Menu.Popup>
+</Menu>
+```
+
+`Menu.Popup` creates the portal and positioned popup around its items. The menu provides keyboard navigation and closes when an item is selected; use `Menu.CheckboxItem` or `Menu.RadioGroup` for selectable settings rather than ordinary actions.
+
+## API Reference
+
+`Menu` wraps Base UI's [Menu](https://base-ui.com/react/components/menu). Root and menu parts accept their corresponding Base UI props; see Base UI for the complete part-specific API.
+
+| Part / prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `Menu.Item` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | Semantic color treatment for an action. |
+| `Menu.SubmenuTrigger` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | Semantic color treatment for a submenu trigger. |
+| `Menu.Popup` `sideOffset` | `number` | `8` | Gap between the trigger and the popup positioner. |
+| `Menu.Shortcut` `children` | `React.ReactNode` | — | Keyboard shortcut hint displayed with an item. |
+
+The exported parts are `Trigger`, `Popup`, `Item`, `Separator`, `Group`, `GroupLabel`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Submenu`, `SubmenuTrigger`, and `Shortcut`.

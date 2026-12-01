@@ -1,0 +1,82 @@
+---
+title: Alert
+description: Displays important messages to the user. Use variants and tones to communicate the severity and nature of the alert.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/alert
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-alert--overview
+category: Component
+---
+
+import { CheckCircleIcon, InfoIcon } from '@phosphor-icons/react'
+
+## Import
+
+```tsx
+import { Alert } from 'ixia-ui-react/alert'
+```
+
+## Usage
+
+Set the `tone` prop on `Alert` to match the message, then use `Alert.Title` for a concise heading and `Alert.Description` for supporting details.
+
+```tsx preview
+<Alert tone="success" role="status">
+  <Alert.Icon>
+    <CheckCircleIcon aria-hidden="true" />
+  </Alert.Icon>
+  <Alert.Title>Deployment complete</Alert.Title>
+  <Alert.Description>Version 2.4.0 is live in production, and all deployment checks passed.</Alert.Description>
+</Alert>
+```
+
+## Tones
+
+Use the `tone` prop on `Alert` to set the colors of the container, icon, title, and description.
+
+```tsx preview
+<div className="flex w-full flex-col gap-sm">
+  <Alert tone="brand"><Alert.Title>Brand</Alert.Title></Alert>
+  <Alert tone="accent"><Alert.Title>Accent</Alert.Title></Alert>
+  <Alert tone="neutral"><Alert.Title>Neutral</Alert.Title></Alert>
+  <Alert tone="error"><Alert.Title>Error</Alert.Title></Alert>
+  <Alert tone="info"><Alert.Title>Info</Alert.Title></Alert>
+  <Alert tone="success"><Alert.Title>Success</Alert.Title></Alert>
+  <Alert tone="warning"><Alert.Title>Warning</Alert.Title></Alert>
+</div>
+```
+
+## With an Icon and Action
+
+Place an icon inside `Alert.Icon` and a link or button inside `Alert.Action`. `Alert.Action` positions the control; it does not create one itself.
+
+```tsx preview
+<Alert tone="info">
+  <Alert.Icon><InfoIcon /></Alert.Icon>
+  <Alert.Title>New version available</Alert.Title>
+  <Alert.Description>See what changed in the latest release.</Alert.Description>
+  <Alert.Action>
+    <a href="/releases">Release notes</a>
+  </Alert.Action>
+</Alert>
+```
+
+## API Reference
+
+Alert is a styled `div`, not a Base UI primitive, and accepts [common DOM props](https://react.dev/reference/react-dom/components/common).
+
+### Alert
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | Colors the container, icon, title, and description. |
+| `role` | `React.AriaRole` | - | Sets the message's accessibility semantics. |
+| `children` | `React.ReactNode` | - | Composed alert content. |
+| `className` | `string` | - | Adds classes to the root element. |
+
+### Alert.Title, Alert.Description, Alert.Icon, Alert.Action
+
+All four parts accept native `div` props. Set the `tone` prop on a nested action button separately; it does not inherit the tone from `Alert`.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | - | Title, supporting text, icon, or action content. |
+| `className` | `string` | - | Adds classes to the part. |

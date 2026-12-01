@@ -1,0 +1,54 @@
+---
+title: コンテキストメニュー
+description: 右クリックまたは長押しで開くアクションメニューです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/context-menu
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-context-menu--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { ContextMenu } from 'ixia-ui-react/context-menu'
+```
+
+## 使い方
+
+```tsx preview
+<ContextMenu>
+  <ContextMenu.Trigger
+    tabIndex={0}
+    className="rounded-lg border border-border bg-surface p-lg"
+  >
+    右クリックまたは長押しでドキュメントの操作を表示
+  </ContextMenu.Trigger>
+  <ContextMenu.Popup>
+    <ContextMenu.Item>開く</ContextMenu.Item>
+    <ContextMenu.Item>複製</ContextMenu.Item>
+    <ContextMenu.Separator />
+    <ContextMenu.Item tone="error">削除</ContextMenu.Item>
+  </ContextMenu.Popup>
+</ContextMenu>
+```
+
+同じアクションを常に表示されるコントロールからも利用できるようにしてください。コンテキストメニューは操作を補助するものであり、唯一のアクセス方法にしないでください。トリガーにフォーカスし、コンテキストメニューキーまたは Shift+F10 を押すと、キーボードから開けます。
+
+## API リファレンス
+
+ここに記載されていないルートと各パーツのプロパティは、Base UI Context Menu のプロパティを受け取ります。`ContextMenu.Popup` はポータルと位置調整を追加し、アイテムは標準のメニューキーボード操作に対応します。
+
+### `ContextMenu`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `defaultOpen` | `boolean` | `false` | 非制御モードでメニューを初期状態から開きます。 |
+| `open` | `boolean` | - | メニューの開閉状態を制御します。 |
+| `highlightItemOnHover` | `boolean` | `true` | ポインターが項目上に移動したときに強調表示します。 |
+
+### `ContextMenu.Item` と `ContextMenu.SubmenuTrigger`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | 項目のセマンティックカラーを設定します。 |
+
+その他のパーツには `Trigger`、`Popup`、`Separator`、`Group`、`GroupLabel`、`CheckboxItem`、`RadioGroup`、`RadioItem`、`Submenu`、`Shortcut` があります。その他のプロパティは Base UI に準じます。詳しくは [Base UI API リファレンス](https://base-ui.com/react/components/context-menu#api-reference)を参照してください。

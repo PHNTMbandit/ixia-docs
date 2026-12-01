@@ -1,0 +1,36 @@
+---
+title: レーダーピング
+description: ポイントやステータスに注意を引くアニメーション付きのパルスです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/radar-ping
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-radar-ping--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { RadarPing } from 'ixia-ui-react/radar-ping'
+```
+
+## 使い方
+
+```tsx preview
+<div className="relative inline-flex">
+  <span>
+    通知<span className="sr-only">、未読 3 件</span>
+  </span>
+  <RadarPing aria-hidden="true" tone="error">3</RadarPing>
+</div>
+```
+
+バッジは `relative` コンテナー内に配置します。視差効果を減らす設定が有効な場合、パルスは自動的に無効になります。静的なドットを表示するには `hidePing` を使います。
+
+## API リファレンス
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | ドットのサイズと、コンテナー角からのオフセットを設定します。 |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | ドットとパルスの色を設定します。 |
+| `hidePing` | `boolean` | `false` | ドットを残したままアニメーション付きパルスを隠します。 |
+| `children` | `React.ReactNode` | - | ドット内に件数などの任意のコンテンツを表示します。 |
+| `className` | `string` | - | バッジコンテナーに CSS クラスを追加します。 |

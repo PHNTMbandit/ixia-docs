@@ -1,0 +1,42 @@
+---
+title: ツールチップ
+description: 要素にポインターを合わせるかフォーカスしたときに表示される短いラベルです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/tooltip
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-tooltip--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Tooltip } from 'ixia-ui-react/tooltip'
+```
+
+## 使い方
+
+トリガーには通常のボタンを使い、ツールチップで補足情報を視覚的に示します。
+
+```tsx preview
+<Tooltip>
+  <Tooltip.Trigger>
+    <button type="button">プランと請求書</button>
+  </Tooltip.Trigger>
+  <Tooltip.Content side="top">プランと請求書を表示します。</Tooltip.Content>
+</Tooltip>
+```
+
+ツールチップはポインターのホバーとキーボードフォーカスで開きますが、タッチデバイスでは無効です。重要な説明だけをツールチップに入れないでください。常に見えるようにするか、タッチ操作に対応したポップオーバーを使います。トリガーには、ツールチップの内容と一貫したアクセシブルな名前が必要です。
+
+## API リファレンス
+
+`Tooltip` は [Base UI Tooltip](https://base-ui.com/react/components/tooltip) をラップします。ルートとトリガーはそれぞれ対応する Base UI プロパティを受け取ります。
+
+| パーツ / プロパティ | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `Tooltip` | `Tooltip.Root` のプロパティ | — | 制御またはデフォルトの開閉状態を含む、ルートの状態と動作です。 |
+| `Tooltip.Trigger` | `Tooltip.Trigger` のプロパティ | — | トリガー要素です。有効な子要素 1 つに Base UI のトリガー動作を組み合わせます。 |
+| `Tooltip.Content` `side` | `'top'` \| `'right'` \| `'bottom'` \| `'left'` | `'top'` | 優先する配置方向です。 |
+| `Tooltip.Content` `sideOffset` | `number` | `5` | トリガーからの距離です。 |
+| `Tooltip.Content` `alignOffset` | `number` | `0` | トリガーからの配置オフセットです。 |
+| `Tooltip.Content` `children` | `React.ReactNode` | — | ツールチップの内容です。 |
+| `Tooltip.Content` のその他のプロパティ | `Tooltip.Popup` のプロパティ | — | `className`、`style`、`id`、`aria-*` 属性などが含まれます。 |

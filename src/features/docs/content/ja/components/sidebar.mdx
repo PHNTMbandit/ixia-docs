@@ -1,0 +1,69 @@
+---
+title: サイドバー
+description: ナビゲーションと補足コンテンツを表示するサイドパネルです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/sidebar
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-sidebar--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Sidebar } from 'ixia-ui-react/sidebar'
+```
+
+## 使い方
+
+```tsx preview
+<div className="h-72 overflow-hidden rounded-xl border">
+  <Sidebar.Provider id="workspace-sidebar" defaultOpen collapsible="icon">
+    <Sidebar width={220}>
+      <Sidebar.Header>
+        {(expanded) => (
+          <>
+            {expanded && <strong>ワークスペース</strong>}
+            <Sidebar.Toggle>{expanded ? '折りたたむ' : '展開'}</Sidebar.Toggle>
+          </>
+        )}
+      </Sidebar.Header>
+      <Sidebar.Content>
+        <nav aria-label="主要ナビゲーション">
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>ワークスペース</Sidebar.GroupLabel>
+            <Sidebar.Menu>
+              <Sidebar.MenuItem>
+                <Sidebar.MenuButton isActive>概要</Sidebar.MenuButton>
+              </Sidebar.MenuItem>
+              <Sidebar.MenuItem>
+                <Sidebar.MenuButton>アクティビティ</Sidebar.MenuButton>
+              </Sidebar.MenuItem>
+            </Sidebar.Menu>
+          </Sidebar.Group>
+        </nav>
+      </Sidebar.Content>
+    </Sidebar>
+    <Sidebar.Inset>
+      <Sidebar.Toggle>サイドバーを切り替え</Sidebar.Toggle>
+      <main className="p-md">ワークスペースのコンテンツ</main>
+    </Sidebar.Inset>
+  </Sidebar.Provider>
+</div>
+```
+
+`Sidebar.Provider` は必須です。サイドバーごとに一意の `id` を指定してください。ヘッダーとフッターの子要素はレンダー関数であり、展開状態やモバイル状態に応じて内容を変更できます。
+
+## API リファレンス
+
+| パーツ / プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `Sidebar.Provider.id` | `string` | - | 必須。このサイドバーの永続化された状態を識別します。 |
+| `Sidebar.Provider.defaultOpen` | `boolean` | `true` | 初期の開閉状態を設定します。 |
+| `Sidebar.Provider.side` | `'left'` \| `'right'` | `'left'` | コンテンツの左右どちらにサイドバーを配置するかを設定します。 |
+| `Sidebar.Provider.collapsible` | `'icon'` \| `'offcanvas'` \| `'none'` | `'icon'` | 折りたたみ動作を選択します。 |
+| `Sidebar.width` | `string` \| `number` | `400` | 展開時のデスクトップ幅をピクセル単位で設定します。 |
+| `Sidebar.Header.children` | `(isExpanded?: boolean, isMobile?: boolean) => React.ReactNode` | - | 必須。現在のレイアウト状態を使ってヘッダー内容をレンダーします。 |
+| `Sidebar.Footer.children` | `(isExpanded?: boolean, isMobile?: boolean) => React.ReactNode` | - | 必須。現在のレイアウト状態を使ってフッター内容をレンダーします。 |
+| `Sidebar.Toggle.children` | `React.ReactNode \| ((open?: boolean) => React.ReactNode)` | - | 必須。現在の開閉状態を使うこともできる、切り替えボタンの内容をレンダーします。 |
+| `Sidebar.MenuButton.isActive` | `boolean` | `false` | アクティブな項目のスタイルを適用します。 |
+
+`Sidebar.Provider` は `id` から生成した名前の Cookie に状態を保存します。マウント時に Cookie の状態を復元するには、エクスポートされる `getStoredSidebarOpen(id, fallback)` ヘルパーを `defaultOpen` に使用してください。モバイルではサイドバーはオフキャンバス動作になります。

@@ -1,0 +1,69 @@
+---
+title: Sidebar
+description: A side panel for navigation and secondary content.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/sidebar
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-sidebar--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Sidebar } from 'ixia-ui-react/sidebar'
+```
+
+## Usage
+
+```tsx preview
+<div className="h-72 overflow-hidden rounded-xl border">
+  <Sidebar.Provider id="workspace-sidebar" defaultOpen collapsible="icon">
+    <Sidebar width={220}>
+      <Sidebar.Header>
+        {(expanded) => (
+          <>
+            {expanded && <strong>Workspace</strong>}
+            <Sidebar.Toggle>{expanded ? 'Collapse' : 'Expand'}</Sidebar.Toggle>
+          </>
+        )}
+      </Sidebar.Header>
+      <Sidebar.Content>
+        <nav aria-label="Primary">
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>Workspace</Sidebar.GroupLabel>
+            <Sidebar.Menu>
+              <Sidebar.MenuItem>
+                <Sidebar.MenuButton isActive>Overview</Sidebar.MenuButton>
+              </Sidebar.MenuItem>
+              <Sidebar.MenuItem>
+                <Sidebar.MenuButton>Activity</Sidebar.MenuButton>
+              </Sidebar.MenuItem>
+            </Sidebar.Menu>
+          </Sidebar.Group>
+        </nav>
+      </Sidebar.Content>
+    </Sidebar>
+    <Sidebar.Inset>
+      <Sidebar.Toggle>Toggle sidebar</Sidebar.Toggle>
+      <main className="p-md">Workspace content</main>
+    </Sidebar.Inset>
+  </Sidebar.Provider>
+</div>
+```
+
+`Sidebar.Provider` is required and its `id` should be unique per sidebar. Header and footer children are render functions so their contents can respond to expanded and mobile state.
+
+## API Reference
+
+| Part / prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `Sidebar.Provider.id` | `string` | - | Required; identifies this sidebar's persisted state. |
+| `Sidebar.Provider.defaultOpen` | `boolean` | `true` | Sets the initial open state. |
+| `Sidebar.Provider.side` | `'left'` \| `'right'` | `'left'` | Places the sidebar on either side of the content. |
+| `Sidebar.Provider.collapsible` | `'icon'` \| `'offcanvas'` \| `'none'` | `'icon'` | Selects the collapse behavior. |
+| `Sidebar.width` | `string \| number` | `400` | Sets the expanded desktop width in pixels. |
+| `Sidebar.Header.children` | `(isExpanded?: boolean, isMobile?: boolean) => React.ReactNode` | - | Required; renders header content using the current layout state. |
+| `Sidebar.Footer.children` | `(isExpanded?: boolean, isMobile?: boolean) => React.ReactNode` | - | Required; renders footer content using the current layout state. |
+| `Sidebar.Toggle.children` | `React.ReactNode \| ((open?: boolean) => React.ReactNode)` | - | Required; renders toggle content, optionally using the current open state. |
+| `Sidebar.MenuButton.isActive` | `boolean` | `false` | Applies the active item styling. |
+
+`Sidebar.Provider` persists state in a cookie named from its `id`. Use the exported `getStoredSidebarOpen(id, fallback)` helper as `defaultOpen` when restoring that cookie on mount. On mobile, the sidebar uses off-canvas behavior.

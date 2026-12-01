@@ -1,0 +1,82 @@
+---
+title: アラート
+description: 重要なメッセージをユーザーに表示します。バリアントとトーンを使って、アラートの重大度や内容を伝えます。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/alert
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-alert--overview
+category: Component
+---
+
+import { CheckCircleIcon, InfoIcon } from '@phosphor-icons/react'
+
+## インポート
+
+```tsx
+import { Alert } from 'ixia-ui-react/alert'
+```
+
+## 使い方
+
+`Alert` の `tone` プロパティにメッセージに合ったトーンを指定し、`Alert.Title` に簡潔な見出し、`Alert.Description` に補足情報を配置します。
+
+```tsx preview
+<Alert tone="success" role="status">
+  <Alert.Icon>
+    <CheckCircleIcon aria-hidden="true" />
+  </Alert.Icon>
+  <Alert.Title>デプロイが完了しました</Alert.Title>
+  <Alert.Description>バージョン 2.4.0 が本番環境に反映され、すべてのデプロイチェックに合格しました。</Alert.Description>
+</Alert>
+```
+
+## トーン
+
+`Alert` の `tone` プロパティで、コンテナー、アイコン、タイトル、説明の色を設定します。
+
+```tsx preview
+<div className="flex w-full flex-col gap-sm">
+  <Alert tone="brand"><Alert.Title>ブランド</Alert.Title></Alert>
+  <Alert tone="accent"><Alert.Title>アクセント</Alert.Title></Alert>
+  <Alert tone="neutral"><Alert.Title>ニュートラル</Alert.Title></Alert>
+  <Alert tone="error"><Alert.Title>エラー</Alert.Title></Alert>
+  <Alert tone="info"><Alert.Title>情報</Alert.Title></Alert>
+  <Alert tone="success"><Alert.Title>成功</Alert.Title></Alert>
+  <Alert tone="warning"><Alert.Title>警告</Alert.Title></Alert>
+</div>
+```
+
+## アイコンとアクションを追加する
+
+`Alert.Icon` 内にアイコンを、`Alert.Action` 内にリンクやボタンを配置します。`Alert.Action` はコントロールの位置を調整するパーツであり、それ自体がコントロールを作成するわけではありません。
+
+```tsx preview
+<Alert tone="info">
+  <Alert.Icon><InfoIcon /></Alert.Icon>
+  <Alert.Title>新しいバージョンが利用できます</Alert.Title>
+  <Alert.Description>最新リリースの変更点を確認してください。</Alert.Description>
+  <Alert.Action>
+    <a href="/releases">リリースノート</a>
+  </Alert.Action>
+</Alert>
+```
+
+## API リファレンス
+
+Alert は Base UI のプリミティブではなく、スタイル付きの `div` です。[共通 DOM プロパティ](https://react.dev/reference/react-dom/components/common)を受け取ります。
+
+### Alert
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | コンテナー、アイコン、タイトル、説明の色を設定します。 |
+| `role` | `React.AriaRole` | - | メッセージのアクセシビリティ上の意味を設定します。 |
+| `children` | `React.ReactNode` | - | 組み合わせて表示するアラートの内容です。 |
+| `className` | `string` | - | ルート要素にクラスを追加します。 |
+
+### Alert.Title、Alert.Description、Alert.Icon、Alert.Action
+
+4 つのパーツはいずれも `div` のネイティブプロパティを受け取ります。内側のアクションボタンは `Alert` のトーンを継承しないため、ボタンの `tone` プロパティを別途指定してください。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | - | タイトル、補足テキスト、アイコン、またはアクションの内容です。 |
+| `className` | `string` | - | パーツにクラスを追加します。 |

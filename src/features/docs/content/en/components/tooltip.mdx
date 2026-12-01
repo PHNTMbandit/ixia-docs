@@ -1,0 +1,43 @@
+---
+title: Tooltip
+description: A short label that appears when hovering or focusing an element.
+baseUI: https://base-ui.com/react/components/tooltip
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/tooltip
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-tooltip--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Tooltip } from 'ixia-ui-react/tooltip'
+```
+
+## Usage
+
+The trigger stays a normal button; the tooltip provides supplementary visual context.
+
+```tsx preview
+<Tooltip>
+  <Tooltip.Trigger>
+    <button type="button">Plan and invoices</button>
+  </Tooltip.Trigger>
+  <Tooltip.Content side="top">View your plan and invoices.</Tooltip.Content>
+</Tooltip>
+```
+
+Tooltips open for hover and keyboard focus, but are disabled on touch devices. Do not put essential instructions only in a tooltip; keep them visible or use a touch-accessible popover. The trigger must have an accessible name that is consistent with the tooltip.
+
+## API Reference
+
+`Tooltip` wraps [Base UI Tooltip](https://base-ui.com/react/components/tooltip); its root and trigger accept the corresponding Base UI props.
+
+| Part / prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Tooltip` | `Tooltip.Root` props | — | Root state and behavior, including controlled or default open state. |
+| `Tooltip.Trigger` | `Tooltip.Trigger` props | — | Trigger element; a valid single child element is composed with Base UI trigger behavior. |
+| `Tooltip.Content` `side` | `'top'` \| `'right'` \| `'bottom'` \| `'left'` | `'top'` | Preferred placement. |
+| `Tooltip.Content` `sideOffset` | `number` | `5` | Distance from the trigger. |
+| `Tooltip.Content` `alignOffset` | `number` | `0` | Alignment offset from the trigger. |
+| `Tooltip.Content` `children` | `React.ReactNode` | — | Tooltip content. |
+| `Tooltip.Content` other props | `Tooltip.Popup` props | — | Includes `className`, `style`, `id`, and `aria-*` attributes. |

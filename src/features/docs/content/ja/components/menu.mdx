@@ -1,0 +1,41 @@
+---
+title: メニュー
+description: トリガーから開くアクションまたは選択肢のリストです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/menu
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-menu--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Menu } from 'ixia-ui-react/menu'
+```
+
+## 使い方
+
+```tsx preview
+<Menu>
+  <Menu.Trigger>アクション</Menu.Trigger>
+  <Menu.Popup>
+    <Menu.Item>編集</Menu.Item>
+    <Menu.Separator />
+    <Menu.Item tone="error">削除</Menu.Item>
+  </Menu.Popup>
+</Menu>
+```
+
+`Menu.Popup` はアイテムを囲むポータルと、位置を調整するポップアップを作成します。メニューではキーボード操作ができ、アイテムを選択すると閉じます。選択可能な設定には通常のアクションではなく、`Menu.CheckboxItem` または `Menu.RadioGroup` を使ってください。
+
+## API リファレンス
+
+`Menu` は Base UI の [Menu](https://base-ui.com/react/components/menu) をラップしています。ルートとメニューの各パーツは、対応する Base UI プロパティを受け取ります。パーツごとの完全な API は Base UI を参照してください。
+
+| パーツ / プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `Menu.Item` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | アクションのセマンティックカラーです。 |
+| `Menu.SubmenuTrigger` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | サブメニューのトリガーに適用するセマンティックカラーです。 |
+| `Menu.Popup` `sideOffset` | `number` | `8` | トリガーとポップアップの位置との間隔です。 |
+| `Menu.Shortcut` `children` | `React.ReactNode` | — | アイテムと一緒に表示するキーボードショートカットのヒントです。 |
+
+エクスポートされるパーツは `Trigger`、`Popup`、`Item`、`Separator`、`Group`、`GroupLabel`、`CheckboxItem`、`RadioGroup`、`RadioItem`、`Submenu`、`SubmenuTrigger`、`Shortcut` です。

@@ -1,0 +1,56 @@
+---
+title: Toast
+description: A brief, non-blocking notification that appears temporarily.
+baseUI: https://base-ui.com/react/components/toast
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/toast
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-toast--overview
+category: Component
+---
+
+import { stackToastManager, Toast } from 'ixia-ui-react/toast'
+
+## Import
+
+```tsx
+import { stackToastManager, Toast } from 'ixia-ui-react/toast'
+```
+
+## Usage
+
+Wrap the trigger in `Toast` so both stacked and anchored notification viewports are mounted.
+
+```tsx preview
+<Toast>
+  <button
+    type="button"
+    onClick={() =>
+      stackToastManager.add({
+        title: 'Changes saved',
+        description: 'Your preferences are up to date.',
+        variant: 'success',
+      })
+    }
+  >
+    Save preferences
+  </button>
+</Toast>
+```
+
+Toasts are announced by Base UI and dismiss after 10 seconds by default. Keep messages brief; use an anchored toast for contextual feedback near a specific element.
+
+## API Reference
+
+`Toast` mounts separate Base UI providers and viewports for stacked and anchored notifications.
+
+| Part / prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Toast` `children` | `React.ReactNode` | — | Application content that can trigger notifications. |
+| `stackToastManager.add(options)` | `ToastManagerAddOptions<object>` plus `icon?: IconComponent` and `variant?: ToastVariant` | — | Queues a stacked notification and returns its ID. |
+| `stackToastManager.close(id?)` | `(id?: string) => void` | — | Closes a toast by ID. |
+| `anchoredToastManager.add(options)` | `ToastManagerAddOptions<object>` plus `icon?: IconComponent` and `variant?: ToastVariant` | — | Queues an anchored toast; pass Base UI `positionerProps.anchor` to position it. |
+| `Toast.StackToasts`, `Toast.AnchoredToasts` | Base UI `Toast.Viewport` props | — | Viewports mounted by `Toast`. |
+| `Toast.StackToastItem`, `Toast.AnchoredToastItem` | `toast` object plus `div` props | — | Renderer parts for customizing toast items. |
+| `ToastVariant` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` for stacked toast styling | Sets the notification tone. |
+| Default timeout | `number` in milliseconds | `10000` | Applies to both toast providers unless an individual toast supplies `timeout`. |
+
+`ToastProviderProps` is declared as `div` props plus `children`, but the current provider only uses `children`; extra attributes are not forwarded.

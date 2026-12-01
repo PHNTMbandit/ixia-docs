@@ -1,0 +1,217 @@
+---
+title: アイコン
+category: Styling
+description: Ixia UI はコンポーネント内で Phosphor アイコンを使用します。ウェイトを変更したり、独自のアイコンセットに置き換えたりできます。
+---
+
+import { createElement } from 'react'
+import { HighlightedCode } from './src/features/docs/components/highlighted-code'
+
+## 組み込みアイコン
+
+セレクト、アコーディオン、ダイアログ、テーブル、ドロップゾーンなどのコンポーネントは、共通のレジストリを通じてアイコンを描画します。デフォルトでは、各名前が [Phosphor](https://phosphoricons.com) のアイコンに対応しています。
+
+<IconGallery />
+
+## レジストリのアイコンを描画する
+
+`Icon` コンポーネントを使うと、レジストリの任意のアイコンを独自の UI に描画できます。ライブラリとの一貫性が保たれ、上書き設定も反映されます。
+
+export const snippet1Code = [
+  "import { Icon } from 'ixia-ui-react/icon'",
+  '',
+  'export function SearchLabel() {',
+  '  return (',
+  '    <span className="flex items-center gap-xs">',
+  '      <Icon name="search" aria-hidden className="size-md" />',
+  '      Search',
+  '    </span>',
+  '  )',
+  '}',
+].join('\n')
+
+export const snippet1Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'iconography-1.tsx',
+    code: snippet1Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet1Code }),
+  },
+]
+
+<CodeBlock items={snippet1Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+`Icon` はすべての SVG プロパティを受け付けるので、`size-md` や `text-brand-default` などのユーティリティでサイズと色を指定できます。アイコンはデフォルトで現在のテキストカラーを継承します。
+
+## ウェイト
+
+Phosphor アイコンには 6 種類のウェイトがあります。個々の `Icon` に `weight` を設定します。
+
+<IconWeights name="success" />
+
+export const snippet2Code = `<Icon name="success" weight="duotone" />`
+
+export const snippet2Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'iconography-2.tsx',
+    code: snippet2Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet2Code }),
+  },
+]
+
+<CodeBlock items={snippet2Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+## IconProvider でアイコンをカスタマイズする
+
+アプリの一部を `IconProvider` でラップすると、その配下のすべてのコンポーネントで使われるアイコンを変更できます。
+
+`weight` を設定すると、すべてのデフォルトアイコンのスタイルを一度に変更できます。
+
+export const snippet3Code = [
+  "import { IconProvider } from 'ixia-ui-react/icon'",
+  '',
+  'export function App({ children }: { children: React.ReactNode }) {',
+  '  return <IconProvider >{children}</IconProvider>',
+  '}',
+].join('\n')
+
+export const snippet3Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'iconography-3.tsx',
+    code: snippet3Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet3Code }),
+  },
+]
+
+<CodeBlock items={snippet3Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+`icons` を渡すと特定のアイコンを置き換えられます。SVG プロパティを受け付けるコンポーネントであれば、他のライブラリのアイコンも使えます。
+
+export const snippet4Code = [
+  "import { IconProvider } from 'ixia-ui-react/icon'",
+  "import { ChevronDown, Search, X } from 'lucide-react'",
+  '',
+  'export function App({ children }: { children: React.ReactNode }) {',
+  '  return (',
+  '    <IconProvider icons={{ chevronDown: ChevronDown, close: X, search: Search }}>',
+  '      {children}',
+  '    </IconProvider>',
+  '  )',
+  '}',
+].join('\n')
+
+export const snippet4Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'iconography-4.tsx',
+    code: snippet4Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet4Code }),
+  },
+]
+
+<CodeBlock items={snippet4Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+| プロパティ | 型                                                                          | 説明                                     |
+| ---------- | --------------------------------------------------------------------------- | ---------------------------------------- |
+| `icons`    | `Partial<Record<IconName, ComponentType<SVGProps>>>`                        | レジストリ名ごとに置き換えるアイコン     |
+| `weight`   | `'thin'` \| `'light'` \| `'regular'` \| `'bold'` \| `'fill'` \| `'duotone'` | デフォルトの Phosphor アイコンのウェイト |
+
+プロバイダーはネストできます。内側のプロバイダーは、自身が設定したアイコンとウェイトだけを上書きします。`weight` はデフォルトの Phosphor アイコンにのみ適用され、独自に指定したアイコンには適用されません。
+
+## 独自 UI でのアイコン
+
+レジストリにないアイコンは、[`@phosphor-icons/react`](https://github.com/phosphor-icons/react) を直接使うとライブラリのスタイルと揃えられます。Ixia UI の依存関係としてすでにインストールされていますが、直接インポートする場合は自分の `package.json` にも追加してください。
+
+export const snippet5Code = [
+  "import { RocketIcon } from '@phosphor-icons/react'",
+  "import { Button } from 'ixia-ui-react/button'",
+  '',
+  'export function LaunchButton() {',
+  '  return (',
+  '    <Button>',
+  '      <RocketIcon />',
+  '      Launch',
+  '    </Button>',
+  '  )',
+  '}',
+].join('\n')
+
+export const snippet5Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'iconography-5.tsx',
+    code: snippet5Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet5Code }),
+  },
+]
+
+<CodeBlock items={snippet5Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+<Preview>
+  <Button tone="brand"><Icon name="upload" /> アップロード</Button>
+  <Button tone="neutral" variant="outline"><Icon name="download" /> ダウンロード</Button>
+</Preview>
+
+## アクセシビリティ
+
+- 装飾的なアイコンは、上の例のように `aria-hidden` で支援技術から隠してください。
+- アイコンのみのボタンには `aria-label` でアクセシブルな名前を付けてください。
+
+export const snippet6Code = `<Button aria-label="Delete file" tone="error" variant="ghost">
+  <Icon name="delete" />
+</Button>`
+
+export const snippet6Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'iconography-6.tsx',
+    code: snippet6Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet6Code }),
+  },
+]
+
+<CodeBlock items={snippet6Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>

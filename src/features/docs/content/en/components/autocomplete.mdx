@@ -1,0 +1,428 @@
+---
+title: Autocomplete
+description: A text input that suggests matching options as the user types.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/autocomplete
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-autocomplete--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Autocomplete } from 'ixia-ui-react/autocomplete'
+```
+
+## Usage
+
+Autocomplete accepts free-form text; use [Combobox](/docs/components/combobox) when users must select an existing option.
+
+```tsx preview
+<Autocomplete items={['design', 'development', 'research']} openOnInputClick>
+  <div className="flex w-full max-w-[24rem] flex-col gap-xs">
+    <label htmlFor="autocomplete-tags">Tag</label>
+    <Autocomplete.InputGroup>
+      <Autocomplete.InputGroupInput
+        id="autocomplete-tags"
+        placeholder="Search or enter a tag"
+      />
+    </Autocomplete.InputGroup>
+  </div>
+  <Autocomplete.Content>
+    <Autocomplete.Empty>No tags found.</Autocomplete.Empty>
+    <Autocomplete.List>
+      <Autocomplete.Collection>
+        {(tag) => <Autocomplete.Item key={tag} value={tag}>{tag}</Autocomplete.Item>}
+      </Autocomplete.Collection>
+    </Autocomplete.List>
+  </Autocomplete.Content>
+</Autocomplete>
+```
+
+`Content` provides the portal, positioner, popup, and shared padding. Place `Empty` and `Status` directly inside `Content`, alongside `List`; the list scrolls independently of that feedback.
+
+## With a Trigger
+
+```tsx preview
+import { CaretDownIcon } from '@phosphor-icons/react';
+import { Button } from 'ixia-ui-react/button';
+
+<Autocomplete items={['design', 'development', 'research']}>
+  <div className="flex w-full max-w-[24rem] flex-col gap-xs">
+    <label htmlFor="autocomplete-trigger-tags">Browse tags</label>
+    <Autocomplete.InputGroup variant="outline">
+      <Autocomplete.InputGroupInput id="autocomplete-trigger-tags"/>
+      <Autocomplete.InputGroupAddon>
+        <Autocomplete.Trigger
+          aria-label="Show tags"
+          render={<Button variant="ghost" size="small" />}
+        >
+          <CaretDownIcon aria-hidden="true" />
+        </Autocomplete.Trigger>
+      </Autocomplete.InputGroupAddon>
+    </Autocomplete.InputGroup>
+  </div>
+  <Autocomplete.Content>
+    <Autocomplete.Empty>No tags found.</Autocomplete.Empty>
+    <Autocomplete.List>
+      <Autocomplete.Collection>
+        {(tag) => <Autocomplete.Item key={tag} value={tag}>{tag}</Autocomplete.Item>}
+      </Autocomplete.Collection>
+    </Autocomplete.List>
+  </Autocomplete.Content>
+</Autocomplete>
+```
+
+## Object Items
+
+Objects shaped as `{ value, label }` use `label` for matching and input text; pass the full object to `Item.value`.
+
+```tsx preview
+<Autocomplete
+  items={[
+    { value: 'docs', label: 'Documentation' },
+    { value: 'feature', label: 'New feature' },
+    { value: 'fix', label: 'Bug fix' },
+  ]}
+  openOnInputClick
+>
+  <div className="flex w-full max-w-[24rem] flex-col gap-xs">
+    <label htmlFor="autocomplete-issue-type">Issue type</label>
+    <Autocomplete.InputGroup variant="secondary">
+      <Autocomplete.InputGroupInput id="autocomplete-issue-type"/>
+    </Autocomplete.InputGroup>
+  </div>
+  <Autocomplete.Content>
+    <Autocomplete.Empty>No issue types found.</Autocomplete.Empty>
+    <Autocomplete.List>
+      <Autocomplete.Collection>
+        {(item) => <Autocomplete.Item key={item.value} value={item}>{item.label}</Autocomplete.Item>}
+      </Autocomplete.Collection>
+    </Autocomplete.List>
+  </Autocomplete.Content>
+</Autocomplete>
+```
+
+## Inline Completion
+
+With `mode="both"`, arrow keys temporarily preview the highlighted suggestion in the input; Enter accepts it.
+
+```tsx preview
+<Autocomplete items={['design', 'development', 'research']} mode="both">
+  <div className="flex w-full max-w-[24rem] flex-col gap-xs">
+    <label htmlFor="autocomplete-inline-tags">Complete a tag</label>
+    <Autocomplete.InputGroup>
+      <Autocomplete.InputGroupInput
+        id="autocomplete-inline-tags"
+        placeholder="Start typing a tag"
+      />
+    </Autocomplete.InputGroup>
+  </div>
+  <Autocomplete.Content>
+    <Autocomplete.Empty>No tags found.</Autocomplete.Empty>
+    <Autocomplete.List>
+      <Autocomplete.Collection>
+        {(tag) => <Autocomplete.Item key={tag} value={tag}>{tag}</Autocomplete.Item>}
+      </Autocomplete.Collection>
+    </Autocomplete.List>
+  </Autocomplete.Content>
+</Autocomplete>
+```
+
+## Grouped Items
+
+Group related suggestions with `Group` and `GroupLabel`. An outer `Collection` renders the filtered groups, while each group's nested `Collection` renders its matching suggestions. With typed items, root callbacks such as `itemToStringValue` infer the individual item type, including for grouped lists.
+
+```tsx preview
+export const groupedTags = [
+  {
+    value: 'Type',
+    items: [
+      { id: 'feature', label: 'feature' },
+      { id: 'fix', label: 'fix' },
+      { id: 'docs', label: 'docs' },
+    ],
+  },
+  {
+    value: 'Component',
+    items: [
+      { id: 'accordion', label: 'component: accordion' },
+      { id: 'alert-dialog', label: 'component: alert dialog' },
+      { id: 'autocomplete', label: 'component: autocomplete' },
+    ],
+  },
+];
+
+<Autocomplete
+  itemToStringValue={(tag) => tag.label}
+  items={groupedTags}
+  mode="both"
+  openOnInputClick
+>
+  <div className="flex w-full max-w-[24rem] flex-col gap-xs">
+    <label htmlFor="autocomplete-grouped-tags">Search grouped tags</label>
+    <Autocomplete.InputGroup>
+      <Autocomplete.InputGroupInput
+        id="autocomplete-grouped-tags"
+        placeholder="Search tags or components"
+      />
+    </Autocomplete.InputGroup>
+  </div>
+  <Autocomplete.Content>
+    <Autocomplete.Empty>No grouped results found.</Autocomplete.Empty>
+    <Autocomplete.List>
+      <Autocomplete.Collection>
+        {(group) => (
+          <Autocomplete.Group key={group.value} items={group.items}>
+            <Autocomplete.GroupLabel>{group.value}</Autocomplete.GroupLabel>
+            <Autocomplete.Collection>
+              {(tag) => (
+                <Autocomplete.Item key={tag.id} value={tag}>
+                  {tag.label}
+                </Autocomplete.Item>
+              )}
+            </Autocomplete.Collection>
+          </Autocomplete.Group>
+        )}
+      </Autocomplete.Collection>
+    </Autocomplete.List>
+  </Autocomplete.Content>
+</Autocomplete>
+```
+
+## Async
+
+Load suggestions into state and pass the resulting array to `items`, not an async function. Set `filter={null}` when the search already filters results. The movie objects use `label` for their display and input text.
+
+This demo simulates a request with a short delay. Search by movie title or year, or enter `will_error` to see the error state.
+
+```tsx preview
+<AsyncMovieAutocomplete />
+```
+
+The preview uses this component. Replace `searchMovies` with your request; the cleanup ignores responses from an older query or an unmounted component.
+
+```tsx
+import { MagnifyingGlassIcon, SpinnerGapIcon } from '@phosphor-icons/react'
+import { Autocomplete } from 'ixia-ui-react/autocomplete'
+import { useEffect, useState } from 'react'
+
+interface Movie {
+  id: string
+  label: string
+  year: number
+}
+
+const movies: Movie[] = [
+  { id: '1', label: 'The Shawshank Redemption', year: 1994 },
+  { id: '2', label: 'The Godfather', year: 1972 },
+  { id: '3', label: 'The Dark Knight', year: 2008 },
+  { id: '4', label: 'Pulp Fiction', year: 1994 },
+  { id: '5', label: 'Fight Club', year: 1999 },
+  { id: '6', label: 'Inception', year: 2010 },
+  { id: '7', label: 'The Matrix', year: 1999 },
+  { id: '8', label: 'Interstellar', year: 2014 },
+  { id: '9', label: 'Parasite', year: 2019 },
+  { id: '10', label: 'Whiplash', year: 2014 },
+]
+
+async function searchMovies(query: string): Promise<{ movies: Movie[]; error?: string }> {
+  await new Promise<void>((resolve) => {
+    setTimeout(resolve, 400)
+  })
+
+  if (query.trim() === 'will_error') {
+    return { error: 'Failed to fetch movies. Please try again.', movies: [] }
+  }
+
+  const search = query.trim().toLowerCase()
+  return {
+    movies: movies.filter(
+      (movie) => movie.label.toLowerCase().includes(search) 
+      || String(movie.year).includes(search),
+    ),
+  }
+}
+
+export function AsyncMovieAutocomplete() {
+  const [searchValue, setSearchValue] = useState(''),
+    [searchResults, setSearchResults] = useState<Movie[]>([]),
+    [error, setError] = useState<string>(),
+    [isLoading, setIsLoading] = useState(false),
+    hasQuery = searchValue.trim().length > 0
+
+  useEffect(() => {
+    if (!hasQuery) {
+      return undefined
+    }
+
+    let cancelled = false
+    void searchMovies(searchValue).then((result) => {
+      if (!cancelled) {
+        setSearchResults(result.movies)
+        setError(result.error)
+        setIsLoading(false)
+      }
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [hasQuery, searchValue])
+
+  function handleValueChange(value: string) {
+    if (value === searchValue) {
+      return
+    }
+    setSearchValue(value)
+    setSearchResults([])
+    setError(undefined)
+    setIsLoading(value.trim().length > 0)
+  }
+
+  function getStatus() {
+    if (isLoading) {
+      return 'Searching...'
+    }
+    if (error) {
+      return error
+    }
+    if (!hasQuery) {
+      return 'Start typing to search movies.'
+    }
+    if (searchResults.length === 1) {
+      return '1 result found'
+    }
+    return `${searchResults.length} results found`
+  }
+
+  return (
+    <Autocomplete
+      filter={null}
+      itemToStringValue={(movie) => movie.label}
+      items={searchResults}
+      onValueChange={handleValueChange}
+      openOnInputClick
+      value={searchValue}
+    >
+      <div className="flex w-full max-w-[24rem] flex-col gap-xs">
+        <label htmlFor="autocomplete-async-movies">Search movies</label>
+        <Autocomplete.InputGroup>
+          <Autocomplete.InputGroupInput
+            id="autocomplete-async-movies"
+            placeholder="Search by title or year"
+          />
+          <Autocomplete.InputGroupAddon>
+            <MagnifyingGlassIcon aria-hidden="true" />
+          </Autocomplete.InputGroupAddon>
+        </Autocomplete.InputGroup>
+      </div>
+      <Autocomplete.Content>
+        {hasQuery && !isLoading && !error && (
+          <Autocomplete.Empty>No matching movies.</Autocomplete.Empty>
+        )}
+        <Autocomplete.Status>
+          {isLoading && <SpinnerGapIcon aria-hidden="true" className="size-xs animate-spin" />}
+          {getStatus()}
+        </Autocomplete.Status>
+        <Autocomplete.List>
+          <Autocomplete.Collection>
+            {(movie: Movie) => (
+              <Autocomplete.Item key={movie.id} value={movie}>
+                <span className="flex w-full items-center justify-between gap-sm">
+                  <span>{movie.label}</span>
+                  <span className="text-on-surface-variant">{movie.year}</span>
+                </span>
+              </Autocomplete.Item>
+            )}
+          </Autocomplete.Collection>
+        </Autocomplete.List>
+      </Autocomplete.Content>
+    </Autocomplete>
+  )
+}
+```
+
+## API Reference
+
+Autocomplete wraps [Base UI Autocomplete](https://base-ui.com/react/components/autocomplete). Label the input with a visible `label` or `aria-label`; a placeholder is not an accessible name.
+
+### Autocomplete
+
+Control input text with `value` and `onValueChange` on the root, not selection state; `Collection` renders the filtered items.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `AutocompleteProps['items']` | - | Suggestions as a flat array or groups containing `items`. |
+| `defaultValue` | `AutocompleteProps['defaultValue']` | - | Initial uncontrolled input text. |
+| `value` | `AutocompleteProps['value']` | - | Controlled input text. |
+| `onValueChange` | `AutocompleteProps['onValueChange']` | - | Receives input text and event details, including item acceptance. |
+| `name` | `string` | - | Field name used for form submission. |
+| `mode` | `'list'` \| `'both'` \| `'inline'` \| `'none'` | `'list'` | Controls filtering and inline completion. |
+| `autoHighlight` | `boolean` \| `'always'` | `false` | Highlights the first match while typing, or whenever open. |
+| `highlightItemOnHover` | `boolean` | `true` | Highlights suggestions on pointer hover. |
+| `keepHighlight` | `boolean` | `false` | Preserves the highlight when the pointer leaves the list. |
+| `openOnInputClick` | `boolean` | `false` | Opens suggestions when the input is clicked. |
+| `grid` | `boolean` | `false` | Enables grid navigation for suggestions. |
+| `disabled` | `boolean` | `false` | Disables input and popup interaction. |
+| `defaultOpen` | `boolean` | `false` | Opens suggestions initially. |
+| `open` | `boolean` | - | Controls popup visibility. |
+| `onOpenChange` | `AutocompleteProps['onOpenChange']` | - | Receives popup visibility and event details. |
+| `itemToStringValue` | `AutocompleteProps['itemToStringValue']` | - | Converts custom object items into input text. |
+| `filter` | `AutocompleteProps['filter']` | Built-in matcher | Use `null` when items are already filtered externally. |
+| `limit` | `number` | `-1` | Maximum visible results; `-1` means no limit. |
+
+### Autocomplete.InputGroup
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'primary'` \| `'secondary'` \| `'outline'` \| `'ghost'` | `'primary'` | Visual treatment of the input container. |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | Size of the input container. |
+| `children` | `React.ReactNode` | - | Input and optional addons or trigger. |
+
+### Autocomplete.InputGroupInput
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | - | Connects the input to a visible label. |
+| `aria-label` | `string` | - | Names the input when no visible label is present. |
+| `placeholder` | `string` | - | Optional hint for the empty input. |
+
+### Autocomplete.Content
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `sideOffset` | `number` | `12` | Distance in pixels between the input and popup. |
+| `children` | `React.ReactNode` | - | A list and optional empty or status feedback. |
+
+### Autocomplete.List
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `AutocompleteListProps['children']` | - | Items, collections, or groups in the scrollable list. |
+| `className` | `string` | - | Additional classes for the list. |
+
+### Autocomplete.Collection
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `AutocompleteCollectionProps['children']` | - | Render function called for each filtered item. |
+
+### Autocomplete.Item
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `AutocompleteItemProps['value']` | - | The suggestion represented by the item. |
+| `disabled` | `boolean` | `false` | Prevents accepting this suggestion. |
+
+### Autocomplete.GridContent
+
+Use `grid` on the root with `GridContent`. It includes a search input, empty state, and list for `Row` and `GridItem` children, so do not add another `List`. `GridContent` does not expose a separate label prop for its search input.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `emptyText` | `string` | - | Message displayed when no grid suggestions match. |
+| `placeholder` | `string` | `'Search…'` | Search input placeholder and popup label. |
+| `variant` | `'primary'` \| `'secondary'` \| `'outline'` \| `'ghost'` | `'primary'` | Visual treatment of the search input container. |
+| `sideOffset` | `number` | `4` | Distance in pixels between the trigger and popup. |
+
+`Trigger` accepts [Base UI Trigger props](https://base-ui.com/react/components/autocomplete#trigger), including `render`. `Empty` displays a no-results message, `Status` announces updates, and `Group` with `GroupLabel` labels related suggestions.

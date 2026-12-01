@@ -1,0 +1,50 @@
+---
+title: プログレス
+description: タスクの進行状況を示します。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/progress
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-progress--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Progress } from 'ixia-ui-react/progress'
+```
+
+## 使い方
+
+```tsx preview
+<Progress currentIndex={2} className="max-w-lg">
+  <Progress.Indicator>
+    <Progress.Label>1</Progress.Label>
+    <Progress.Title>アカウント</Progress.Title>
+    <Progress.Description>詳細を設定</Progress.Description>
+  </Progress.Indicator>
+  <Progress.Bar />
+  <Progress.Indicator>
+    <Progress.Label>2</Progress.Label>
+    <Progress.Title>確認</Progress.Title>
+    <Progress.Description>メールアドレスを確認</Progress.Description>
+  </Progress.Indicator>
+  <Progress.Bar />
+  <Progress.Indicator>
+    <Progress.Label>3</Progress.Label>
+    <Progress.Title>完了</Progress.Title>
+    <Progress.Description>設定を確認</Progress.Description>
+  </Progress.Indicator>
+</Progress>
+```
+
+`currentIndex` は 1 から始まります。インジケーターとバーは交互に配置してください。このコンポーネントは現在およびそれ以前のインジケーターの位置をスタイリングしますが、ステップの状態は管理しません。
+
+## API リファレンス
+
+| パーツ / プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `Progress.currentIndex` | `number` | - | 必須。現在のステップを示す 1 から始まるインデックスです。 |
+| `Progress.Indicator` | `ProgressIndicatorProps` | - | ステップマーカーと、任意のタイトルおよび説明を表示します。 |
+| `Progress.Bar` | `ProgressBarProps` | - | 隣接するステップマーカーをつなぎます。 |
+| `Progress.Label` | `ProgressLabelProps` | - | ステップ番号または完了アイコンを表示します。 |
+| `Progress.Title` | `ProgressTitleProps` | - | マーカーの下にステップのタイトルを表示します。 |
+| `Progress.Description` | `ProgressDescriptionProps` | - | マーカーの下に補足説明を表示します。 |

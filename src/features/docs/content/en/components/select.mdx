@@ -1,0 +1,70 @@
+---
+title: Select
+description: Lets users choose one option from a dropdown list.
+baseUI: https://base-ui.com/react/components/select
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/select
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-select--overview
+category: Component
+---
+
+import { CaretUpDownIcon } from '@phosphor-icons/react'
+
+## Import
+
+```tsx
+import { CaretUpDownIcon } from '@phosphor-icons/react'
+import { Select } from 'ixia-ui-react/select'
+```
+
+## Usage
+
+```tsx preview
+<Select
+  items={[
+    { label: 'Gala', value: 'gala' },
+    { label: 'Fuji', value: 'fuji' },
+    { label: 'Granny Smith', value: 'granny-smith' },
+  ]}
+>
+  <Select.Trigger aria-label="Choose an apple">
+    <Select.Value placeholder="Choose an apple" />
+    <Select.Icon>
+      <CaretUpDownIcon />
+    </Select.Icon>
+  </Select.Trigger>
+  <Select.Popup alignItemWithTrigger={false}>
+    <Select.List>
+      <Select.Item value="gala">
+        <Select.Title>Gala</Select.Title>
+      </Select.Item>
+      <Select.Item value="fuji">
+        <Select.Title>Fuji</Select.Title>
+      </Select.Item>
+      <Select.Item value="granny-smith">
+        <Select.Title>Granny Smith</Select.Title>
+      </Select.Item>
+    </Select.List>
+  </Select.Popup>
+</Select>
+```
+
+The trigger needs an accessible name; add `aria-label` when there is no visible label. `alignItemWithTrigger={false}` gives the popup conventional dropdown positioning instead of aligning the selected item over the trigger.
+
+## API Reference
+
+`Select` wraps [Base UI Select](https://base-ui.com/react/components/select). It supports Base UI root props and the compound parts shown above. Select uses keyboard typeahead but does not filter; use a combobox for large searchable option sets.
+
+| Part / prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `Select.multiple` | `boolean` | `false` | Allows selecting more than one item. |
+| `Select.defaultValue` | `SelectProps<Value, Multiple>['defaultValue']` | - | Sets the initial value for an uncontrolled select; single mode accepts a value or `null`, multiple mode accepts an array or `null`. |
+| `Select.value` | `SelectProps<Value, Multiple>['value']` | - | Controls the selected value or values. |
+| `Select.onValueChange` | `SelectProps<Value, Multiple>['onValueChange']` | - | Called with the new selection and Base UI event details. |
+| `Select.items` | `Record<string, React.ReactNode> \| readonly { label: React.ReactNode; value: Value }[]` | - | Provides labels for selected values when using `Select.Value`. |
+| `Select.isItemEqualToValue` | `(itemValue: Value, value: Value) => boolean` | - | Compares an item value with the selected value. |
+| `Select.itemToStringLabel` | `(itemValue: Value) => string` | - | Converts an item value to its text label. |
+| `Select.itemToStringValue` | `(itemValue: Value) => string` | - | Converts an item value to its submitted string value. |
+| `Select.Trigger.variant` | `'ghost'` \| `'outline'` \| `'primary'` \| `'secondary'` | `'primary'` | Sets the trigger's visual treatment. |
+| `Select.Trigger.size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | Sets the trigger size. |
+| `Select.Popup.alignItemWithTrigger` | `boolean` | `true` | Aligns the selected item with the trigger value; set to `false` for a standard dropdown. |
+| `Select.Item.value` | `Value` | - | Required; identifies an option. |

@@ -1,0 +1,36 @@
+---
+title: Radar Ping
+description: An animated pulse that draws attention to a point or status.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/radar-ping
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-radar-ping--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { RadarPing } from 'ixia-ui-react/radar-ping'
+```
+
+## Usage
+
+```tsx preview
+<div className="relative inline-flex">
+  <span>
+    Notifications<span className="sr-only">, 3 unread</span>
+  </span>
+  <RadarPing aria-hidden="true" tone="error">3</RadarPing>
+</div>
+```
+
+Place the badge inside a `relative` container. The pulse is disabled automatically for reduced-motion preferences; use `hidePing` for a static dot.
+
+## API Reference
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | Sets the dot size and its offset from the container corner. |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | Sets the dot and pulse color. |
+| `hidePing` | `boolean` | `false` | Hides the animated pulse but keeps the dot. |
+| `children` | `React.ReactNode` | - | Renders optional content, such as a count, inside the dot. |
+| `className` | `string` | - | Adds CSS classes to the badge container. |

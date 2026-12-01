@@ -1,0 +1,39 @@
+---
+title: スケルトン
+description: コンテンツの読み込み中であることを示すプレースホルダーです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/skeleton
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-skeleton--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Skeleton } from 'ixia-ui-react/skeleton'
+```
+
+## 使い方
+
+置き換えるコンテンツに近いサイズを、それぞれのプレースホルダーに設定します。
+
+```tsx preview
+<div aria-busy="true" aria-label="プロフィールを読み込み中" className="flex items-center gap-md" role="status">
+  <Skeleton aria-hidden="true" className="size-md shrink-0 rounded-full" />
+  <div className="flex-1 space-y-xs">
+    <Skeleton aria-hidden="true" className="h-2xs w-xl rounded-sm" />
+    <Skeleton aria-hidden="true" className="h-3xs w-lg rounded-sm" />
+  </div>
+</div>
+```
+
+Skeleton は表示専用です。周囲の領域で支援技術に読み込み状態を伝え、装飾用のプレースホルダーは `aria-hidden` で隠してください。
+
+## API リファレンス
+
+`Skeleton` は `div` をレンダーし、そのネイティブ属性を受け取ります。
+
+| プロパティ | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `className` | `string` | パルスアニメーション、`rounded-lg`、`bg-surface-2`、`shadow-sm` | プレースホルダーの形状、サイズ、スタイルを設定します。 |
+| `children` | `React.ReactNode` | — | 任意の子コンテンツです。 |
+| その他の `div` プロパティ | `React.ComponentProps<'div'>` | — | `aria-hidden`、`aria-label`、`aria-busy` などの属性が含まれます。 |

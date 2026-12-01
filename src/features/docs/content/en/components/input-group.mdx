@@ -1,0 +1,39 @@
+---
+title: Input Group
+description: Combines an input with addons such as icons, text, or buttons.
+baseUI: https://base-ui.com/react/components/input
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-input-group--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { InputGroup } from 'ixia-ui-react/input-group'
+```
+
+## Usage
+
+```tsx preview
+<InputGroup>
+  <InputGroup.Addon>https://</InputGroup.Addon>
+  <InputGroup.Input aria-label="Website address" placeholder="example.com" />
+</InputGroup>
+```
+
+Add text, icons, or other inline content with `InputGroup.Addon`. `InputGroup.Separator` adds a visual divider between adjacent parts.
+
+## API Reference
+
+`InputGroup.Input` wraps Base UI's [Input](https://base-ui.com/react/components/input). The group root and its parts accept their corresponding HTML or Base UI input props.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'ghost'` \| `'outline'` \| `'primary'` \| `'secondary'` | `'primary'` | Surface style for the group. |
+| `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | Size applied to the group. |
+| `InputGroup.Input` `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | Input size. |
+| `InputGroup.Addon` `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | Addon text and icon size. |
+| `children` | `React.ReactNode` | — | Group contents, such as `InputGroup.Input`, `InputGroup.Addon`, and `InputGroup.Separator`. |
+| `className` | `string` | — | Adds CSS classes to the group. |
+
+Give the input an accessible name with a visible `<label>` or `aria-label`; addon text is not automatically used as its label.

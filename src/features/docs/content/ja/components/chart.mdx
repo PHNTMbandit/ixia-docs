@@ -1,0 +1,99 @@
+---
+title: チャート
+description: テーマ対応のアクセシブルなチャートでデータを視覚化します。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/chart
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-chart--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartTooltipIndicator,
+  ChartTooltipLabel,
+  ChartTooltipName,
+  ChartTooltipPayload,
+  ChartTooltipValue,
+} from 'ixia-ui-react/chart'
+import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts'
+```
+
+`recharts` は Ixia UI の任意のピア依存関係ですが、このサブパスを使う場合は必須です。
+
+## 使い方
+
+```tsx preview
+<ChartContainer
+  config={{ visits: { label: '訪問数', color: '#2563eb' } }}
+  className="min-h-[320px] w-full"
+>
+  <AreaChart
+    accessibilityLayer
+    aria-label="月別の訪問数"
+    data={[
+      { month: '1月', visits: 186 },
+      { month: '2月', visits: 305 },
+      { month: '3月', visits: 237 },
+      { month: '4月', visits: 273 },
+    ]}
+  >
+    <CartesianGrid vertical={false} />
+    <XAxis dataKey="month" tickFormatter={(month) => month.slice(0, 3)} />
+    <ChartTooltip
+      content={
+        <ChartTooltipContent>
+          <ChartTooltipLabel />
+          <ChartTooltipPayload>
+            <ChartTooltipIndicator />
+            <ChartTooltipName />
+            <ChartTooltipValue />
+          </ChartTooltipPayload>
+        </ChartTooltipContent>
+      }
+    />
+    <Area dataKey="visits" fill="#2563eb" stroke="#2563eb" />
+  </AreaChart>
+</ChartContainer>
+```
+
+`ChartContainer` はレスポンシブなサイズとテーマ対応スタイルを提供します。利用可能な幅と高さを指定してください。`accessibilityLayer` を有効にすると、キーボードでチャートを操作できます。
+
+## API リファレンス
+
+チャートを使うアプリケーションに `recharts` をインストールしてください。`config` の各キーはチャート系列の `dataKey` と一致させます。`color` またはライト／ダーク両方の色を含む `theme` マップを指定してください。
+
+| パーツ | 説明 |
+| --- | --- |
+| `ChartContainer` | 必須のレスポンシブラッパーで、系列設定を保持します。 |
+| `ChartTooltip` | Recharts のツールチップラッパーです。 |
+| `ChartTooltipContent` | ツールチップ内容のラッパーです。中に以下のペイロードパーツを組み合わせます。 |
+| `ChartTooltipLabel` | アクティブなカテゴリラベルを表示します。 |
+| `ChartTooltipPayload` | 1 系列分の行コンテキストを提供します。 |
+| `ChartTooltipIndicator` | 系列の色を表示します。既定の `shape` は `'circle'` です。 |
+| `ChartTooltipName` | アクティブな系列名を表示します。 |
+| `ChartTooltipValue` | アクティブな系列値を表示します。 |
+| `ChartTooltipIcon` | 設定された系列アイコンを表示します。 |
+| `ChartLegend` | Recharts の凡例ラッパーです。 |
+| `ChartLegendContent` | 系列設定を使って凡例項目をレンダーします。 |
+| `ChartLegendIndicator` | 凡例の系列色を表示します。既定の `shape` は `'circle'` です。 |
+| `ChartLegendIcon` | 設定された系列アイコンを表示します。 |
+| `ChartLegendLabel` | 設定された系列ラベルを表示します。 |
+| `ChartLinearGradient` | `{ id, stopColor }` の項目から SVG グラデーション定義を追加します。 |
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `ChartContainer.config` | `ChartConfig` | 必須 | 系列キーをラベル、アイコン、色に対応付けます。 |
+| `ChartContainer.id` | `string` | 生成 ID | チャートの安定した DOM 識別子を設定します。 |
+| `ChartContainer.initialDimension` | `{ width: number; height: number }` | - | 初期レスポンシブサイズを設定します。 |
+| `ChartContainer.className` | `string` | - | 必要に応じて高さを含むクラスをラッパーに追加します。 |
+| `ChartTooltip` のプロパティ | Recharts `TooltipProps` | - | `content` など Recharts のツールチッププロパティを受け取ります。 |
+| `ChartLegend` のプロパティ | Recharts `LegendProps` | - | Recharts の凡例プロパティを受け取ります。 |
+| `ChartTooltipIndicator.shape` | `'circle'` \| `'square'` \| `'diamond'` \| `'triangle'` \| `'wye'` \| `'line'` | `'circle'` | ツールチップの色マーカーの形状を設定します。 |
+| `ChartLegendIndicator.shape` | `'circle'` \| `'square'` \| `'diamond'` \| `'triangle'` \| `'wye'` \| `'line'` | `'circle'` | 凡例の色マーカーの形状を設定します。 |
+| `ChartLinearGradient.gradients` | `{ id: string; stopColor: string }[]` | 必須 | ID と停止色で SVG グラデーションを定義します。 |
+
+`ChartConfig` は各系列キーを `{ label?: string; icon?: React.ComponentType; color?: string }` または `{ label?: string; icon?: React.ComponentType; theme: { light: string; dark: string } }` に対応付けます。ツールチップと凡例の内容は、それぞれ対応する Recharts のプロパティを受け取ります。その他のチャート要素は `recharts` から直接インポートしてください。

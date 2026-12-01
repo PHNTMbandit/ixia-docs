@@ -1,13 +1,13 @@
-import { TranslateIcon } from '@phosphor-icons/react'
+import { TranslateIcon } from '@phosphor-icons/react/dist/ssr'
 import {
-  cn,
   Select,
   SelectItem,
   SelectList,
   SelectPopup,
   SelectTrigger,
   SelectValue,
-} from 'dawn-ui-react'
+} from 'ixia-ui-react/select'
+import { cn } from 'ixia-ui-react/utils'
 
 import { m } from '@/paraglide/messages'
 import { getLocale, locales, setLocale } from '@/paraglide/runtime'
@@ -31,11 +31,11 @@ export function LanguageSelect({ className, ref, ...props }: LanguageSelectProps
         variant="ghost"
         aria-label={m['common.languageSelector']()}
         {...props}
-        className={cn('w-full', className)}
+        className={cn('', className)}
         ref={ref}
       >
         <SelectValue>
-          <TranslateIcon weight="bold" />
+          <TranslateIcon />
         </SelectValue>
       </SelectTrigger>
       <SelectPopup>

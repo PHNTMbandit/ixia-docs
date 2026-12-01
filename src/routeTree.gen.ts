@@ -10,75 +10,134 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SecureRouteImport } from './routes/_secure'
-import { Route as SignInRouteImport } from './routes/sign-in'
-import { Route as SecureDashboardRouteImport } from './routes/_secure/dashboard'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as DocsRouteRouteImport } from './routes/docs/route'
+import { Route as PlaygroundRouteImport } from './routes/playground'
+import { Route as ReleasesRouteImport } from './routes/releases'
+import { Route as DocsIndexRouteImport } from './routes/docs/index'
+import { Route as DocsComponentsIndexRouteImport } from './routes/docs/components.index'
+import { Route as DocsComponentsSlugRouteImport } from './routes/docs/components.$slug'
+import { Route as DocsOverviewSlugRouteImport } from './routes/docs/overview.$slug'
+import { Route as DocsStylingSlugRouteImport } from './routes/docs/styling.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SecureRoute = SecureRouteImport.update({
-  id: '/_secure',
+const DocsRouteRoute = DocsRouteRouteImport.update({
+  id: '/docs',
+  path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignInRoute = SignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
+const PlaygroundRoute = PlaygroundRouteImport.update({
+  id: '/playground',
+  path: '/playground',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SecureDashboardRoute = SecureDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => SecureRoute,
-} as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
+const ReleasesRoute = ReleasesRouteImport.update({
+  id: '/releases',
+  path: '/releases',
   getParentRoute: () => rootRouteImport,
+} as any)
+const DocsIndexRoute = DocsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsIndexRoute = DocsComponentsIndexRouteImport.update({
+  id: '/components/',
+  path: '/components/',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsComponentsSlugRoute = DocsComponentsSlugRouteImport.update({
+  id: '/components/$slug',
+  path: '/components/$slug',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsOverviewSlugRoute = DocsOverviewSlugRouteImport.update({
+  id: '/overview/$slug',
+  path: '/overview/$slug',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
+const DocsStylingSlugRoute = DocsStylingSlugRouteImport.update({
+  id: '/styling/$slug',
+  path: '/styling/$slug',
+  getParentRoute: () => DocsRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/sign-in': typeof SignInRoute
-  '/dashboard': typeof SecureDashboardRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/docs': typeof DocsRouteRouteWithChildren
+  '/playground': typeof PlaygroundRoute
+  '/releases': typeof ReleasesRoute
+  '/docs/': typeof DocsIndexRoute
+  '/docs/components/$slug': typeof DocsComponentsSlugRoute
+  '/docs/overview/$slug': typeof DocsOverviewSlugRoute
+  '/docs/styling/$slug': typeof DocsStylingSlugRoute
+  '/docs/components/': typeof DocsComponentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/sign-in': typeof SignInRoute
-  '/dashboard': typeof SecureDashboardRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/playground': typeof PlaygroundRoute
+  '/releases': typeof ReleasesRoute
+  '/docs': typeof DocsIndexRoute
+  '/docs/components/$slug': typeof DocsComponentsSlugRoute
+  '/docs/overview/$slug': typeof DocsOverviewSlugRoute
+  '/docs/styling/$slug': typeof DocsStylingSlugRoute
+  '/docs/components': typeof DocsComponentsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/_secure': typeof SecureRouteWithChildren
-  '/sign-in': typeof SignInRoute
-  '/_secure/dashboard': typeof SecureDashboardRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/docs': typeof DocsRouteRouteWithChildren
+  '/playground': typeof PlaygroundRoute
+  '/releases': typeof ReleasesRoute
+  '/docs/': typeof DocsIndexRoute
+  '/docs/components/$slug': typeof DocsComponentsSlugRoute
+  '/docs/overview/$slug': typeof DocsOverviewSlugRoute
+  '/docs/styling/$slug': typeof DocsStylingSlugRoute
+  '/docs/components/': typeof DocsComponentsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sign-in' | '/dashboard' | '/api/auth/$'
+  fullPaths:
+    | '/'
+    | '/docs'
+    | '/playground'
+    | '/releases'
+    | '/docs/'
+    | '/docs/components/$slug'
+    | '/docs/overview/$slug'
+    | '/docs/styling/$slug'
+    | '/docs/components/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sign-in' | '/dashboard' | '/api/auth/$'
+  to:
+    | '/'
+    | '/playground'
+    | '/releases'
+    | '/docs'
+    | '/docs/components/$slug'
+    | '/docs/overview/$slug'
+    | '/docs/styling/$slug'
+    | '/docs/components'
   id:
     | '__root__'
     | '/'
-    | '/_secure'
-    | '/sign-in'
-    | '/_secure/dashboard'
-    | '/api/auth/$'
+    | '/docs'
+    | '/playground'
+    | '/releases'
+    | '/docs/'
+    | '/docs/components/$slug'
+    | '/docs/overview/$slug'
+    | '/docs/styling/$slug'
+    | '/docs/components/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  SecureRoute: typeof SecureRouteWithChildren
-  SignInRoute: typeof SignInRoute
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  DocsRouteRoute: typeof DocsRouteRouteWithChildren
+  PlaygroundRoute: typeof PlaygroundRoute
+  ReleasesRoute: typeof ReleasesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -90,53 +149,90 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_secure': {
-      id: '/_secure'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof SecureRouteImport
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sign-in': {
-      id: '/sign-in'
-      path: '/sign-in'
-      fullPath: '/sign-in'
-      preLoaderRoute: typeof SignInRouteImport
+    '/playground': {
+      id: '/playground'
+      path: '/playground'
+      fullPath: '/playground'
+      preLoaderRoute: typeof PlaygroundRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_secure/dashboard': {
-      id: '/_secure/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof SecureDashboardRouteImport
-      parentRoute: typeof SecureRoute
-    }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
+    '/releases': {
+      id: '/releases'
+      path: '/releases'
+      fullPath: '/releases'
+      preLoaderRoute: typeof ReleasesRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/docs/': {
+      id: '/docs/'
+      path: '/'
+      fullPath: '/docs/'
+      preLoaderRoute: typeof DocsIndexRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/docs/components/': {
+      id: '/docs/components/'
+      path: '/components'
+      fullPath: '/docs/components/'
+      preLoaderRoute: typeof DocsComponentsIndexRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/docs/components/$slug': {
+      id: '/docs/components/$slug'
+      path: '/components/$slug'
+      fullPath: '/docs/components/$slug'
+      preLoaderRoute: typeof DocsComponentsSlugRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/docs/overview/$slug': {
+      id: '/docs/overview/$slug'
+      path: '/overview/$slug'
+      fullPath: '/docs/overview/$slug'
+      preLoaderRoute: typeof DocsOverviewSlugRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
+    '/docs/styling/$slug': {
+      id: '/docs/styling/$slug'
+      path: '/styling/$slug'
+      fullPath: '/docs/styling/$slug'
+      preLoaderRoute: typeof DocsStylingSlugRouteImport
+      parentRoute: typeof DocsRouteRoute
     }
   }
 }
 
-interface SecureRouteChildren {
-  SecureDashboardRoute: typeof SecureDashboardRoute
+interface DocsRouteRouteChildren {
+  DocsIndexRoute: typeof DocsIndexRoute
+  DocsComponentsSlugRoute: typeof DocsComponentsSlugRoute
+  DocsOverviewSlugRoute: typeof DocsOverviewSlugRoute
+  DocsStylingSlugRoute: typeof DocsStylingSlugRoute
+  DocsComponentsIndexRoute: typeof DocsComponentsIndexRoute
 }
 
-const SecureRouteChildren: SecureRouteChildren = {
-  SecureDashboardRoute: SecureDashboardRoute,
+const DocsRouteRouteChildren: DocsRouteRouteChildren = {
+  DocsIndexRoute: DocsIndexRoute,
+  DocsComponentsSlugRoute: DocsComponentsSlugRoute,
+  DocsOverviewSlugRoute: DocsOverviewSlugRoute,
+  DocsStylingSlugRoute: DocsStylingSlugRoute,
+  DocsComponentsIndexRoute: DocsComponentsIndexRoute,
 }
 
-const SecureRouteWithChildren =
-  SecureRoute._addFileChildren(SecureRouteChildren)
+const DocsRouteRouteWithChildren = DocsRouteRoute._addFileChildren(
+  DocsRouteRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  SecureRoute: SecureRouteWithChildren,
-  SignInRoute: SignInRoute,
-  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  DocsRouteRoute: DocsRouteRouteWithChildren,
+  PlaygroundRoute: PlaygroundRoute,
+  ReleasesRoute: ReleasesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

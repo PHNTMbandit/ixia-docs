@@ -1,0 +1,37 @@
+---
+title: トグル
+description: 押すたびにオンとオフを切り替えられる 2 状態のボタンです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/toggle
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-toggle--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Toggle } from 'ixia-ui-react/toggle'
+```
+
+## 使い方
+
+```tsx preview
+<Toggle defaultPressed>後で見るに保存</Toggle>
+```
+
+アイコンのみのトグルには `aria-label` を指定してください。`ToggleGroup` 内では、各トグルに一意の `value` を指定します。
+
+## API リファレンス
+
+`Toggle` は [Base UI Toggle](https://base-ui.com/react/components/toggle) をラップし、そのプロパティを受け取ります。
+
+| プロパティ | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `value` | `string` | — | グループ内でこのトグルを識別します。 |
+| `pressed` | `boolean` | — | 制御される押下状態です。 |
+| `defaultPressed` | `boolean` | `false` | 非制御モードでの初期押下状態です。 |
+| `onPressedChange` | `(pressed: boolean, eventDetails) => void` | — | 押下状態が変わったときに呼び出されます。 |
+| `disabled` | `boolean` | `false` | 操作を無効にします。 |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | ボタンのサイズです。上書きしない限り、親の `ToggleGroup` から継承します。 |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | カラーのトーンです。 |
+| `children` | `React.ReactNode` \| `(state: ToggleState) => React.ReactNode` | — | ラベル、または `pressed` と `disabled` を受け取るコンテンツ関数です。 |
+| その他のプロパティ | Base UI `Toggle` のプロパティとネイティブのボタン属性 | — | `aria-*` や `className` を含みます。レンダーされる要素は常にボタンです。 |

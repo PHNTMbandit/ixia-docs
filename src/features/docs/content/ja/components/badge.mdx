@@ -1,0 +1,99 @@
+---
+title: バッジ
+description: ステータス、件数、カテゴリを強調する小さなラベルです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/badge
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-badge--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Badge } from 'ixia-ui-react/badge'
+```
+
+## 使い方
+
+`Badge` の中にラベル、件数、またはアイコンを配置すると、コンパクトなタグとして表示されます。
+
+```tsx preview
+<Badge>バッジ</Badge>
+```
+
+## バリアント
+
+`Badge` の `variant` プロパティで、塗りつぶし、枠線のみのアウトライン、淡い背景のソフトを切り替えます。
+
+```tsx preview
+<Badge variant="fill">塗りつぶし</Badge>
+<Badge variant="outline">アウトライン</Badge>
+<Badge variant="soft">ソフト</Badge>
+```
+
+## トーン
+
+`Badge` の `tone` プロパティで、セマンティックカラーを設定します。
+
+```tsx preview
+<Badge tone="brand">ブランド</Badge>
+<Badge tone="accent">アクセント</Badge>
+<Badge tone="neutral">ニュートラル</Badge>
+<Badge tone="error">エラー</Badge>
+<Badge tone="info">情報</Badge>
+<Badge tone="success">成功</Badge>
+<Badge tone="warning">警告</Badge>
+```
+
+## サイズ
+
+`Badge` の `size` プロパティで、高さ、テキスト、アイコンのサイズをまとめて調整します。
+
+```tsx preview
+<Badge size="medium">中</Badge>
+<Badge size="large">大</Badge>
+```
+
+## アイコン付き
+
+`Badge` の中でラベルの前にアイコンを配置します。アイコンはテキストに合わせて自動的にサイズ調整されます。
+
+```tsx preview
+import { CheckCircleIcon, WarningIcon } from '@phosphor-icons/react';
+
+<Badge tone="success" variant="soft"><CheckCircleIcon /> 確認済み</Badge>
+<Badge tone="warning" variant="outline"><WarningIcon /> 要確認</Badge>
+```
+
+## アイコンのみ
+
+`Badge` の中にラベルなしでアイコンを 1 つだけ配置すると、パディングのない正方形のバッジになります。
+
+```tsx preview
+import { CheckCircleIcon, WarningIcon } from '@phosphor-icons/react';
+
+<Badge size="medium" tone="success"><CheckCircleIcon /></Badge>
+<Badge size="large" tone="warning"><WarningIcon /></Badge>
+```
+
+## 件数
+
+`Badge` の中に数値を配置すると、件数インジケーターとして使用できます。
+
+```tsx preview
+<Badge tone="error">12</Badge>
+<Badge tone="warning">3</Badge>
+<Badge tone="success">52</Badge>
+```
+
+## API リファレンス
+
+Badge は操作を伴わない `div` をレンダーし、[共通 DOM プロパティ](https://react.dev/reference/react-dom/components/common)を受け取ります。また、`BadgeProps` 型をエクスポートします。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `variant` | `'fill'` \| `'outline'` \| `'soft'` | `'fill'` | バッジの視覚的なスタイルです。 |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | バッジのセマンティックカラーです。 |
+| `size` | `'medium'` \| `'large'` | `'medium'` | バッジ、テキスト、アイコンのサイズを設定します。 |
+| `children` | `React.ReactNode` | - | 表示するラベル、件数、またはアイコンです。 |
+| `className` | `string` | - | ルート要素に CSS クラスを追加します。 |
+| `ref` | `React.Ref<HTMLDivElement>` | - | ルート要素への参照です。 |

@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { URL } from 'node:url'
 
+import contentCollections from '@content-collections/vite'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import tailwindcss from '@tailwindcss/vite'
@@ -14,6 +15,7 @@ import { playwright } from 'vite-plus/test/browser-playwright'
 export default defineConfig({
   fmt: {
     ignorePatterns: [
+      '.content-collections/**',
       'dist/**',
       'storybook-static/**',
       'coverage/**',
@@ -21,6 +23,7 @@ export default defineConfig({
       'src/routeTree.gen.ts',
       'CHANGELOG.md',
       'pnpm-lock.yaml',
+      'src/features/docs/content/**',
     ],
     semi: false,
     singleQuote: true,
@@ -48,6 +51,7 @@ export default defineConfig({
     },
     globals: {},
     ignorePatterns: [
+      '.content-collections/**',
       '**/*.stories.tsx',
       '.storybook/**',
       'src/routeTree.gen.ts',
@@ -72,6 +76,7 @@ export default defineConfig({
         ],
         rules: {
           'import/no-nodejs-modules': 'off',
+          'react-perf/jsx-no-new-array-as-prop': 'off',
           'react/no-array-index-key': 'off',
           'typescript/no-explicit-any': 'off',
         },
@@ -79,6 +84,18 @@ export default defineConfig({
       {
         files: ['**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}', 'src/tests/setup.ts'],
         plugins: ['vitest'],
+      },
+      {
+        files: ['src/features/docs/components/async-movie-autocomplete.tsx'],
+        rules: {
+          'unicorn/no-null': 'off',
+        },
+      },
+      {
+        files: ['src/routes/**/*.{ts,tsx}'],
+        rules: {
+          'sort-keys': 'off',
+        },
       },
     ],
     plugins: [
@@ -110,11 +127,14 @@ export default defineConfig({
       'import/no-named-export': 'off',
       'import/no-unassigned-import': 'off',
       'import/prefer-default-export': 'off',
+      'max-statements': 'off',
       'no-duplicate-imports': 'off',
       'no-magic-numbers': 'off',
       'no-unused-vars': 'error',
+      'one-var': ['warn', 'consecutive'],
       'react-in-jsx-scope': 'off',
       'react-perf/jsx-no-jsx-as-prop': 'off',
+      'react-perf/jsx-no-new-array-as-prop': 'off',
       'react-perf/jsx-no-new-function-as-prop': 'off',
       'react-perf/jsx-no-new-object-as-prop': 'off',
       'react/button-has-type': 'warn',
@@ -192,7 +212,6 @@ export default defineConfig({
     include: ['@phosphor-icons/react', '@tanstack/react-form', '@tanstack/react-form-start'],
   },
   plugins: lazyPlugins(() => [
-    // Register application framework, styling, localization, and React integrations here.
     devtools(),
     paraglideVitePlugin({
       outdir: './src/paraglide',
@@ -202,18 +221,20 @@ export default defineConfig({
     tanstackStart(),
     nitro(),
     viteReact({ compiler: true }),
+    contentCollections(),
   ]),
   resolve: {
     alias: {
       '@': new URL('src', import.meta.url).pathname,
     },
   },
-  // TODO: delete once dawn-ui-react is updated to rc.7 (CSS import moved out of JS bundle)
+  server: {
+    open: true,
+  },
   ssr: {
-    noExternal: ['dawn-ui-react', '@daypicker/react'],
+    noExternal: ['ixia-ui-react', '@daypicker/react'],
   },
   staged: {
-    // These commands are run for matching staged files by the Vite+ Git hook dispatcher.
     '*.{css,json,md,yml,yaml}': 'vp fmt --write --no-error-on-unmatched-pattern',
     '*.{js,jsx,ts,tsx}': 'vp check --fix --no-error-on-unmatched-pattern',
   },
@@ -229,6 +250,8 @@ export default defineConfig({
         test: {
           alias: {
             '@/': new URL('src/', import.meta.url).pathname,
+            'content-collections': new URL('.content-collections/generated', import.meta.url)
+              .pathname,
           },
           clearMocks: false,
           css: true,
@@ -236,6 +259,7 @@ export default defineConfig({
           globals: true,
           include: ['src/**/*.unit.test.{ts,tsx}'],
           name: 'unit',
+          server: { deps: { inline: ['ixia-ui-react', '@daypicker/react'] } },
           setupFiles: ['src/tests/setup.ts'],
         },
       },
@@ -244,6 +268,8 @@ export default defineConfig({
         test: {
           alias: {
             '@/': new URL('src/', import.meta.url).pathname,
+            'content-collections': new URL('.content-collections/generated', import.meta.url)
+              .pathname,
           },
           clearMocks: false,
           css: true,
@@ -251,6 +277,7 @@ export default defineConfig({
           globals: true,
           include: ['src/**/*.integration.test.{ts,tsx}'],
           name: 'integration',
+          server: { deps: { inline: ['ixia-ui-react', '@daypicker/react'] } },
           setupFiles: ['src/tests/setup.ts'],
         },
       },

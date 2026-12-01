@@ -1,0 +1,58 @@
+---
+title: Form
+description: Coordinates form fields, validation, and submission.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/form
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-form--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Form, useAppForm } from 'ixia-ui-react/form'
+```
+
+## Usage
+
+```tsx preview
+<Form className="max-w-sm">
+  <fieldset className="flex flex-col gap-sm">
+    <legend>Contact details</legend>
+    <label htmlFor="contact-email">Email address</label>
+    <Input id="contact-email" name="email" type="email" autoComplete="email" />
+  </fieldset>
+</Form>
+```
+
+`Form` is a native form with layout styling. For validated state and the `Form.Submit`, `Form.Reset`, and `Form.Errors` helpers, create a TanStack form with `useAppForm`, then render its `AppForm` and `AppField` components inside `Form`.
+
+## API Reference
+
+### `Form`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `onSubmit` | `React.FormEventHandler<HTMLFormElement>` | - | Handles native form submission. |
+| `className` | `string` | - | Adds classes to the form, which defaults to a vertical flex layout with a large gap. |
+
+### `Form.Actions`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | Arranges form actions in a row or column. |
+
+### `Form.Submit`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `'button'` \| `'reset'` \| `'submit'` | `'submit'` | Sets the button type. |
+| `disabled` | `boolean` | Form state | Disabled while submitting or when the form cannot submit. |
+
+### `Form.Reset`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `'button'` \| `'reset'` \| `'submit'` | `'reset'` | Sets the button type. |
+| `disabled` | `boolean` | Form state | Disabled when the form has no values to reset. |
+
+`Form.Errors` renders only when the form has errors; its children label the error summary. The hook instance returned by `useAppForm` provides `AppForm`, `AppField`, and the contextual `Actions`, `Submit`, and `Reset` parts. `Form.Submit`, `Form.Reset`, and `Form.Errors` require that form context.

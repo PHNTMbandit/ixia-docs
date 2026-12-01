@@ -1,0 +1,96 @@
+---
+title: Code Block
+description: Displays code with tabs, a window frame, and copy actions.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/code-block
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-code-block--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { CodeBlock } from 'ixia-ui-react/code-block'
+```
+
+## Usage
+
+```tsx preview
+<CodeBlock
+  items={[
+    { id: 'button', label: 'Button', name: 'button.tsx', code: '<Button>Save changes</Button>' },
+    { id: 'notice', label: 'Notice', name: 'notice.tsx', code: '<p>Changes saved.</p>' },
+  ]}
+>
+  <CodeBlock.Header>
+    <CodeBlock.Tabs />
+    <CodeBlock.Name />
+  </CodeBlock.Header>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+      <CodeBlock.Download />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+```
+
+No syntax-highlighting package is required: `code` is displayed as escaped source and is used by copy and download. Supply highlighted React output as `content` when you need custom presentation.
+Copy and download buttons provide the accessible names “Copy code” and “Download file.”
+
+## Compact navigation
+
+```tsx preview
+<CodeBlock
+  items={[
+    { id: 'button', label: 'Button', name: 'button.tsx', code: '<Button>Save changes</Button>' },
+    { id: 'notice', label: 'Notice', name: 'notice.tsx', code: '<p>Changes saved.</p>' },
+  ]}
+>
+  <CodeBlock.Header>
+    <CodeBlock.Select />
+    <CodeBlock.Name />
+  </CodeBlock.Header>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+      <CodeBlock.Download />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+```
+
+## API Reference
+
+| Part | Description |
+| --- | --- |
+| `CodeBlock` | Owns the active snippet and its selection state. |
+| `CodeBlock.Header` | Header wrapper for navigation and the file name. |
+| `CodeBlock.Tabs` | Displays one tab per item using its `label`. |
+| `CodeBlock.Select` | Displays a dropdown for selecting an item. |
+| `CodeBlock.Name` | Displays the active item's `name` and optional `icon`. |
+| `CodeBlock.Window` | Displays the active item's content or source code. |
+| `CodeBlock.Actions` | Layout wrapper for copy and download actions. |
+| `CodeBlock.Copy` | Copies the active item's `code`; disabled when `code` is missing. |
+| `CodeBlock.Download` | Downloads the active item's `code`; disabled when `code` is missing. |
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `CodeBlockValue[]` | Required | Supplies the snippets; each item must have a unique `id`. |
+| `value` | `string` | - | Controls the selected item by its `id`. |
+| `defaultValue` | `string \| CodeBlockValue` | First item's `id` | Sets the initial selected item by ID or item object. |
+| `onValueChange` | `(value: string) => void` | - | Runs when the selected item ID changes. |
+| `className` | `string` | - | Adds classes to the root element. |
+
+`CodeBlockValue` has this shape:
+
+| Field | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | Required | Unique item identifier used for selection. |
+| `label` | `string` | - | Text shown in tabs and the select menu. |
+| `name` | `string` | - | File name shown in the header and used for downloads; downloads fall back to `snippet.txt`. |
+| `code` | `string` | - | Original source displayed when `content` is omitted and used for copy/download. |
+| `content` | `React.ReactNode` | - | Replaces the displayed source with custom React presentation. |
+| `icon` | `React.ReactNode` | - | Optional icon displayed beside the item name. |
+| `windowVariant` | `'graph'` \| `'primary'` \| `'ghost'` | `'primary'` | Sets the active window treatment. |
+
+Items with only `content` render without copy/download source, and items with both `code` and `content` display the content but export the original `code`. Copy uses the browser clipboard; download uses `Blob` and `URL.createObjectURL`.

@@ -1,0 +1,71 @@
+---
+title: カレンダー
+description: 月間グリッドから日付を確認して選択できます。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/calendar
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-calendar--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Calendar } from 'ixia-ui-react/calendar'
+```
+
+`@daypicker/react` は Ixia UI の任意のピア依存関係です。このサブパスを使う場合はインストールしてください。サブパスは DayPicker のスタイルシートもインポートします。
+
+## 使い方
+
+```tsx preview
+<Calendar>
+  <Calendar.Panel>
+    <Calendar.Picker />
+  </Calendar.Panel>
+</Calendar>
+```
+
+既定のモードは日付を 1 つ選択するモードです。矢印キーで日付を移動し、Enter または Space キーで選択します。既定の日付ラベルには日付と選択状態が含まれます。
+
+## 期間選択
+
+```tsx preview
+<Calendar>
+  <Calendar.Panel variant="outline">
+    <Calendar.Picker mode="range" numberOfMonths={2} />
+  </Calendar.Panel>
+</Calendar>
+```
+
+## API リファレンス
+
+`Calendar.Picker` は DayPicker の `PropsBase` オプションを受け取ります。ローカライズ、ナビゲーション、修飾子のオプションは [DayPicker API](https://daypicker.dev/api/interfaces/PropsBase) を参照してください。
+
+| パーツ | 説明 |
+| --- | --- |
+| `Calendar` | 子孫コンポーネントと共有する選択状態を提供します。 |
+| `Calendar.Panel` | ピッカーの視覚的なパネルです。div のプロパティと `variant` を受け取ります。 |
+| `Calendar.Picker` | DayPicker カレンダーです。DayPicker のプロパティと、以下の選択プロパティを受け取ります。 |
+| `Calendar.Header` | 要約またはカスタムヘッダー用の任意の div ラッパーです。 |
+| `Calendar.Summary` | 今日の日付と現在の日付または選択済み期間を `en-US` 形式で表示します。 |
+| `Calendar.Footer` | カレンダー下部のアクション用の任意の div ラッパーです。 |
+| `Calendar.Chevron` | DayPicker の既定シェブロンです。DayPicker の向きを受け取ります。 |
+| `Calendar.DayButton` | DayPicker の既定日付ボタンです。`DayButton` のプロパティを受け取ります。 |
+| `Calendar.Dropdown` | DayPicker の既定の月／年ドロップダウンです。ドロップダウンのプロパティと任意の子要素を受け取ります。 |
+| `Calendar.NextMonthButton` | DayPicker の既定の翌月ボタンです。 |
+| `Calendar.PreviousMonthButton` | DayPicker の既定の前月ボタンです。 |
+
+| パーツ / プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `Calendar.defaultState` | `{ selectedDates: Date \| Date[] \| DateRange \| undefined }` | `{ selectedDates: undefined }` | ピッカーと共有する選択状態を初期化します。 |
+| `Calendar.Panel.variant` | `'elevated'` \| `'ghost'` \| `'outline'` | `'elevated'` | パネルのスタイルを設定します。 |
+| `Calendar.Picker.mode` | `'single'` \| `'multiple'` \| `'range'` | `'single'` | 1 日、複数の日付、または期間を選択します。 |
+| `Calendar.Picker.selected` | `Date` \| `Date[]` \| `DateRange` | - | 選択状態を制御します。指定がなければ `Calendar` の状態を使います。 |
+| `Calendar.Picker.onSelect` | `(date: Date \| Date[] \| DateRange \| undefined) => void` | - | 選択後に呼び出され、新しい値を受け取ります。 |
+| `Calendar.Picker.defaultMonth` | `Date` | 現在の月 | 初期表示する月を設定します。 |
+| `Calendar.Picker.numberOfMonths` | `number` | `1` | 表示する月数を設定します。 |
+| `Calendar.Picker.disabled` | `Matcher` \| `Matcher[]` | - | 指定された DayPicker マッチャーに一致する日付の選択を無効にします。 |
+| `Calendar.Picker.showOutsideDays` | `boolean` | `false` | グリッドに前後の月の日付を表示します。 |
+| `Calendar.Picker.fixedWeeks` | `boolean` | `false` | 各月のグリッドを 6 週に固定します。 |
+| `Calendar.Picker.captionLayout` | `'label'` \| `'dropdown'` \| `'dropdown-months'` \| `'dropdown-years'` | `'label'` | 月と年のキャプション操作を選択します。 |
+
+`DateRange` は DayPicker の `{ from: Date | undefined; to?: Date | undefined }` 形式です。`Calendar.Panel`、`Header`、`Summary`、`Footer` はネイティブの div 属性を受け取り、ナビゲーションパーツは DayPicker コンポーネントのプロパティを継承します。

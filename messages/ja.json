@@ -58,8 +58,8 @@
         "title": "多言語対応",
         "description": "Paraglide で型安全なメッセージをコンパイル。英語と日本語を設定済みです。"
       },
-      "dawnUi": {
-        "title": "Dawn UI を搭載",
+      "ixiaUi": {
+        "title": "Ixia UI を搭載",
         "description": "アクセシブルでテーマ対応のコンポーネントを、ライト・ダークテーマで利用できます。"
       },
       "toolchain": {
@@ -83,7 +83,7 @@
       "betterAuth": "Better Auth ドキュメント",
       "neon": "Neon ドキュメント",
       "paraglide": "Paraglide JS ドキュメント",
-      "dawnUi": "Dawn UI ドキュメント",
+      "ixiaUi": "Ixia UI ドキュメント",
       "vitePlus": "Vite+ ドキュメント",
       "storybook": "Storybook ドキュメント",
       "githubActions": "GitHub Actions",
@@ -114,7 +114,7 @@
         "toolingTitle": "高速な開発環境",
         "toolingDescription": "TanStack Start と Vite+ のツールチェーン。"
       },
-      "builtWith": "Dawn UI · TanStack Start · Better Auth を使用"
+      "builtWith": "Ixia UI · TanStack Start · Better Auth を使用"
     },
     "signOut": "サインアウト",
     "signIn": {
@@ -169,5 +169,55 @@
       "oneHourAgo": "1時間前",
       "fourHoursAgo": "4時間前"
     }
+  },
+  "docs": {
+    "sections": {
+      "getStarted": "はじめに",
+      "concepts": "基本概念",
+      "foundations": "ファウンデーション",
+      "guides": "ガイド",
+      "components": "コンポーネント",
+      "resources": "リソース"
+    },
+    "breadcrumb": {
+      "label": "パンくずリスト",
+      "docs": "ドキュメント"
+    },
+    "toc": {
+      "title": "このページの内容"
+    },
+    "pager": {
+      "label": "前後のページ",
+      "previous": "前へ",
+      "next": "次へ"
+    },
+    "search": {
+      "trigger": "ドキュメントを検索",
+      "label": "ドキュメント検索",
+      "placeholder": "コンポーネント、ガイド、プロパティを検索…",
+      "empty": "「{query}」に一致する結果はありません",
+      "hint": "↑ と ↓ で移動、Enter で開く、Esc で閉じます。",
+      "results": "検索結果"
+    },
+    "code": {
+      "copy": "クリップボードにコピー",
+      "copied": "コピーしました",
+      "expand": "コードをすべて表示",
+      "collapse": "コードを折りたたむ"
+    },
+    "preview": {
+      "label": "プレビュー",
+      "code": "コード"
+    },
+    "component": {
+      "source": "ソース",
+      "stories": "ストーリー",
+      "primitive": "Base UI ベース"
+    },
+    "components": {
+      "title": "コンポーネント",
+      "description": "Ixia UI のすべての公開コンポーネントを用途別にまとめています。各ページでは使い方、例、API、アクセシビリティを説明します。"
+    },
+    "navigation": "ドキュメント"
   }
 }

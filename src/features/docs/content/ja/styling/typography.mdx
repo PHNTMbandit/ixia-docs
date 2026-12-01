@@ -1,0 +1,125 @@
+---
+title: タイポグラフィ
+category: Styling
+description: Ixia UI は Manrope の見出しと Inter の本文を組み合わせ、可変のタイプスケールと既製のテキストスタイルを提供します。
+---
+
+import { createElement } from 'react'
+import { HighlightedCode } from './src/features/docs/components/highlighted-code'
+
+## 書体
+
+| 役割      | フォント | ユーティリティ | 変数                  |
+| --------- | -------- | -------------- | --------------------- |
+| 見出し    | Manrope  | `font-heading` | `--ixia-font-heading` |
+| 本文と UI | Inter    | `font-body`    | `--ixia-font-body`    |
+
+スタイルシートは両方のフォントを Google Fonts から読み込みます。ページ本文はデフォルトで `base` サイズの Inter を使います。日本語の文字は、これらのフォントに含まれないためシステムフォントで表示されます。
+
+## テキストスタイル
+
+`style-text-{style}-{step}` ユーティリティを使うと、フォントファミリー、ウェイト、サイズ、行の高さをまとめて設定できます。スタイルは 3 種類あります。
+
+| スタイル  | フォント | ウェイト | 行の高さ | 用途                        |
+| --------- | -------- | -------- | -------- | --------------------------- |
+| `strong`  | Manrope  | 700      | 120%     | 見出しとタイトル            |
+| `default` | Inter    | 500      | Normal   | ラベル、ボタン、UI テキスト |
+| `prose`   | Inter    | 400      | 160%     | 段落や長文                  |
+
+### Strong
+
+<TypeScale variant="strong" sample="洗練されたプロダクト UI を構築" />
+
+### Default
+
+<TypeScale variant="default" sample="洗練されたプロダクト UI を構築" />
+
+### Prose
+
+<TypeScale variant="prose" sample="洗練されたプロダクト UI を構築" />
+
+export const snippet1Code = `<h2 className="style-text-strong-3">Account settings</h2>
+<p className="style-text-prose-0 text-on-surface-muted">
+  Update your profile details and notification preferences.
+</p>`
+
+export const snippet1Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'typography-1.tsx',
+    code: snippet1Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet1Code }),
+  },
+]
+
+<CodeBlock items={snippet1Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+<Preview className="flex-col items-start gap-xs">
+  <h2 className="style-text-strong-3">アカウント設定</h2>
+  <p className="style-text-prose-0 text-on-surface-muted">プロフィールの詳細と通知設定を更新します。</p>
+</Preview>
+
+## タイプスケール
+
+ステップはフォントサイズのトークンに対応します。サイズは可変で、小さい画面（幅 360px）の 12px ベースから大きい画面（幅 1240px）の 16px ベースまで滑らかに拡大し、ステップ間の比率は 1.2 から 1.25 に増加します。
+
+| ステップ | サイズユーティリティ | 小さい画面 | 大きい画面 |
+| -------- | -------------------- | ---------- | ---------- |
+| `5`      | `text-4xl`           | 29.9px     | 48.8px     |
+| `4`      | `text-3xl`           | 24.9px     | 39.1px     |
+| `3`      | `text-2xl`           | 20.7px     | 31.3px     |
+| `2`      | `text-xl`            | 17.3px     | 25px       |
+| `1`      | `text-lg`            | 14.4px     | 20px       |
+| `0`      | `text-base`          | 12px       | 16px       |
+| `-1`     | `text-sm`            | 10px       | 12.8px     |
+| `-2`     | `text-xs`            | 8.3px      | 10.2px     |
+
+サイズだけを変えたい場合は、`text-lg font-heading` のようにサイズユーティリティを直接使ってください。`text-5xl` などの Tailwind のデフォルトサイズは使えません。
+
+## 推奨される階層
+
+- ページタイトル：`style-text-strong-4` または `style-text-strong-5`
+- セクション見出し：`style-text-strong-2` または `style-text-strong-3`
+- 本文：`style-text-prose-0`
+- ラベルとコントロール：`style-text-default-0` または `style-text-default--1`
+- キャプションとメタデータ：`style-text-default--1` と `text-on-surface-muted`
+
+## カスタムフォント
+
+スタイルをインポートした後にフォント変数を上書きします。フォントは `@import url(...)` や `@font-face` などで自分で読み込んでください。
+
+export const snippet2Code = [
+  "@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@700&display=swap');",
+  "@import 'ixia-ui-react/styles';",
+  '',
+  ':root {',
+  "  --ixia-font-heading: 'Fraunces', serif;",
+  '}',
+].join('\n')
+
+export const snippet2Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'typography-2.css',
+    code: snippet2Code,
+    content: createElement(HighlightedCode, { language: 'css', code: snippet2Code }),
+  },
+]
+
+<CodeBlock items={snippet2Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+すべての `strong` テキストスタイルと `font-heading` ユーティリティに新しいフォントが適用されます。

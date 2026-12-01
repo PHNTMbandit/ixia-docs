@@ -1,0 +1,45 @@
+---
+title: Nav Bar
+description: A bar of primary navigation links.
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-nav-bar--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { NavBar } from 'ixia-ui-react/nav-bar'
+```
+
+## Usage
+
+```tsx preview
+<nav aria-label="Primary">
+  <NavBar>
+    <NavBar.Item isActive>
+      <NavBar.ItemLabel>Home</NavBar.ItemLabel>
+    </NavBar.Item>
+    <NavBar.Item>
+      <NavBar.ItemLabel>Search</NavBar.ItemLabel>
+    </NavBar.Item>
+    <NavBar.Item>
+      <NavBar.ItemLabel>Profile</NavBar.ItemLabel>
+    </NavBar.Item>
+  </NavBar>
+</nav>
+```
+
+`NavBar.Item` renders a button, not a link. Wrap it in a labeled navigation landmark, and use actual links when items navigate to pages.
+
+## API Reference
+
+`NavBar` is a styled `div`; its items are native buttons. `NavBar.ItemIcon` and `NavBar.ItemLabel` are optional layout parts.
+
+| Part / prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `NavBar` `variant` | `'floating'` \| `'outline'` | `'outline'` | Bar surface style. |
+| `NavBar` `itemOrientation` | `'horizontal'` \| `'vertical'` | `'vertical'` | Direction of each item's icon and label. |
+| `NavBar` `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | Bar and item size. |
+| `NavBar.Item` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | Item color treatment. |
+| `NavBar.Item` `isActive` | `boolean` | `false` | Applies the active visual state. |
+| `NavBar.Item` `children` | `React.ReactNode` | — | Usually `NavBar.ItemIcon` and `NavBar.ItemLabel`. |

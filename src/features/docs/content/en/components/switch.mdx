@@ -1,0 +1,41 @@
+---
+title: Switch
+description: A toggle control for turning a setting on or off.
+baseUI: https://base-ui.com/react/components/switch
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/switch
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-switch--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Switch } from 'ixia-ui-react/switch'
+```
+
+## Usage
+
+The switch wraps its children in a label, so the text is also its accessible name.
+
+```tsx preview
+<Switch defaultChecked>Enable notifications</Switch>
+```
+
+Use `aria-label` when omitting the visible label. `checked` makes the switch controlled; pair it with `onCheckedChange` to update the value.
+
+## API Reference
+
+`Switch` wraps [Base UI Switch](https://base-ui.com/react/components/switch) and accepts its root props and native button attributes.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | — | Visible label text, rendered inside the label that wraps the switch. |
+| `checked` | `boolean` | — | Controlled on/off state. |
+| `defaultChecked` | `boolean` | `false` | Initial uncontrolled state. |
+| `onCheckedChange` | `(checked: boolean, eventDetails) => void` | — | Called when the switch changes state. |
+| `disabled` | `boolean` | `false` | Prevents interaction. |
+| `readOnly` | `boolean` | `false` | Prevents changing the current state. |
+| `required` | `boolean` | `false` | Requires the switch to be on when its form is submitted. |
+| `name` | `string` | — | Form field name. |
+| `value` | `string` | `'on'` | Value submitted when checked. |
+| Other root props | `Switch.Root` props and native button attributes | — | Includes `id`, `form`, and `aria-*` attributes. |

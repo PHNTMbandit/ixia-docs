@@ -1,0 +1,89 @@
+---
+title: カラーピッカー
+description: 色を視覚的に選択するか、値を入力して指定できます。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/color-picker
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-color-picker--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { ColorPicker } from 'ixia-ui-react/color-picker'
+```
+
+`chroma-js` は Ixia UI の任意のピア依存関係ですが、このサブパスを使う場合は必須です。
+
+## 使い方
+
+```tsx preview
+<ColorPicker
+  defaultColor="#2563eb"
+  defaultValueType="hex"
+  defaultPalette={['#2563eb', '#16a34a', '#f97316']}
+  paletteLimit={5}
+  className="w-full max-w-sm"
+>
+  <ColorPicker.Area />
+  <ColorPicker.Group>
+    <ColorPicker.HueSlider />
+    <ColorPicker.TransparencySlider />
+    <ColorPicker.LightnessSlider />
+    <ColorPicker.Row>
+      <ColorPicker.ValueType />
+      <ColorPicker.Input />
+    </ColorPicker.Row>
+  </ColorPicker.Group>
+  <ColorPicker.Group>
+    <ColorPicker.Row>
+      <ColorPicker.Label>保存した色</ColorPicker.Label>
+      <ColorPicker.PaletteLimit />
+    </ColorPicker.Row>
+    <ColorPicker.PaletteList>
+      <ColorPicker.PaletteAdd />
+    </ColorPicker.PaletteList>
+  </ColorPicker.Group>
+</ColorPicker>
+```
+
+エリアはポインター操作に対応しますが、キーボード操作には対応していません。キーボード操作では、ラベル付きのスライダーを調整するか、ラベル付きの色および透明度フィールドを編集してください。変更は Enter キーを押すか、フィールドからフォーカスを外すと適用されます。
+
+## API リファレンス
+
+| パーツ | 説明 |
+| --- | --- |
+| `ColorPicker` | 子孫コンポーネントに色とパレットの状態を提供します。 |
+| `ColorPicker.Area` | ポインター操作で彩度と明度を選択するエリアです。 |
+| `ColorPicker.Group` | コントロールを縦方向にまとめます。 |
+| `ColorPicker.Row` | コントロールを横方向に配置します。 |
+| `ColorPicker.HueSlider` | 0 から 360 のラベル付き色相スライダーです。 |
+| `ColorPicker.TransparencySlider` | 0 から 100 のラベル付きアルファスライダーです。 |
+| `ColorPicker.LightnessSlider` | 0 から 100 のラベル付き HSL 明度スライダーです。 |
+| `ColorPicker.Input` | 値フィールドと任意の透明度フィールドを表示します。ピッカーポップオーバーも配置できます。 |
+| `ColorPicker.ValueType` | 値の形式を選択します。アクセシブルな名前は “Color value format” です。 |
+| `ColorPicker.Label` | ラベルやパレット見出しに使うスタイル付きテキストです。 |
+| `ColorPicker.PaletteList` | 保存した色を選択可能な色見本として表示し、子要素も追加します。 |
+| `ColorPicker.PaletteSwatch` | 指定した色を選択するボタンです。 |
+| `ColorPicker.PaletteAdd` | 現在の色を保存するボタンです。 |
+| `ColorPicker.PaletteLimit` | 上限が設定されている場合に、保存済みの色数を表示します。 |
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `value` | `string` | - | 制御モードのピッカーで選択色を設定します。 |
+| `onValueChange` | `(color: string) => void` | - | 選択色を 16 進文字列として受け取ります。 |
+| `defaultColor` | `string` | `'#ffffff'` | 初期色を設定します。 |
+| `variant` | `'elevated'` \| `'ghost'` \| `'outline'` | `'elevated'` | ピッカーのスタイルを設定します。 |
+| `defaultValueType` | `'rgb'` \| `'css'` \| `'hex'` \| `'hsl'` \| `'hsv'` | `'rgb'` | `ValueType` と `Input` に最初に表示する形式を設定します。 |
+| `palette` | `string[]` | - | 制御モードのパレットに保存色を設定します。 |
+| `defaultPalette` | `string[]` | `[]` | 保存色の初期値を設定します。 |
+| `onPaletteChange` | `(palette: string[]) => void` | - | 更新された色文字列の配列を受け取ります。 |
+| `paletteLimit` | `number` | - | 正の保存色数の上限を設定し、色数表示を有効にします。 |
+
+| パーツ / プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `ColorPicker.Input.showPopover` | `boolean` | `false` | 子要素をポップオーバーで開きます。 |
+| `ColorPicker.Input.showTransparencyField` | `boolean` | `true` | 色の値の横にパーセント入力を表示します。 |
+| `ColorPicker.PaletteSwatch.color` | `string` | 必須 | 色見本を選択したときに適用する色です。 |
+| `ColorPicker.PaletteSwatch.size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | 色見本のサイズを設定します。 |
+
+`rgb`、`hsl`、`hsv` 形式ではチャンネル値を表示します。`css` 形式では CSS カラー文字列、`hex` 形式では 16 進値を表示します。透明度フィールドではアルファ値を個別に編集できます。色相、透明度、明度スライダーにはアクセシブルな名前が組み込まれています。値と透明度の入力欄の名前は、それぞれ “Color value” と “Transparency percentage” です。

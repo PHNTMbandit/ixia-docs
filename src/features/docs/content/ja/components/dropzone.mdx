@@ -1,0 +1,79 @@
+---
+title: ドロップゾーン
+description: ファイルをドラッグ＆ドロップするか、参照して選択できる領域です。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/dropzone
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-dropzone--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Dropzone } from 'ixia-ui-react/dropzone'
+```
+
+## 使い方
+
+```tsx preview
+<Dropzone accept=".pdf,.png" maxFiles={3} maxFileSize={5000000} multiple>
+  <Dropzone.Container>
+    <Dropzone.Icon>
+      <Icon name="fileUpload" />
+    </Dropzone.Icon>
+    <Dropzone.Info>
+      <Dropzone.Heading>ここにファイルをドロップ</Dropzone.Heading>
+      <Dropzone.Subtitle>
+        対応形式: <Dropzone.Formats /> · 1 ファイルあたり最大 <Dropzone.FileSizeLimit />
+      </Dropzone.Subtitle>
+    </Dropzone.Info>
+  </Dropzone.Container>
+  <Dropzone.Trigger>ファイルを選択</Dropzone.Trigger>
+  <Dropzone.Error />
+  <Dropzone.Files>
+    <Dropzone.FilesHeader>
+      <Dropzone.FilesTitle>選択したファイル</Dropzone.FilesTitle>
+      <Dropzone.FileLimit />
+    </Dropzone.FilesHeader>
+    <Dropzone.FilesList />
+  </Dropzone.Files>
+  <Dropzone.Actions>
+    <Dropzone.Clear>ファイルをクリア</Dropzone.Clear>
+  </Dropzone.Actions>
+</Dropzone>
+```
+
+`Dropzone.Trigger` は `Dropzone.Container` の外に配置してください。コンテナーはラベルですが、トリガーはキーボード操作に対応したファイル参照ボタンです。`onUpload` を指定しない場合、選択したファイルは完了済みとして表示されます。実際のアップロード進捗を表示するには `onUpload` を指定してください。
+
+## API リファレンス
+
+`Dropzone` がファイル入力と選択状態を管理します。`accept`、`multiple` などの入力属性は非表示のファイル入力に渡され、`className` は外側のラッパーに適用されます。
+
+### `Dropzone`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `accept` | `string` | - | ファイル選択で受け付ける拡張子または MIME タイプをカンマ区切りで指定します。 |
+| `multiple` | `boolean` | `false` | 複数のファイルを選択できるようにします。 |
+| `maxFiles` | `number` | - | 選択できるファイル数を制限します。 |
+| `maxFileSize` | `number` | - | ファイルごとの最大サイズをバイト数で制限します。 |
+| `onUpload` | `(file: File, onProgress: (percent: number) => void) => void \| Promise<void>` | - | ファイルをアップロードし、0 から 100 の進捗を報告します。 |
+| `onConfirm` | `(files: File[]) => void` | - | 確定時に選択されたファイルを受け取ります。 |
+| `maxFilesErrorLabel` | `(maxFiles: number) => string` | `` (maxFiles) => `You can select up to ${maxFiles} file${maxFiles === 1 ? '' : 's'}.` `` | ファイル数エラーのテキストを生成します。 |
+| `maxFileSizeErrorLabel` | `(fileName: string, maxFileSize: string) => string` | `` (name, size) => `"${name}" exceeds the maximum size of ${size}.` `` | ファイルサイズエラーのテキストを生成します。 |
+| `fileTypeErrorLabel` | `(fileName: string) => string` | `` (name) => `"${name}" is not an accepted file type.` `` | ファイル形式エラーのテキストを生成します。 |
+
+### `Dropzone.Container`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | - | ドロップ領域とその説明をレンダーします。 |
+| `className` | `string` | - | ラベルであるドロップ領域にクラスを追加します。 |
+
+### `Dropzone.Trigger`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | - | 表示されるアクセシブルなボタンラベルを指定します。 |
+| `className` | `string` | - | ボタンにクラスを追加します。 |
+
+`Dropzone.Trigger` はネイティブのボタンプロパティを受け取り、ファイル選択を開きます。`Dropzone.Confirm` は `onConfirm` が指定されている場合にのみ呼び出し、ファイルを選択するまで無効になります。`Dropzone.Formats`、`FileSizeLimit`、`FileLimit` はルート設定からテキストを取得します。その他のパーツは、対応するネイティブ要素または Button のプロパティを受け取ります。

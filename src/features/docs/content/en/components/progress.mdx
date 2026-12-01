@@ -1,0 +1,50 @@
+---
+title: Progress
+description: Shows the completion status of a task.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/progress
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-progress--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Progress } from 'ixia-ui-react/progress'
+```
+
+## Usage
+
+```tsx preview
+<Progress currentIndex={2} className="max-w-lg">
+  <Progress.Indicator>
+    <Progress.Label>1</Progress.Label>
+    <Progress.Title>Account</Progress.Title>
+    <Progress.Description>Set up your details</Progress.Description>
+  </Progress.Indicator>
+  <Progress.Bar />
+  <Progress.Indicator>
+    <Progress.Label>2</Progress.Label>
+    <Progress.Title>Verify</Progress.Title>
+    <Progress.Description>Confirm your email</Progress.Description>
+  </Progress.Indicator>
+  <Progress.Bar />
+  <Progress.Indicator>
+    <Progress.Label>3</Progress.Label>
+    <Progress.Title>Finish</Progress.Title>
+    <Progress.Description>Review your setup</Progress.Description>
+  </Progress.Indicator>
+</Progress>
+```
+
+`currentIndex` is one-based. Keep indicators and bars in alternating order; the component styles the current and preceding indicator positions but does not manage step state.
+
+## API Reference
+
+| Part / prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `Progress.currentIndex` | `number` | - | Required; one-based index of the current step. |
+| `Progress.Indicator` | `ProgressIndicatorProps` | - | Displays a step marker and optional title and description. |
+| `Progress.Bar` | `ProgressBarProps` | - | Connects adjacent step markers. |
+| `Progress.Label` | `ProgressLabelProps` | - | Renders the step number or completion icon. |
+| `Progress.Title` | `ProgressTitleProps` | - | Renders a step title below its marker. |
+| `Progress.Description` | `ProgressDescriptionProps` | - | Renders supporting step text below its marker. |

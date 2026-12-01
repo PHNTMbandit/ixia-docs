@@ -1,0 +1,62 @@
+---
+title: Input
+description: A text field for entering a single line of data.
+baseUI: https://base-ui.com/react/components/input
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/input
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-input--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Input } from 'ixia-ui-react/input'
+```
+
+## Usage
+
+```tsx preview
+<div className="flex max-w-sm flex-col gap-xs">
+  <label htmlFor="work-email">Work email</label>
+  <Input id="work-email" name="email" type="email" placeholder="name@example.com" />
+</div>
+```
+
+## File input
+
+```tsx preview
+<Input
+  type="file"
+  name="attachments"
+  multiple
+  maxFiles={3}
+  maxFileSize={5000000}
+  fileUploadButtonLabel="Choose attachments"
+  placeholder="Up to 3 files, 5 MB each"
+/>
+```
+
+The file and color types render custom controls; always provide a visible file-button label. Use `aria-invalid` for validation styling and associate each text input with a label.
+
+## API Reference
+
+All other props follow Base UI Input and native input attributes.
+
+### `Input`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `React.HTMLInputTypeAttribute` | `'text'` | Selects the native input type. |
+| `variant` | `'ghost'` \| `'outline'` \| `'primary'` \| `'secondary'` | `'primary'` | Sets the input surface. |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | Sets the input height and typography. |
+| `compact` | `boolean` | `false` | Shows a swatch-only button when `type="color"`. |
+| `maxFiles` | `number` | - | Limits files when `type="file"`. |
+| `maxFileSize` | `number` | - | Limits each file size in bytes when `type="file"`. |
+| `fileUploadButtonLabel` | `string` | - | Labels the file picker button. |
+| `fileUploadButtonIcon` | `React.ReactNode` | `<Icon name="upload" />` | Replaces the file picker button icon. |
+| `clearFilesLabel` | `string` | `'Remove files'` | Accessible name for the clear-files button. |
+| `filesSelectedLabel` | `(count: number) => string` | `` (count) => `${count} files selected` `` | Formats the selected-file count. |
+| `maxFilesErrorLabel` | `(maxFiles: number) => string` | `` (max) => `You can select up to ${max} file${max === 1 ? '' : 's'}.` `` | Formats the file-count validation error. |
+| `maxFileSizeErrorLabel` | `(fileName: string, maxFileSize: string) => string` | `` (name, size) => `"${name}" exceeds the maximum size of ${size}.` `` | Formats the file-size validation error. |
+
+With `type="color"`, the initial value is `#000000` when neither `value` nor `defaultValue` is set. For controlled text values, Base UI `Input` also supports `value`, `defaultValue`, and `onValueChange`; see its [API reference](https://base-ui.com/react/components/input#api-reference).

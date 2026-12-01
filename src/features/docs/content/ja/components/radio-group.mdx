@@ -1,0 +1,40 @@
+---
+title: ラジオグループ
+description: 複数の選択肢から 1 つを選べます。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/radio-group
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-radio-group--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { RadioGroup } from 'ixia-ui-react/radio-group'
+```
+
+## 使い方
+
+```tsx preview
+<RadioGroup aria-label="配送速度" defaultValue="standard">
+  <RadioGroup.Radio value="standard">通常</RadioGroup.Radio>
+  <RadioGroup.Radio value="express">速達</RadioGroup.Radio>
+  <RadioGroup.Radio value="overnight">翌日</RadioGroup.Radio>
+</RadioGroup>
+```
+
+`aria-label` でグループにアクセシブルな名前を付けます。各ラジオには一意の `value` が必要です。子要素のテキストもアクセシブルな名前になります。
+
+## API リファレンス
+
+`RadioGroup` と `Radio` は [Base UI Radio Group](https://base-ui.com/react/components/radio-group) をラップしています。その他のグループおよびラジオのプロパティは Base UI から継承されます。
+
+| パーツ / プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `RadioGroup.defaultValue` | `Value \| undefined` | - | 非制御グループで初期選択する値を設定します。 |
+| `RadioGroup.value` | `Value \| undefined` | - | 選択値を制御します。 |
+| `RadioGroup.onValueChange` | `RadioGroupProps['onValueChange']` | - | 選択値が変わったときに呼び出されます。 |
+| `RadioGroup.name` | `string \| undefined` | - | フォーム送信時に使うフィールド名を設定します。 |
+| `RadioGroup.disabled` | `boolean` | `false` | すべての選択肢を無効にします。 |
+| `RadioGroup.required` | `boolean` | `false` | フォーム送信前に選択を必須にします。 |
+| `RadioGroup.Radio.value` | `Value` | - | 必須。この選択肢をグループ内で識別します。 |
+| `RadioGroup.Radio.variant` | `'elevated'` \| `'inSurface'` | `'elevated'` | ラジオの表面スタイルを選択します。 |

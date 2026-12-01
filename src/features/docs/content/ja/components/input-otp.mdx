@@ -1,0 +1,53 @@
+---
+title: ワンタイムパスワード入力
+description: ワンタイムパスコードを入力するための分割入力フィールドです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/input-otp
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-input-otp--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { InputOTP } from 'ixia-ui-react/input-otp'
+```
+
+## 使い方
+
+```tsx preview
+<div>
+  <InputOTP length={4} aria-describedby="code-help">
+    <InputOTP.Slot />
+    <InputOTP.Slot aria-label="4 文字中 2 文字目" />
+    <InputOTP.Separator />
+    <InputOTP.Slot aria-label="4 文字中 3 文字目" />
+    <InputOTP.Slot aria-label="4 文字中 4 文字目" />
+  </InputOTP>
+  <p id="code-help">4 桁のコードを入力してください。</p>
+</div>
+```
+
+`InputOTP` は最初のスロットに「One-time password」というアクセシブルなラベルを設定します。残りのスロットには個別にアクセシブルな名前を付け、補助テキストとの関連付けには `aria-describedby` を使ってください。スロットは個別の `InputOTP.Slot` パーツで、区切り線は任意の表示要素です。
+
+## API リファレンス
+
+`InputOTP` は Base UI の [OTP Field](https://base-ui.com/react/components/otp-field) をラップしています。`InputOTP.Slot` と `InputOTP.Separator` は対応する Base UI パーツのプロパティを継承します。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `length` | `number` | 必須 | OTP の文字数です。同じ数の `InputOTP.Slot` パーツをレンダーします。 |
+| `variant` | `'ghost'` \| `'outline'` \| `'primary'` \| `'secondary'` | `'primary'` | スロットの視覚スタイルです。 |
+| `id` | `string` | 生成値 | 最初の入力欄の ID です。省略した場合はコンポーネントが生成します。 |
+| `value` | `string` | — | 制御される OTP 値です。 |
+| `defaultValue` | `string` | — | 非制御モードでの初期 OTP 値です。 |
+| `onValueChange` | `(value: string, eventDetails: OTPField.Root.ChangeEventDetails) => void` | — | 値が変わったときに呼び出されます。 |
+| `validationType` | `'numeric'` \| `'alphanumeric'` \| `'none'` | `'numeric'` | 入力を許可する文字種です。 |
+| `mask` | `boolean` | `false` | 入力文字をマスクします。 |
+| `autoSubmit` | `boolean` | `false` | すべてのスロットに入力されたら、親フォームを送信します。 |
+| `disabled` | `boolean` | `false` | フィールドを無効にします。 |
+| `readOnly` | `boolean` | `false` | フィールドの編集を防ぎます。 |
+| `required` | `boolean` | `false` | フォーム送信時に値の入力を必須にします。 |
+| `autoComplete` | `string` | `'one-time-code'` | 入力欄のオートコンプリートヒントです。 |
+| `className` | `string` \| `((state: OTPField.Root.State) => string \| undefined)` | — | ルート要素にクラスを追加します。 |
+
+ルートは `onValueComplete`、`normalizeValue`、`onValueInvalid` など、Base UI OTP Field のプロパティも受け取ります。`onValueComplete` はコード全体がそろったときに呼び出されます。フォームの自動送信が必要な場合にのみ `autoSubmit` を使ってください。

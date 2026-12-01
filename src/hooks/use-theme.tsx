@@ -66,9 +66,10 @@ function getThemeScript(storageKey: string, defaultTheme: Theme) {
   const key = JSON.stringify(storageKey),
     fallback = JSON.stringify(defaultTheme)
 
-  return `(function(){try{var k=${key};var t=localStorage.getItem(k);if(t!=='light'&&t!=='dark'&&t!=='system'){t=${fallback}}var d=matchMedia('(prefers-color-scheme: dark)').matches;var r=t==='system'?(d?'dark':'light'):t;var e=document.documentElement;e.classList.add(r);e.style.colorScheme=r;document.cookie=k+'='+t+';path=/;max-age=31536000;samesite=lax'}catch(e){}})();`
+  return `(function(){try{var k=${key};var t=localStorage.getItem(k);if(t!=='light'&&t!=='dark'&&t!=='system'){t=${fallback}}var d=matchMedia('(prefers-color-scheme: dark)').matches;var r=t==='system'?(d?'dark':'light'):t;var e=document.documentElement;e.classList.add(r);e.dataset.theme=r;e.style.colorScheme=r;document.cookie=k+'='+t+';path=/;max-age=31536000;samesite=lax'}catch(e){}})();`
 }
 
+// Mirrors ixia-ui-react's data-theme attribute; the class is kept for Shiki and chart dark styles.
 function applyTheme(theme: Theme) {
   const root = globalThis.document.documentElement,
     prefersDark = globalThis.matchMedia('(prefers-color-scheme: dark)').matches
@@ -83,6 +84,7 @@ function applyTheme(theme: Theme) {
   }
 
   root.classList.add(resolved)
+  root.dataset.theme = resolved
   root.style.colorScheme = resolved
 }
 
@@ -139,4 +141,4 @@ function useTheme() {
   return context
 }
 
-export { ThemeProvider, useTheme }
+export { applyTheme, ThemeProvider, useTheme }

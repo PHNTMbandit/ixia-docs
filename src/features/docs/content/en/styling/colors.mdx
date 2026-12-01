@@ -1,0 +1,327 @@
+---
+title: Colors
+description: Semantic color tokens and primitive scales for Ixia UI, designed in OKLCH and checked for contrast with APCA and WCAG.
+order: 0
+category: Styling
+---
+
+Ixia UI names colors by intent, not hue. A small set of semantic roles — `brand`, `accent`, `neutral`, and four status tones — covers most interface needs, and every role exposes the same set of tokens. Pick a token for its purpose, and it adapts to light and dark mode and to the active [color palette](/docs/styling/colors).
+
+Every color was designed in OKLCH and checked with APCA as the main contrast method, with WCAG 2.x as a second check. The design priority is accessibility first, then semantic usability, visual coherence, Ixia identity, and aesthetics.
+
+> The swatches on this page are live: switch the theme or palette in the header to see them update.
+
+## Brand
+
+The brand color carries the product identity. Use it for primary actions, focus rings, and key moments — sparingly, so it keeps its impact. In the default Maculata palette it uses the `orange` scale, inspired by the apricot-coral petals of _Ixia maculata_.
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="brand" />
+</ColorSwatches>
+
+## Accent
+
+Accent adds secondary emphasis and highlights. In the default palette it uses `teal`, a jade complementary to the brand, from _Ixia viridiflora_.
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="accent" />
+</ColorSwatches>
+
+## Neutral
+
+Neutral is the backbone for low-emphasis UI: default buttons, inputs, tags, and table headers. It uses a warm stone scale. Filled neutral controls are near-black in light mode and near-white in dark mode.
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="neutral" />
+</ColorSwatches>
+
+## Success
+
+Success communicates confirmations, completed states, and valid input. It uses `green`, kept well apart from the teal accent.
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="success" />
+</ColorSwatches>
+
+## Info
+
+Info marks helpful, non-critical information. It uses `blue`, distinct from both the accent and success.
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="info" />
+</ColorSwatches>
+
+## Warning
+
+Warning marks situations that need attention. It uses an ochre `amber`, because orange is reserved for the brand.
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="warning" />
+</ColorSwatches>
+
+## Error
+
+Error marks failures and destructive actions. It uses a crimson `red`, hue-separated from the brand.
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="error" />
+</ColorSwatches>
+
+## Role tokens
+
+Every tone provides the same tokens, used as `{utility}-{tone}-{token}` — for example `bg-success-container` or `text-error-on-container`.
+
+| Token                | Use                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------- |
+| `default`            | Strong fills for filled controls; colored text and icons                            |
+| `muted`              | Hover and pressed fill for `default`; secondary colored text and icons              |
+| `on-default`         | Labels and icons on `default` and `muted`                                           |
+| `container-low`      | A quieter tinted background, such as a table header                                 |
+| `container`          | Tinted surfaces, secondary buttons, soft badges, and hover on transparent controls  |
+| `container-high`     | Stronger highlight for secondary-button hover, filled toggle groups, and menu items |
+| `on-container`       | Primary text and icons on any container level                                       |
+| `on-container-muted` | Secondary text on a container                                                       |
+| `border`             | Decorative outlines and dividers                                                    |
+| `border-strong`      | Meaningful boundaries, such as control outlines (APCA Lc ≥ 30 and WCAG ≥ 3:1)       |
+| `shadow`             | Tinted, decorative shadow color                                                     |
+
+Transparent controls and persistent tinted surfaces share `container`, so changing it affects both. When a control already sits on `container`, use `container-high` for its hover state. Filled controls use `muted` for hover instead.
+
+### Scale steps
+
+The chromatic roles (`brand`, `accent`, `success`, `info`, `warning`, and `error`) share one step pattern; only the scale changes.
+
+| Token                | Light      | Dark          |
+| -------------------- | ---------- | ------------- |
+| `default`            | 600        | 400           |
+| `muted`              | 700        | 300           |
+| `on-default`         | `white`    | `neutral-950` |
+| `container-low`      | `white`    | `neutral-950` |
+| `container`          | 100        | 950           |
+| `container-high`     | 200        | 900           |
+| `on-container`       | 900        | 100           |
+| `on-container-muted` | 700        | 300           |
+| `border`             | 300        | 700           |
+| `border-strong`      | 500        | 500           |
+| `shadow`             | 700 at 25% | 400 at 35%    |
+
+`neutral` uses its own mapping so that neutral controls have a visible but restrained hover:
+
+| Token                | Light         | Dark                                   |
+| -------------------- | ------------- | -------------------------------------- |
+| `default`            | `neutral-900` | `neutral-50`                           |
+| `muted`              | `neutral-700` | `neutral-200`                          |
+| `on-default`         | `white`       | `neutral-950`                          |
+| `container-low`      | `neutral-100` | `neutral-900`                          |
+| `container`          | `neutral-200` | Mix of `neutral-800` and `neutral-900` |
+| `container-high`     | `neutral-300` | Mix of `neutral-800` and `neutral-700` |
+| `on-container`       | `neutral-900` | `neutral-50`                           |
+| `on-container-muted` | `neutral-700` | Same as `on-surface-muted`             |
+| `border`             | `neutral-400` | `neutral-600`                          |
+| `border-strong`      | `neutral-500` | `neutral-500`                          |
+
+## Surface
+
+Surfaces are the neutral layers that content sits on. In light mode, raised layers are white and separated by borders and shadows; in dark mode, each layer is a step lighter.
+
+<ColorSwatches>
+  <ColorSwatches.Item name="surface-background" on="on-surface" />
+  <ColorSwatches.Item name="surface" on="on-surface" />
+  <ColorSwatches.Item name="surface-2" on="on-surface" />
+  <ColorSwatches.Item name="surface-3" on="on-surface" />
+  <ColorSwatches.Item name="surface-low" on="on-surface" />
+  <ColorSwatches.Item name="surface-inverse" on="on-surface-inverse" />
+</ColorSwatches>
+
+| Token                | Light         | Dark          | Use for                                 |
+| -------------------- | ------------- | ------------- | --------------------------------------- |
+| `surface-background` | `neutral-50`  | `neutral-950` | The page background                     |
+| `surface`            | `white`       | `neutral-900` | Cards and panels                        |
+| `surface-2`          | `white`       | `neutral-800` | Popovers, menus, and nested layers      |
+| `surface-3`          | `white`       | `neutral-700` | The highest raised layer                |
+| `surface-low`        | `neutral-200` | `black`       | Recessed areas such as wells and tracks |
+| `surface-inverse`    | `neutral-900` | `neutral-100` | High-contrast elements such as tooltips |
+
+## Foreground
+
+Text colors form a hierarchy from primary to disabled. Use `on-surface-inverse` on `surface-inverse`.
+
+<ColorSwatches>
+  <ColorSwatches.Item kind="text" name="on-surface" />
+  <ColorSwatches.Item kind="text" name="on-surface-variant" />
+  <ColorSwatches.Item kind="text" name="on-surface-muted" />
+  <ColorSwatches.Item kind="text" name="on-surface-disabled" />
+</ColorSwatches>
+
+| Token                 | Light         | Dark                                   | Use for                                |
+| --------------------- | ------------- | -------------------------------------- | -------------------------------------- |
+| `on-surface`          | `neutral-900` | `neutral-50`                           | Body text and headings                 |
+| `on-surface-variant`  | `neutral-700` | `neutral-300`                          | Secondary text                         |
+| `on-surface-muted`    | `neutral-600` | Mix of `neutral-400` and `neutral-300` | Hints, captions, and placeholders      |
+| `on-surface-disabled` | `neutral-400` | `neutral-600`                          | Disabled text — not for essential text |
+| `on-surface-inverse`  | `neutral-50`  | `neutral-900`                          | Text on `surface-inverse`              |
+
+On dark `surface-3`, the variant and muted text fall below their preferred APCA targets. Use `on-surface` for body text and small essential labels there.
+
+## Border and focus
+
+<ColorSwatches>
+  <ColorSwatches.Item kind="border" name="border" />
+  <ColorSwatches.Item kind="border" name="border-strong" />
+  <ColorSwatches.Item kind="border" name="surface-focus-ring" />
+</ColorSwatches>
+
+| Token                | Light                   | Dark                    | Use for                      |
+| -------------------- | ----------------------- | ----------------------- | ---------------------------- |
+| `border`             | `neutral-200`           | `neutral-800`           | Decorative borders, dividers |
+| `border-strong`      | `neutral-400`           | `neutral-700`           | Stronger borders             |
+| `surface-focus-ring` | Same as `brand-default` | Same as `brand-default` | Focus outlines               |
+
+`border` is decorative and doesn't guarantee a 3:1 boundary. When an outline is the only thing that identifies a control, use a `*-border-strong` token.
+
+## Other
+
+<ColorSwatches>
+  <ColorSwatches.Item name="scrim" />
+  <ColorSwatches.Item name="shadow" />
+  <ColorSwatches.Item name="shadow-strong" />
+</ColorSwatches>
+
+| Token           | Light                | Dark           | Use for                          |
+| --------------- | -------------------- | -------------- | -------------------------------- |
+| `scrim`         | `neutral-950` at 80% | `black` at 80% | Backdrops behind dialogs         |
+| `shadow`        | `neutral-950` at 30% | `black` at 40% | Default shadow color             |
+| `shadow-strong` | `neutral-950` at 45% | `black` at 60% | Shadows on high-elevation layers |
+
+## Primitives
+
+Semantic tokens are built from 16 primitive scales from `50` to `950`. Primitives don't change between light and dark mode, and Tailwind utilities aren't generated for them — reference them as CSS variables, such as `var(--teal-600)`, when you define tokens. `white` and `black` are also available.
+
+<PrimitivePalette>
+  <PrimitivePalette.Steps />
+  <PrimitivePalette.Scale family="neutral" />
+  <PrimitivePalette.Scale family="red" />
+  <PrimitivePalette.Scale family="orange" />
+  <PrimitivePalette.Scale family="amber" />
+  <PrimitivePalette.Scale family="yellow" />
+  <PrimitivePalette.Scale family="lime" />
+  <PrimitivePalette.Scale family="green" />
+  <PrimitivePalette.Scale family="emerald" />
+  <PrimitivePalette.Scale family="teal" />
+  <PrimitivePalette.Scale family="cyan" />
+  <PrimitivePalette.Scale family="sky" />
+  <PrimitivePalette.Scale family="blue" />
+  <PrimitivePalette.Scale family="indigo" />
+  <PrimitivePalette.Scale family="violet" />
+  <PrimitivePalette.Scale family="pink" />
+  <PrimitivePalette.Scale family="rose" />
+</PrimitivePalette>
+
+Every chromatic scale uses the same OKLCH lightness for the same step, so a given step has nearly the same contrast in every hue. Swapping `error` for `warning`, or the brand for the accent, keeps text legible.
+
+| Step | Lightness | Use for                                                                |
+| ---: | --------: | ---------------------------------------------------------------------- |
+|   50 |     97.5% | Very faint decorative backgrounds                                      |
+|  100 |     94.8% | Light containers and alerts; dark-mode text on 900–950                 |
+|  200 |     90.5% | Stronger light containers; dark-mode body text                         |
+|  300 |     83.5% | Light-mode decorative borders; dark-mode hover fills and muted text    |
+|  400 |     79.0% | Dark-mode fills and colored text; decorative only on light             |
+|  500 |     64.5% | Strong borders, icons, charts, and large text on light — not body text |
+|  600 |     54.0% | Light-mode fills with white labels; colored UI text                    |
+|  700 |     48.0% | Light-mode hover fills and secondary colored text; dark-mode borders   |
+|  800 |     40.5% | Strong text and emphasis on light                                      |
+|  900 |     33.5% | Text on light containers; dark-mode high containers                    |
+|  950 |     26.0% | Dark-mode containers and subtle tints                                  |
+
+Two scales are exceptions:
+
+- **`neutral`** has its own, wider lightness ladder (98.6% to 18%), leaving room for four distinct dark surfaces and a clear text hierarchy.
+- **`yellow`** is lifted so that 400–500 actually look yellow. Its text-safe step on light surfaces is 700, not 600. Use `yellow-500` as a fill with `neutral-950` text, never as text on white.
+
+As a rule, never use steps 50–400 (or `yellow-500` and `yellow-600`) for text on light surfaces, and never use steps 500–950 for text on dark surfaces.
+
+## Accessibility
+
+Contrast targets use the absolute APCA lightness contrast (Lc). They depend on the actual font size and weight, not on the token name:
+
+|  Lc | Use                                                                         |
+| --: | --------------------------------------------------------------------------- |
+|  90 | Small text: 14px regular; preferred for body text                           |
+|  75 | Body text at 18px regular; UI text at 16px medium or 14px bold              |
+|  60 | Non-body UI text: 16px bold, 18px semibold, or 24px regular                 |
+|  45 | Non-body headings: 24px bold or 36px regular                                |
+|  30 | Non-text: control boundaries, focus rings, meaningful icons (also WCAG 3:1) |
+|  15 | Decorative dividers and outlines that carry no meaning                      |
+
+Supported text pairs also meet WCAG AA 4.5:1, and meaningful non-text boundaries meet 3:1. These are screening targets, not a guarantee for every font or viewing condition. A pair that passes at 16px doesn't make a 10px label safe — check the combinations you actually ship.
+
+Don't rely on hue alone. Pair status colors with an icon or label, especially in palettes where the brand sits near a status hue, such as Hogarth's gold near `warning` or Monadelpha's indigo near `info`.
+
+## Using colors
+
+Use the token utilities in your markup:
+
+```tsx
+<div className="bg-surface-background text-on-surface">
+  <button className="bg-brand-default text-brand-on-default hover:bg-brand-muted">
+    Continue
+  </button>
+  <p className="rounded-md bg-warning-container p-md text-warning-on-container">
+    Your trial ends in 3 days.
+  </p>
+</div>
+```
+
+In CSS, read the `--ixia-*` variables directly:
+
+```css
+.callout {
+  background: var(--ixia-info-container);
+  color: var(--ixia-info-on-container);
+  border: 1px solid var(--ixia-info-border);
+}
+```
+
+Components take a `tone` prop instead of color classes, so they pick the right tokens for each variant and state:
+
+```tsx
+<Button tone="brand">Save</Button>
+<Button tone="neutral" variant="outline">Cancel</Button>
+<Button tone="error" variant="ghost">Delete</Button>
+```
+
+## Customizing colors
+
+Token values use `light-dark()`, so one declaration covers both modes. Set `data-theme="light"` or `data-theme="dark"` on `<html>` to choose a mode; without it, the browser's color scheme is used. See [Dark Theme](/docs/styling/dark-mode) for details.
+
+To change brand and accent colors everywhere, use or create a [color palette](/docs/styling/colors). To adjust individual tokens, override the `--ixia-*` variable after importing the styles, and re-bind its `--color-*` alias in the same scope — otherwise the alias may already have resolved against the outer value:
+
+```css
+@import 'ixia-ui-react/styles';
+
+:root {
+  --ixia-brand-container: light-dark(var(--orange-200), var(--orange-900));
+  --ixia-brand-on-container: light-dark(var(--orange-950), var(--orange-50));
+
+  --color-brand-container: var(--ixia-brand-container);
+  --color-brand-on-container: var(--ixia-brand-on-container);
+}
+```
+
+If you override a token that other tokens reference, re-bind those too — for example, the focus ring follows `brand-default`.
+
+To add a color of your own, define it with primitives and expose it to Tailwind with `@theme inline`:
+
+```css
+:root {
+  --ixia-highlight: light-dark(var(--violet-100), var(--violet-950));
+  --ixia-on-highlight: light-dark(var(--violet-900), var(--violet-100));
+}
+
+@theme inline {
+  --color-highlight: var(--ixia-highlight);
+  --color-on-highlight: var(--ixia-on-highlight);
+}
+```
+
+Then use it like any other token: `bg-highlight text-on-highlight`. Check the contrast of every new text and surface pair in both modes.

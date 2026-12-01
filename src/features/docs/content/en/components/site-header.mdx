@@ -1,0 +1,46 @@
+---
+title: Site Header
+description: The top-level header containing branding and global navigation.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/site-header
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-site-header--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { SiteHeader } from 'ixia-ui-react/site-header'
+```
+
+## Usage
+
+`SiteHeader` is a layout primitive. Wrap it in a semantic `<header>` when it represents the page banner.
+
+```tsx preview
+<header>
+  <SiteHeader sticky>
+    <SiteHeader.Group>
+      <SiteHeader.Title>Acme</SiteHeader.Title>
+    </SiteHeader.Group>
+    <SiteHeader.Group position="end">
+      <a href="/docs">Documentation</a>
+      <SiteHeader.Separator />
+      <a href="/account">Account</a>
+    </SiteHeader.Group>
+  </SiteHeader>
+</header>
+```
+
+## API Reference
+
+`SiteHeader` renders a `div`; its parts are also layout elements and accept the corresponding native attributes.
+
+| Part / prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `SiteHeader` `sticky` | `boolean` | `false` | Pins the header to the top of its scroll container. |
+| `SiteHeader` `children` | `React.ReactNode` | — | Header contents, usually one or more groups. |
+| `SiteHeader.Group` `position` | `'start'` \| `'center'` \| `'end'` | `'start'` | Aligns the group’s contents. |
+| `SiteHeader.Group` `children` | `React.ReactNode` | — | Group contents. |
+| `SiteHeader.Title` `children` | `React.ReactNode` | — | Styled title text; renders a `span`, not a heading. |
+| `SiteHeader.Separator` | `Separator` props | `orientation="vertical"`; `h-md` | Visual divider; accepts the Separator component’s props. |
+| All parts | Native element props, including `className` | — | `div` props for the root and groups, `span` props for the title, and Separator props for the divider. |

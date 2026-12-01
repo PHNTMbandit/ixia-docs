@@ -1,0 +1,99 @@
+---
+title: Chart
+description: Visualises data with themed, accessible charts.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/chart
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-chart--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartTooltipIndicator,
+  ChartTooltipLabel,
+  ChartTooltipName,
+  ChartTooltipPayload,
+  ChartTooltipValue,
+} from 'ixia-ui-react/chart'
+import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts'
+```
+
+`recharts` is an optional peer dependency of Ixia UI and is required by this subpath.
+
+## Usage
+
+```tsx preview
+<ChartContainer
+  config={{ visits: { label: 'Visits', color: '#2563eb' } }}
+  className="min-h-[320px] w-full"
+>
+  <AreaChart
+    accessibilityLayer
+    aria-label="Monthly visits"
+    data={[
+      { month: 'January', visits: 186 },
+      { month: 'February', visits: 305 },
+      { month: 'March', visits: 237 },
+      { month: 'April', visits: 273 },
+    ]}
+  >
+    <CartesianGrid vertical={false} />
+    <XAxis dataKey="month" tickFormatter={(month) => month.slice(0, 3)} />
+    <ChartTooltip
+      content={
+        <ChartTooltipContent>
+          <ChartTooltipLabel />
+          <ChartTooltipPayload>
+            <ChartTooltipIndicator />
+            <ChartTooltipName />
+            <ChartTooltipValue />
+          </ChartTooltipPayload>
+        </ChartTooltipContent>
+      }
+    />
+    <Area dataKey="visits" fill="#2563eb" stroke="#2563eb" />
+  </AreaChart>
+</ChartContainer>
+```
+
+`ChartContainer` supplies responsive sizing and theme-aware styling; give it available width and a height. The `accessibilityLayer` enables keyboard chart navigation.
+
+## API Reference
+
+Install `recharts` in the application using charts. Each key in `config` should match a chart series `dataKey`; use either `color` or a `theme` map with both light and dark colors.
+
+| Part | Description |
+| --- | --- |
+| `ChartContainer` | Required responsive wrapper and source of series configuration. |
+| `ChartTooltip` | Recharts tooltip wrapper. |
+| `ChartTooltipContent` | Tooltip content wrapper; compose the payload parts below inside it. |
+| `ChartTooltipLabel` | Displays the active category label. |
+| `ChartTooltipPayload` | Provides context for one series row. |
+| `ChartTooltipIndicator` | Displays the series color; `shape` defaults to `'circle'`. |
+| `ChartTooltipName` | Displays the active series name. |
+| `ChartTooltipValue` | Displays the active series value. |
+| `ChartTooltipIcon` | Displays the configured series icon. |
+| `ChartLegend` | Recharts legend wrapper. |
+| `ChartLegendContent` | Renders legend entries using the series configuration. |
+| `ChartLegendIndicator` | Displays a legend series color; `shape` defaults to `'circle'`. |
+| `ChartLegendIcon` | Displays the configured series icon. |
+| `ChartLegendLabel` | Displays the configured series label. |
+| `ChartLinearGradient` | Adds SVG gradient definitions from `{ id, stopColor }` entries. |
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `ChartContainer.config` | `ChartConfig` | Required | Maps series keys to labels, icons, and colors. |
+| `ChartContainer.id` | `string` | Generated ID | Sets the chart's stable DOM identifier. |
+| `ChartContainer.initialDimension` | `{ width: number; height: number }` | - | Sets the initial responsive dimensions. |
+| `ChartContainer.className` | `string` | - | Adds classes to the wrapper, including a height when needed. |
+| `ChartTooltip` props | `Recharts TooltipProps` | - | Accepts Recharts tooltip props, including `content`. |
+| `ChartLegend` props | `Recharts LegendProps` | - | Accepts Recharts legend props. |
+| `ChartTooltipIndicator.shape` | `'circle'` \| `'square'` \| `'diamond'` \| `'triangle'` \| `'wye'` \| `'line'` | `'circle'` | Sets the tooltip color marker shape. |
+| `ChartLegendIndicator.shape` | `'circle'` \| `'square'` \| `'diamond'` \| `'triangle'` \| `'wye'` \| `'line'` | `'circle'` | Sets the legend color marker shape. |
+| `ChartLinearGradient.gradients` | `{ id: string; stopColor: string }[]` | Required | Defines SVG gradients keyed by ID and stop color. |
+
+`ChartConfig` maps each series key to `{ label?: string; icon?: React.ComponentType; color?: string }` or `{ label?: string; icon?: React.ComponentType; theme: { light: string; dark: string } }`. Tooltip content and legend content accept their corresponding Recharts props; other chart elements are imported directly from `recharts`.

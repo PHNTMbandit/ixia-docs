@@ -1,0 +1,53 @@
+---
+title: Table of Contents
+description: Lists the headings on a page and highlights the active section.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/table-of-contents
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-table-of-contents--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { TableOfContents } from 'ixia-ui-react/table-of-contents'
+```
+
+## Usage
+
+Each item’s `targetId` must match an element ID in the document.
+
+```tsx preview
+<div className="flex gap-xl">
+  <article className="space-y-lg">
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>Introduce the topic and its main ideas.</p>
+    </section>
+    <section id="details">
+      <h2>Details</h2>
+      <p>Explain the supporting information.</p>
+    </section>
+  </article>
+  <TableOfContents className="shrink-0">
+    <TableOfContents.Title>On this page</TableOfContents.Title>
+    <TableOfContents.List>
+      <TableOfContents.Item targetId="overview">Overview</TableOfContents.Item>
+      <TableOfContents.Item targetId="details">Details</TableOfContents.Item>
+    </TableOfContents.List>
+  </TableOfContents>
+</div>
+```
+
+Items scroll smoothly by default and set `data-in-view` when their targets intersect the viewport. The list inserts one decorative indicator that spans its first through last visible items; more than one item can be visible at once.
+
+## API Reference
+
+| Part / prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `TableOfContents` `scrollOptions` | `ScrollIntoViewOptions` | `undefined` | Options merged into `scrollIntoView`; scrolling defaults to `behavior: 'smooth'`. |
+| `TableOfContents.Item` `targetId` | `string` | Required | ID of the element to scroll to and observe. |
+| `TableOfContents.Item` `visibilityThreshold` | `number` | `0` | Intersection ratio required to set `data-in-view="true"`; use a value from `0` to `1`. |
+| `TableOfContents.Item` `depth` | `1` \| `2` \| `3` \| `4` \| `5` | `1` | Indentation level. |
+| `TableOfContents.Item` `children` | `React.ReactNode` | — | Button label. |
+| `TableOfContents.List` | `div` props | — | List layout; automatically includes the active-range indicator. |
+| `TableOfContents.Title` | `span` props | — | Optional title for the list. |

@@ -1,0 +1,41 @@
+---
+title: Radio Group
+description: Lets users select a single option from a set.
+baseUI: https://base-ui.com/react/components/radio-group
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/radio-group
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-radio-group--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { RadioGroup } from 'ixia-ui-react/radio-group'
+```
+
+## Usage
+
+```tsx preview
+<RadioGroup aria-label="Delivery speed" defaultValue="standard">
+  <RadioGroup.Radio value="standard">Standard</RadioGroup.Radio>
+  <RadioGroup.Radio value="express">Express</RadioGroup.Radio>
+  <RadioGroup.Radio value="overnight">Overnight</RadioGroup.Radio>
+</RadioGroup>
+```
+
+Give the group an accessible name with `aria-label`. Each radio needs a unique `value`; the text child also provides its accessible name.
+
+## API Reference
+
+`RadioGroup` and `Radio` wrap [Base UI Radio Group](https://base-ui.com/react/components/radio-group); other group and radio props are inherited from Base UI.
+
+| Part / prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `RadioGroup.defaultValue` | `Value \| undefined` | - | Sets the initially selected value for an uncontrolled group. |
+| `RadioGroup.value` | `Value \| undefined` | - | Controls the selected value. |
+| `RadioGroup.onValueChange` | `RadioGroupProps['onValueChange']` | - | Called when the selected value changes. |
+| `RadioGroup.name` | `string \| undefined` | - | Sets the field name used when submitting a form. |
+| `RadioGroup.disabled` | `boolean` | `false` | Disables all options. |
+| `RadioGroup.required` | `boolean` | `false` | Requires a selection before form submission. |
+| `RadioGroup.Radio.value` | `Value` | - | Required; identifies this option within the group. |
+| `RadioGroup.Radio.variant` | `'elevated'` \| `'inSurface'` | `'elevated'` | Selects the radio's surface treatment. |

@@ -1,0 +1,102 @@
+---
+title: パンくずリスト
+description: ナビゲーション階層の中で現在のページの位置を示します。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/breadcrumb
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-breadcrumb--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Breadcrumb } from 'ixia-ui-react/breadcrumb';
+```
+
+## 使い方
+
+`Breadcrumb.Link`、`Breadcrumb.Separator`、`Breadcrumb.Item` を `Breadcrumb` の中で組み合わせて、ページの階層を表示します。前の階層には `Breadcrumb.Link`、現在のページには `Breadcrumb.Item`、各項目の間には `Breadcrumb.Separator` を使用します。
+
+```tsx preview
+import { BookIcon, HouseIcon } from '@phosphor-icons/react';
+
+<Breadcrumb className="flex-wrap">
+  <Breadcrumb.Link>
+    <HouseIcon weight="bold" />
+    ホーム
+  </Breadcrumb.Link>
+  <Breadcrumb.Separator />
+  <Breadcrumb.Link>
+    <BookIcon weight="bold" />
+    ドキュメント
+  </Breadcrumb.Link>
+  <Breadcrumb.Separator />
+  <Breadcrumb.Item>コンポーネント</Breadcrumb.Item>
+</Breadcrumb>
+```
+
+## 省略した階層
+
+`Breadcrumb.Ellipsis` を `Popover.Trigger` として使用すると、長いパスで省略された階層を表示できます。`Breadcrumb.Ellipsis` は `div` を描画するため、`Popover.Trigger` に `nativeButton={false}` を設定します。
+
+```tsx preview
+import { BookIcon, DotsThreeIcon, HouseIcon } from '@phosphor-icons/react';
+import { Popover } from 'ixia-ui-react/popover';
+
+<Breadcrumb className="flex-wrap">
+  <Breadcrumb.Link>
+    <HouseIcon weight="bold" />
+    ホーム
+  </Breadcrumb.Link>
+  <Breadcrumb.Separator />
+  <Popover>
+    <Popover.Trigger nativeButton={false}>
+      <Breadcrumb.Ellipsis>
+        <DotsThreeIcon weight="bold" />
+      </Breadcrumb.Ellipsis>
+    </Popover.Trigger>
+    <Popover.Panel side="bottom">
+      <Popover.Header>
+        <Popover.Title>その他の階層</Popover.Title>
+      </Popover.Header>
+      <Popover.Content className="flex flex-col items-start">
+        <Breadcrumb.Link>ワークスペース</Breadcrumb.Link>
+        <Breadcrumb.Link>プロジェクト</Breadcrumb.Link>
+      </Popover.Content>
+    </Popover.Panel>
+  </Popover>
+  <Breadcrumb.Separator />
+  <Breadcrumb.Link>
+    <BookIcon weight="bold" />
+    ドキュメント
+  </Breadcrumb.Link>
+  <Breadcrumb.Separator />
+  <Breadcrumb.Item>パンくずリスト</Breadcrumb.Item>
+</Breadcrumb>
+```
+
+## カスタム区切り
+
+`Breadcrumb.Separator` の中にドットを配置すると、既定のシェブロンをカスタムの区切りに変更できます。
+
+```tsx preview
+<Breadcrumb className="flex-wrap">
+  <Breadcrumb.Link>ホーム</Breadcrumb.Link>
+  <Breadcrumb.Separator>·</Breadcrumb.Separator>
+  <Breadcrumb.Link>ドキュメント</Breadcrumb.Link>
+  <Breadcrumb.Separator>·</Breadcrumb.Separator>
+  <Breadcrumb.Item>コンポーネント</Breadcrumb.Item>
+</Breadcrumb>
+```
+
+## API リファレンス
+
+`Breadcrumb` は `nav` 要素を描画し、[共通の DOM props](https://react.dev/reference/react-dom/components/common) を受け取ります。各複合パーツは、描画する要素の props を受け取り、対応する型をエクスポートします。
+
+| パーツ | 要素 | 説明 |
+| --- | --- | --- |
+| `Breadcrumb.Link` | `div` | 前の階層を表示します。 |
+| `Breadcrumb.Item` | `div` | 現在の階層を表示します。通常は最後に配置します。 |
+| `Breadcrumb.Separator` | `div` | 階層を区切ります。既定ではシェブロンを表示します。 |
+| `Breadcrumb.Ellipsis` | `div` | 省略された階層を示します。既定では省略記号を表示します。 |
+
+パッケージは `BreadcrumbProps`、`BreadcrumbLinkProps`、`BreadcrumbItemProps`、`BreadcrumbSeparatorProps`、`BreadcrumbEllipsisProps` をエクスポートします。

@@ -1,0 +1,47 @@
+---
+title: Text Area
+description: A multi-line text field for longer input.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/text-area
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-text-area--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { TextArea } from 'ixia-ui-react/text-area'
+```
+
+## Usage
+
+`maxLength` displays a live character count.
+
+```tsx preview
+<label className="block space-y-xs">
+  <span>Feedback</span>
+  <TextArea
+    className="w-full"
+    maxLength={240}
+    placeholder="Share your feedback"
+    rows={4}
+    variant="secondary"
+  />
+</label>
+```
+
+The counter appears only when `maxLength` is set. When controlling `value`, update it in `onChange`; otherwise use `defaultValue` for an uncontrolled field.
+
+## API Reference
+
+`TextArea` renders a native `textarea` inside a styled wrapper and accepts its native attributes.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'ghost'` \| `'outline'` \| `'primary'` \| `'secondary'` | `'primary'` | Container style. |
+| `maxLength` | `number` | — | Native character limit; also enables the character counter. |
+| `rows` | `number` | `2` | Visible text rows. |
+| `value` | `string` \| `number` \| `readonly string[]` | — | Controlled content. |
+| `defaultValue` | `string` \| `number` \| `readonly string[]` | `''` | Initial uncontrolled content. |
+| `onChange` | `React.ChangeEventHandler<HTMLTextAreaElement>` | — | Called when the content changes. |
+| `disabled` | `boolean` | `false` | Disables editing. |
+| Other props | `React.ComponentProps<'textarea'>` | — | Includes `id`, `name`, `placeholder`, `required`, and `aria-*` attributes. |

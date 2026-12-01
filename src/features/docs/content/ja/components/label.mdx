@@ -1,0 +1,35 @@
+---
+title: ラベル
+description: フォームコントロールに付けるアクセシブルなキャプションです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/label
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-label--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Label } from 'ixia-ui-react/label'
+```
+
+## 使い方
+
+```tsx preview
+<div className="flex flex-col gap-2xs">
+  <Label htmlFor="email">メールアドレス</Label>
+  <input id="email" name="email" type="email" />
+</div>
+```
+
+`htmlFor` を使うと、値が一致する `id` を持つコントロールとラベルを関連付けられます。ネイティブ HTML と同様に、ラベルでコントロールを囲む方法も使用できます。
+
+## API リファレンス
+
+`Label` はネイティブの `<label>` をレンダーし、標準の HTML 属性を受け取ります。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `htmlFor` | `string` | — | このラベルが示すフォームコントロールの ID です。 |
+| `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | ラベルのテキストサイズです。 |
+| `children` | `React.ReactNode` | — | ラベルのテキストと任意のコンテンツです。 |
+| `className` | `string` | — | CSS クラスを追加します。 |

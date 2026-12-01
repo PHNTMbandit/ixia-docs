@@ -1,0 +1,53 @@
+---
+title: 目次
+description: ページ内の見出しを一覧表示し、現在のセクションを強調します。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/table-of-contents
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-table-of-contents--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { TableOfContents } from 'ixia-ui-react/table-of-contents'
+```
+
+## 使い方
+
+各項目の `targetId` は、ドキュメント内の要素 ID と一致させてください。
+
+```tsx preview
+<div className="flex gap-xl">
+  <article className="space-y-lg">
+    <section id="overview">
+      <h2>概要</h2>
+      <p>トピックと主な考え方を紹介します。</p>
+    </section>
+    <section id="details">
+      <h2>詳細</h2>
+      <p>補足情報を説明します。</p>
+    </section>
+  </article>
+  <TableOfContents className="shrink-0">
+    <TableOfContents.Title>このページの内容</TableOfContents.Title>
+    <TableOfContents.List>
+      <TableOfContents.Item targetId="overview">概要</TableOfContents.Item>
+      <TableOfContents.Item targetId="details">詳細</TableOfContents.Item>
+    </TableOfContents.List>
+  </TableOfContents>
+</div>
+```
+
+項目は既定でスムーズにスクロールし、ターゲットがビューポートと交差すると `data-in-view` を設定します。リストには、最初から最後まで表示されている項目にまたがる装飾用インジケーターが 1 つ挿入されます。同時に複数の項目が表示されることがあります。
+
+## API リファレンス
+
+| パーツ / プロパティ | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `TableOfContents` `scrollOptions` | `ScrollIntoViewOptions` | `undefined` | `scrollIntoView` にマージするオプションです。既定のスクロール動作は `behavior: 'smooth'` です。 |
+| `TableOfContents.Item` `targetId` | `string` | 必須 | スクロールおよび監視する要素の ID です。 |
+| `TableOfContents.Item` `visibilityThreshold` | `number` | `0` | `data-in-view="true"` を設定するのに必要な交差率です。`0` から `1` の値を指定します。 |
+| `TableOfContents.Item` `depth` | `1` \| `2` \| `3` \| `4` \| `5` | `1` | インデントの深さです。 |
+| `TableOfContents.Item` `children` | `React.ReactNode` | — | ボタンのラベルです。 |
+| `TableOfContents.List` | `div` のプロパティ | — | リストのレイアウトです。アクティブ範囲のインジケーターが自動で含まれます。 |
+| `TableOfContents.Title` | `span` のプロパティ | — | リストに付ける任意のタイトルです。 |

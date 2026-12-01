@@ -1,0 +1,55 @@
+---
+title: ダイアログ
+description: ページ上に重ねて表示し、ユーザーの注意をタスクに向けるウィンドウです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/dialog
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-dialog--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Dialog } from 'ixia-ui-react/dialog'
+```
+
+## 使い方
+
+```tsx preview
+<Dialog>
+  <Dialog.Trigger>
+    <Button>変更を確認</Button>
+  </Dialog.Trigger>
+  <Dialog.Popup>
+    <Dialog.Header>
+      <Dialog.Title>変更を公開しますか？</Dialog.Title>
+      <Dialog.Description>公開すると、現在の下書きがチームに表示されます。</Dialog.Description>
+    </Dialog.Header>
+    <Dialog.Content>
+      <p>公開後も編集を続けられます。</p>
+    </Dialog.Content>
+    <Dialog.Close />
+  </Dialog.Popup>
+</Dialog>
+```
+
+`Dialog.Popup` がポータルと背景を挿入します。タイトルを指定し、必要に応じて説明を追加してください。Escape キーでダイアログが閉じ、フォーカスがトリガーに戻ります。
+
+## API リファレンス
+
+`Dialog` は Base UI Dialog をラップしています。各パーツは Base UI のプロパティを受け取ります。ポータルと背景は `Popup` が管理し、`Content`、`Header`、`Footer`、`Icon` はレイアウト用の `div` です。
+
+### `Dialog`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `defaultOpen` | `boolean` | `false` | 非制御モードで初期状態を開きます。 |
+| `open` | `boolean` | - | ダイアログの開閉状態を制御します。 |
+
+### `Dialog.Close`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | 閉じるアイコン | デフォルトの閉じるアイコンを、ボタン内に表示する内容で置き換えます。 |
+| `aria-label` | `string` | `'Close'` | 閉じるボタンのアクセシブルな名前です。 |
+
+`Dialog.Trigger`、`Popup`、`Title`、`Description` は Base UI のプロパティを受け取ります。詳しくは [Base UI API リファレンス](https://base-ui.com/react/components/dialog#api-reference)を参照してください。

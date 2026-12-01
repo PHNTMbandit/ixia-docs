@@ -1,0 +1,43 @@
+---
+title: Slider Group
+description: Groups related sliders that share layout and state.
+baseUI: https://base-ui.com/react/components/slider
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/slider-group
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-slider-group--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { SliderGroup } from 'ixia-ui-react/slider-group'
+```
+
+## Usage
+
+Use `SliderGroup.Slider` when its value should stay synchronized with the companion input and readout. Give the slider an accessible name; the visual group label is not programmatically connected to it.
+
+```tsx preview
+<SliderGroup className="max-w-md" defaultValue={35}>
+  <SliderGroup.Label>Volume</SliderGroup.Label>
+  <SliderGroup.Slider aria-label="Volume" min={0} max={100} step={1} />
+  <SliderGroup.Value />
+  <SliderGroup.Input />
+  <SliderGroup.Description>Adjust playback volume.</SliderGroup.Description>
+</SliderGroup>
+```
+
+## API Reference
+
+| Part / prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `SliderGroup` `value` | `number` \| `number[]` | — | Controlled shared value. |
+| `SliderGroup` `defaultValue` | `number` \| `number[]` | — | Initial shared value. |
+| `SliderGroup` `onValueChange` | `(value: number[]) => void` | — | Called with the updated shared value. |
+| `SliderGroup` `children` | `React.ReactNode` | — | Label, slider, readout, input, description, or icon parts. |
+| `SliderGroup.Slider` | `Slider` props | `min={0}`, `max={100}`, `step={1}` | Controlled slider bound to the group; its `defaultValue` seeds the group if no group value was set. |
+| `SliderGroup.Label` | `span` props | — | Visual label; provide `aria-label` on the slider because this part does not associate an accessible name automatically. |
+| `SliderGroup.Description` | `p` props | — | Supporting description text. |
+| `SliderGroup.Value` | `span` props | — | Displays the primary current value after any supplied children. |
+| `SliderGroup.Input` | `Input` props except `value`, `onChange`, and `type` | `type="number"`; `aria-label="Value"` | Numeric field synchronized with the primary slider value and constrained to the group’s min, max, and step. |
+| `SliderGroup.Icon` | `div` props | — | Layout slot for a leading or trailing icon. |

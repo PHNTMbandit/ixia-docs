@@ -1,0 +1,158 @@
+---
+title: Avatar
+description: Displays a user image with a fallback for initials or an icon.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/avatar
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-avatar--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Avatar } from 'ixia-ui-react/avatar'
+```
+
+## Usage
+
+Set `src` on `Avatar.Image` to display a user image, and place initials inside `Avatar.Fallback` for a missing or failed image.
+
+```tsx preview
+<Avatar>
+  <Avatar.Image src="https://github.com/PHNTMbandit.png" alt="PHNTMbandit" />
+  <Avatar.Fallback>PB</Avatar.Fallback>
+</Avatar>
+```
+
+## Sizes
+
+Use the `size` prop on `Avatar` to control the avatar dimensions, fallback text, and badge size.
+
+```tsx preview
+<Avatar size="small"><Avatar.Fallback>AL</Avatar.Fallback></Avatar>
+<Avatar size="medium"><Avatar.Fallback>AL</Avatar.Fallback></Avatar>
+<Avatar size="large"><Avatar.Fallback>AL</Avatar.Fallback></Avatar>
+```
+
+## Icon Fallback
+
+Place an icon inside `Avatar.Fallback` to display it instead of initials when the image is unavailable.
+
+```tsx preview
+import { UserIcon } from '@phosphor-icons/react';
+
+<Avatar>
+  <Avatar.Fallback>
+    <UserIcon />
+  </Avatar.Fallback>
+</Avatar>
+```
+
+## Status Badges
+
+Use the `tone` prop on `Avatar.Badge` to set the badge color.
+
+```tsx preview
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="brand" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="accent" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="neutral" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="error" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="info" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="success" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge tone="warning" />
+</Avatar>
+```
+
+## Badge with an Icon
+
+Place an icon inside `Avatar.Badge` to display it instead of a plain status dot.
+
+```tsx preview
+import { WarningIcon } from '@phosphor-icons/react';
+
+<Avatar>
+  <Avatar.Fallback>JK</Avatar.Fallback>
+  <Avatar.Badge tone="warning">
+    <WarningIcon />
+  </Avatar.Badge>
+</Avatar>
+```
+
+## Badge Positions
+
+Use the `position` prop on `Avatar.Badge` to choose which corner of the avatar it appears in.
+
+```tsx preview
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge position="topLeft" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge position="topRight" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge position="bottomLeft" />
+</Avatar>
+<Avatar>
+  <Avatar.Fallback>AL</Avatar.Fallback>
+  <Avatar.Badge position="bottomRight" />
+</Avatar>
+```
+
+## API Reference
+
+Avatar wraps [Base UI Avatar](https://base-ui.com/react/components/avatar); its badge is an Ixia addition and sizes itself from the surrounding avatar.
+
+### Avatar
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | Controls the avatar, fallback text, and badge size. |
+| `children` | `React.ReactNode` | - | Image, fallback, and optional badge. |
+
+### Avatar.Image
+
+The image is preloaded before it is displayed; Ixia shows a skeleton while it loads.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | - | Image URL. |
+| `alt` | `string` | - | Alternative text for the image. |
+
+### Avatar.Fallback
+
+Use the `delay` prop on `Avatar.Fallback` to wait before showing the fallback, preventing a brief flash of initials while an image loads.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `delay` | `number` | `0` | Milliseconds to wait before showing the fallback. |
+| `children` | `React.ReactNode` | - | Initials or an icon when the image is unavailable. |
+
+### Avatar.Badge
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'success'` | Semantic color of the badge. |
+| `position` | `'topLeft'` \| `'topRight'` \| `'bottomLeft'` \| `'bottomRight'` | `'bottomRight'` | Corner used to position the badge. |
+| `children` | `React.ReactNode` | - | Optional icon inside the badge. |
