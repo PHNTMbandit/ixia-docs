@@ -1,4 +1,4 @@
-name: Test before merge and release
+name: CI
 
 on:
   workflow_dispatch:
