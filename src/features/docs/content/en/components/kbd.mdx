@@ -1,0 +1,33 @@
+---
+title: Kbd
+description: Displays a keyboard key or shortcut.
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-kbd--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Kbd } from 'ixia-ui-react/kbd'
+```
+
+## Usage
+
+```tsx preview
+<Kbd.Group>
+  <Kbd>Ctrl</Kbd>
+  <Kbd>Shift</Kbd>
+  <Kbd>P</Kbd>
+</Kbd.Group>
+```
+
+Use `Kbd.Group` to keep multiple keycaps together as a shortcut hint. The component is visual (it renders `div` elements), so use clear text for key names rather than relying on a symbol alone.
+
+## API Reference
+
+`Kbd` and `Kbd.Group` accept standard `div` attributes.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | — | Key name or grouped keycaps. |
+| `className` | `string` | — | Adds CSS classes. |

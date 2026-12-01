@@ -7,25 +7,6 @@ on:
       - main
 
 jobs:
-  copilot-setup-steps:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up Vite+
-        uses: voidzero-dev/setup-vp@v1.21.1
-        with:
-          cache: true
-          run-install: true
-
-      - name: Verify Vite+
-        run: vp --version
-
   test:
     runs-on: ubuntu-latest
     steps:
@@ -33,14 +14,11 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Set up Vite+
-        uses: voidzero-dev/setup-vp@v1.21.1
+        uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          node-version: '24'
+          node-version: "24"
           cache: true
           run-install: false
-
-      - name: Install dependencies
-        run: vp install --frozen-lockfile
 
       - name: Generate Paraglide messages
         run: vp exec paraglide-js compile --project ./project.inlang --outdir ./src/paraglide

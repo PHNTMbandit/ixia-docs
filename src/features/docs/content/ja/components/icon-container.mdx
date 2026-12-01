@@ -1,0 +1,51 @@
+---
+title: アイコンコンテナー
+description: アイコンを収めて強調するスタイル付きのフレームです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/icon-container
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-icon-container--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { IconContainer } from 'ixia-ui-react/icon-container'
+```
+
+## 使い方
+
+```tsx preview
+<IconContainer tone="success" role="img" aria-label="アップロード完了">
+  <Icon name="success" />
+</IconContainer>
+```
+
+コンテナーは静的な `div` であり、ボタンやライブステータスではありません。直接の子である SVG は、サイズとトーンを継承します。
+
+## トーンと形状
+
+```tsx preview
+<div className="flex items-center gap-md">
+  <IconContainer tone="brand" shape="rounded" aria-hidden="true">
+    <Icon name="locked" />
+  </IconContainer>
+  <IconContainer tone="warning" shape="square" aria-hidden="true">
+    <Icon name="warning" />
+  </IconContainer>
+  <IconContainer tone="error" shape="rounded" aria-hidden="true">
+    <Icon name="error" />
+  </IconContainer>
+</div>
+```
+
+## API リファレンス
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | セマンティックな背景色と前景色を設定します。 |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | コンテナーと直接の子 SVG のサイズを調整します。 |
+| `shape` | `'rounded'` \| `'square'` | `'rounded'` | コンテナーを円形または角丸なしにします。 |
+| `children` | `React.ReactNode` | - | 通常はコンテナー内に表示するアイコンです。 |
+| `className` | `string` | - | コンテナーにクラスを追加します。 |
+
+近くのテキストでアイコンの意味を説明する場合は、コンテナーに `aria-hidden` を指定します。隣接するラベルがないアイコンでは、コンテナーにアクセシブルな名前を 1 つ付け、子アイコンを非表示にしてください。

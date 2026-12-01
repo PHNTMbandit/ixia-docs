@@ -1,0 +1,55 @@
+---
+title: トースト
+description: 一時的に表示される、簡潔で操作を妨げない通知です。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/toast
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-toast--overview
+category: Component
+---
+
+import { stackToastManager, Toast } from 'ixia-ui-react/toast'
+
+## インポート
+
+```tsx
+import { stackToastManager, Toast } from 'ixia-ui-react/toast'
+```
+
+## 使い方
+
+トリガーを `Toast` で囲み、スタック型と固定型の両方の通知ビューポートをマウントします。
+
+```tsx preview
+<Toast>
+  <button
+    type="button"
+    onClick={() =>
+      stackToastManager.add({
+        title: '変更を保存しました',
+        description: '設定は最新の状態です。',
+        variant: 'success',
+      })
+    }
+  >
+    設定を保存
+  </button>
+</Toast>
+```
+
+トーストは Base UI によって読み上げられ、既定では 10 秒後に閉じます。メッセージは簡潔にしてください。特定の要素の近くに文脈に沿ったフィードバックを表示するには、固定型トーストを使います。
+
+## API リファレンス
+
+`Toast` はスタック型と固定型の通知に、それぞれ独立した Base UI プロバイダーとビューポートをマウントします。
+
+| パーツ / プロパティ | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `Toast` `children` | `React.ReactNode` | — | 通知を表示するトリガーを含むアプリケーションコンテンツです。 |
+| `stackToastManager.add(options)` | `ToastManagerAddOptions<object>` と `icon?: IconComponent`、`variant?: ToastVariant` | — | スタック型通知をキューに追加し、その ID を返します。 |
+| `stackToastManager.close(id?)` | `(id?: string) => void` | — | ID を指定してトーストを閉じます。 |
+| `anchoredToastManager.add(options)` | `ToastManagerAddOptions<object>` と `icon?: IconComponent`、`variant?: ToastVariant` | — | 固定型トーストをキューに追加します。位置を指定するには Base UI の `positionerProps.anchor` を渡します。 |
+| `Toast.StackToasts`、`Toast.AnchoredToasts` | Base UI `Toast.Viewport` のプロパティ | — | `Toast` がマウントするビューポートです。 |
+| `Toast.StackToastItem`、`Toast.AnchoredToastItem` | `toast` オブジェクトと `div` のプロパティ | — | トーストアイテムをカスタマイズするためのレンダーパーツです。 |
+| `ToastVariant` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | スタック型トーストのスタイルでは `'neutral'` | 通知のトーンを設定します。 |
+| 既定のタイムアウト | ミリ秒単位の `number` | `10000` | 個別のトーストで `timeout` を指定しない限り、両方のトーストプロバイダーに適用されます。 |
+
+`ToastProviderProps` は `div` のプロパティと `children` として宣言されていますが、現在のプロバイダーが使用するのは `children` のみで、追加の属性は転送されません。

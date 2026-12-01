@@ -1,0 +1,58 @@
+---
+title: フォーム
+description: フォームフィールド、検証、送信を統括します。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/form
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-form--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Form, useAppForm } from 'ixia-ui-react/form'
+```
+
+## 使い方
+
+```tsx preview
+<Form className="max-w-sm">
+  <fieldset className="flex flex-col gap-sm">
+    <legend>連絡先</legend>
+    <label htmlFor="contact-email">メールアドレス</label>
+    <Input id="contact-email" name="email" type="email" autoComplete="email" />
+  </fieldset>
+</Form>
+```
+
+`Form` はレイアウトスタイルを備えたネイティブの form 要素です。検証状態と `Form.Submit`、`Form.Reset`、`Form.Errors` の各ヘルパーを使うには、`useAppForm` で TanStack Form を作成し、その `AppForm` と `AppField` コンポーネントを `Form` 内にレンダーします。
+
+## API リファレンス
+
+### `Form`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `onSubmit` | `React.FormEventHandler<HTMLFormElement>` | - | ネイティブのフォーム送信を処理します。 |
+| `className` | `string` | - | フォームにクラスを追加します。既定では大きな間隔の縦方向フレックスレイアウトです。 |
+
+### `Form.Actions`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | フォームアクションを行または列に配置します。 |
+
+### `Form.Submit`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `type` | `'button'` \| `'reset'` \| `'submit'` | `'submit'` | ボタンのタイプを設定します。 |
+| `disabled` | `boolean` | フォームの状態 | 送信中、または送信できない状態のときに無効になります。 |
+
+### `Form.Reset`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `type` | `'button'` \| `'reset'` \| `'submit'` | `'reset'` | ボタンのタイプを設定します。 |
+| `disabled` | `boolean` | フォームの状態 | リセットできる値がないときに無効になります。 |
+
+フォームにエラーがある場合にのみ `Form.Errors` がレンダーされ、その子要素はエラー概要のラベルになります。`useAppForm` が返すフックインスタンスは、`AppForm`、`AppField`、コンテキスト付きの `Actions`、`Submit`、`Reset` パーツを提供します。`Form.Submit`、`Form.Reset`、`Form.Errors` にはフォームのコンテキストが必要です。

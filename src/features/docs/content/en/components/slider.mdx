@@ -1,0 +1,45 @@
+---
+title: Slider
+description: Lets users select a value or range by dragging a thumb.
+baseUI: https://base-ui.com/react/components/slider
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/slider
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-slider--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Slider } from 'ixia-ui-react/slider'
+```
+
+## Usage
+
+Name the thumb with `aria-label` when there is no visible label.
+
+```tsx preview
+<Slider aria-label="Volume" defaultValue={40} min={0} max={100} />
+```
+
+`Slider` creates its track and thumbs for you. `defaultValue` accepts a number or an array for a range; the wrapper applies one `aria-label` to every generated thumb, so it does not provide distinct labels for range thumbs.
+
+## API Reference
+
+`Slider` wraps [Base UI Slider](https://base-ui.com/react/components/slider) and accepts its root props.
+
+| Prop / part | Type | Default | Description |
+| --- | --- | --- | --- |
+| `min` | `number` | `0` | Minimum selectable value. |
+| `max` | `number` | `100` | Maximum selectable value. |
+| `step` | `number` | `1` | Increment between selectable values. |
+| `value` | `number` \| `number[]` | — | Controlled value; use an array for a range. |
+| `defaultValue` | `number` \| `number[]` | `min` | Initial uncontrolled value; use an array for a range. |
+| `onValueChange` | `(value: number \| number[], eventDetails) => void` | — | Called when the value changes. |
+| `aria-label` | `string` | `'Slider'` | Accessible name applied to each generated thumb. |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | Track and thumb scale. |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | Slider color. |
+| `showIndicator` | `boolean` | `true` | Shows the filled portion of the track. |
+| `showThumbOnHover` | `boolean` | `true` | Shows the thumb on the track, hover, and drag. |
+| `showTooltip` | `boolean` | `true` | Shows the value tooltip while the thumb is active. |
+| `Slider.Thumb` `hide` | `boolean` | `false` | Hides the thumb tooltip, not the thumb itself. |
+| Other root props | `Slider.Root` props | — | Includes `orientation`, `disabled`, `name`, and native attributes. |

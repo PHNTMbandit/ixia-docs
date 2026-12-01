@@ -1,0 +1,40 @@
+---
+title: Layer Tree
+description: A hierarchical tree for browsing and managing nested layers.
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-layer-tree--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import {
+  createLayerTreeColumnHelper,
+  LayerTree,
+  useLayerTreeTable,
+} from 'ixia-ui-react/layer-tree'
+```
+
+## Usage
+
+```tsx preview
+<LayerTreePreview />
+```
+
+Build the table with `useLayerTreeTable` and render its `AppTable` provider around `LayerTree`. The table's `getSubRows` and `getRowCanExpand` options define the nested structure; `LayerTreeBody` renders the rows. The Storybook example demonstrates adding search, sorting, visibility, lock, and expansion controls.
+
+## API Reference
+
+The layer tree combines a TanStack table with the exported `LayerTree` parts and helpers. Its `LayerTree` root accepts standard `div` props.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `onDNDStart` | `(event: { nodeId: string }) => void` | — | Called when a node drag begins. |
+| `onDNDEnd` | `(event: { sourceNodeId: string; targetNodeId: string }) => void` | — | Called when a node drag ends; the target identifies the destination node or folder. |
+| `className` | `string` | — | Adds classes to the root. |
+| `children` | `React.ReactNode` | — | Usually `LayerTreeBody` and optional footer controls from the table hook. |
+| `LayerTreeRow` `rowId` | `string` | Required | ID of the TanStack row to render. |
+| `LayerTreeTriggerCell` `dndDisabled` | `boolean` | `false` | Disables dragging for this row. |
+| `LayerTreeNodeIcon` `icon` | `IconComponent` | Required | Icon component for the node. |
+
+Other useful exports include `LayerTreeSearch`, `LayerTreeSort`, `LayerTreeVisibilityCell`, `LayerTreeLockedCell`, `createLayerTreeColumnHelper`, and `useLayerTreeTable`. `onDNDEnd` is typed with a string `targetNodeId`, while the runtime may pass `null` if the drop has no target; handle this type/runtime discrepancy defensively.

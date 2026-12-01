@@ -1,0 +1,95 @@
+---
+title: コードブロック
+description: タブ、ウィンドウ枠、コピー操作付きでコードを表示します。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/code-block
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-code-block--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { CodeBlock } from 'ixia-ui-react/code-block'
+```
+
+## 使い方
+
+```tsx preview
+<CodeBlock
+  items={[
+    { id: 'button', label: 'ボタン', name: 'button.tsx', code: '<Button>変更を保存</Button>' },
+    { id: 'notice', label: '通知', name: 'notice.tsx', code: '<p>変更を保存しました。</p>' },
+  ]}
+>
+  <CodeBlock.Header>
+    <CodeBlock.Tabs />
+    <CodeBlock.Name />
+  </CodeBlock.Header>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+      <CodeBlock.Download />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+```
+
+構文ハイライト用のパッケージは不要です。`code` はエスケープされたソースとして表示され、コピーとダウンロードに使われます。カスタム表示が必要な場合は、ハイライト済みの React 出力を `content` として指定してください。コピーとダウンロードのボタンには、それぞれ「Copy code」と「Download file」というアクセシブルな名前が付いています。
+
+## コンパクトなナビゲーション
+
+```tsx preview
+<CodeBlock
+  items={[
+    { id: 'button', label: 'ボタン', name: 'button.tsx', code: '<Button>変更を保存</Button>' },
+    { id: 'notice', label: '通知', name: 'notice.tsx', code: '<p>変更を保存しました。</p>' },
+  ]}
+>
+  <CodeBlock.Header>
+    <CodeBlock.Select />
+    <CodeBlock.Name />
+  </CodeBlock.Header>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+      <CodeBlock.Download />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+```
+
+## API リファレンス
+
+| パーツ | 説明 |
+| --- | --- |
+| `CodeBlock` | アクティブなスニペットと選択状態を管理します。 |
+| `CodeBlock.Header` | ナビゲーションとファイル名のヘッダーラッパーです。 |
+| `CodeBlock.Tabs` | 各項目の `label` を使ってタブを表示します。 |
+| `CodeBlock.Select` | 項目を選択するドロップダウンを表示します。 |
+| `CodeBlock.Name` | アクティブな項目の `name` と任意の `icon` を表示します。 |
+| `CodeBlock.Window` | アクティブな項目のコンテンツまたはソースコードを表示します。 |
+| `CodeBlock.Actions` | コピーとダウンロードの操作を配置するラッパーです。 |
+| `CodeBlock.Copy` | アクティブな項目の `code` をコピーします。`code` がない場合は無効です。 |
+| `CodeBlock.Download` | アクティブな項目の `code` をダウンロードします。`code` がない場合は無効です。 |
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `items` | `CodeBlockValue[]` | 必須 | スニペットを指定します。各項目の `id` は一意である必要があります。 |
+| `value` | `string` | - | `id` で選択項目を制御します。 |
+| `defaultValue` | `string \| CodeBlockValue` | 最初の項目の `id` | ID または項目オブジェクトで初期選択を指定します。 |
+| `onValueChange` | `(value: string) => void` | - | 選択項目の ID が変わったときに呼び出されます。 |
+| `className` | `string` | - | ルート要素にクラスを追加します。 |
+
+`CodeBlockValue` は次の形式です。
+
+| フィールド | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `id` | `string` | 必須 | 選択に使う一意の項目 ID です。 |
+| `label` | `string` | - | タブと選択メニューに表示するテキストです。 |
+| `name` | `string` | - | ヘッダーに表示し、ダウンロードに使うファイル名です。省略すると `snippet.txt` が使われます。 |
+| `code` | `string` | - | `content` がない場合に表示する元のソースで、コピーとダウンロードに使います。 |
+| `content` | `React.ReactNode` | - | 表示するソースをカスタム React コンテンツに置き換えます。 |
+| `icon` | `React.ReactNode` | - | 項目名の横に表示する任意のアイコンです。 |
+| `windowVariant` | `'graph'` \| `'primary'` \| `'ghost'` | `'primary'` | アクティブなウィンドウのスタイルを設定します。 |
+
+`content` のみの項目はコピー／ダウンロード用のソースなしで表示されます。`code` と `content` の両方を指定した場合、表示には `content` を使い、エクスポートには元の `code` を使います。コピーにはブラウザーの Clipboard API、ダウンロードには `Blob` と `URL.createObjectURL` を使用します。

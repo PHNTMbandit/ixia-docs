@@ -1,0 +1,46 @@
+---
+title: Resizeable
+description: Panels that users can resize by dragging a handle.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/resizeable
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-resizeable--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import {
+  ResizeableHandle,
+  ResizeablePanel,
+  ResizeablePanelGroup,
+} from 'ixia-ui-react/resizeable'
+```
+
+## Usage
+
+```tsx preview
+<ResizeablePanelGroup orientation="horizontal" className="h-40 rounded-xl border">
+  <ResizeablePanel defaultSize="35%">
+    <div className="flex h-full items-center justify-center">Files</div>
+  </ResizeablePanel>
+  <ResizeableHandle withHandle />
+  <ResizeablePanel defaultSize="65%">
+    <div className="flex h-full items-center justify-center">Editor</div>
+  </ResizeablePanel>
+</ResizeablePanelGroup>
+```
+
+Give the group a height so its panels have space to fill. The separator is keyboard-resizable; `withHandle` adds a visible grip.
+
+## API Reference
+
+`ResizeablePanelGroup`, `ResizeablePanel`, and `ResizeableHandle` wrap the matching primitives from [`react-resizable-panels`](https://react-resizable-panels.vercel.app/); unlisted props are forwarded to those primitives.
+
+| Part / prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `ResizeablePanelGroup.orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | Lays panels out side by side or stacked. |
+| `ResizeablePanelGroup.onLayoutChanged` | `ResizeablePanelGroupProps['onLayoutChanged']` | - | Runs after a group layout changes. |
+| `ResizeablePanel.defaultSize` | `number \| string` | Auto-assigned | Sets the panel's initial size; numbers are pixels and strings can include units. |
+| `ResizeablePanel.minSize` | `number \| string` | `'0%'` | Sets the smallest panel size. |
+| `ResizeablePanel.maxSize` | `number \| string` | `'100%'` | Sets the largest panel size. |
+| `ResizeableHandle.withHandle` | `boolean` | `false` | Displays a grip inside the separator. |

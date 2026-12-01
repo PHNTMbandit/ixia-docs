@@ -1,0 +1,344 @@
+---
+title: Bento Box
+description: A flexible container for organizing content into a compact tile.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/bento-box
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-bento-box--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { BentoBox } from 'ixia-ui-react/bento-box';
+```
+
+The examples also use these components:
+
+```tsx
+import { ChartContainer } from 'ixia-ui-react/chart';
+import { IconContainer } from 'ixia-ui-react/icon-container';
+import { Meter } from 'ixia-ui-react/meter';
+import { Bar, BarChart } from 'recharts';
+```
+
+## Usage
+
+Compose `BentoBox.Header`, `Title`, `Description`, `HeaderAside`, and `Content` inside `BentoBox` to organize a tile's heading and body. Use `BentoBox.Value` for a prominent metric, and arrange several tiles with `BentoBox.Grid`.
+
+```tsx preview
+import {
+  CheckCircleIcon,
+  CloudArrowUpIcon,
+  ShareNetworkIcon,
+  UploadSimpleIcon,
+} from '@phosphor-icons/react';
+
+<BentoBox.Grid className="min-w-[12rem] max-w-[48rem] items-stretch">
+  <BentoBox fill>
+    <BentoBox.Image
+      src="https://picsum.photos/seed/bento-1/800/500"
+      alt="The sun setting behind rolling hills"
+    />
+    <BentoBox.Overlay>
+      <BentoBox.Header>
+        <BentoBox.Title>Make room for ideas.</BentoBox.Title>
+        <BentoBox.Description>Your files, all in one place.</BentoBox.Description>
+      </BentoBox.Header>
+    </BentoBox.Overlay>
+  </BentoBox>
+  <BentoBox>
+    <BentoBox.Header>
+      <BentoBox.Title>Cloud storage</BentoBox.Title>
+      <BentoBox.Description>Synced across your devices</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square">
+          <CloudArrowUpIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content className="justify-end">
+      <BentoBox.Value>42 GB</BentoBox.Value>
+      <BentoBox.Description>of 100 GB used</BentoBox.Description>
+      <Meter value={42} size="large">
+        <Meter.Track>
+          <Meter.Indicator />
+        </Meter.Track>
+      </Meter>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox span="full">
+    <BentoBox.Header>
+      <BentoBox.Title>Uploads this week</BentoBox.Title>
+      <BentoBox.Description>Files added across all folders</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square" tone="accent">
+          <UploadSimpleIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>1,284</BentoBox.Value>
+      <BentoBox.Description>+24% from last week</BentoBox.Description>
+      <ChartContainer
+        config={{ uploads: { label: 'Uploads' } }}
+        className="h-[6rem] w-full"
+      >
+        <BarChart
+          data={[
+            { uploads: 120 },
+            { uploads: 186 },
+            { uploads: 154 },
+            { uploads: 240 },
+            { uploads: 198 },
+            { uploads: 226 },
+            { uploads: 160 },
+          ]}
+        >
+          <Bar
+            dataKey="uploads"
+            fill="var(--ixia-brand-default)"
+            radius={[6, 6, 0, 0]}
+            isAnimationActive={false}
+          />
+        </BarChart>
+      </ChartContainer>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox>
+    <BentoBox.Header>
+      <BentoBox.Title>Shared files</BentoBox.Title>
+      <BentoBox.Description>With 8 collaborators</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square" tone="info">
+          <ShareNetworkIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>326</BentoBox.Value>
+      <BentoBox.Description>12 new this week</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox>
+    <BentoBox.Header>
+      <BentoBox.Title>Backups</BentoBox.Title>
+      <BentoBox.Description>Last run 2 hours ago</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square" tone="success">
+          <CheckCircleIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>100%</BentoBox.Value>
+      <BentoBox.Description>All devices protected</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+</BentoBox.Grid>
+```
+
+## Bento Grid
+
+Use `BentoBox.Grid` for a responsive layout and set `span="full"` on a `BentoBox` to extend it across the grid.
+
+Tiles fit their content height by default. Add `items-stretch` to `BentoBox.Grid` with `className` to give tiles equal heights within each row.
+
+```tsx preview
+import { ChartBarIcon, CheckCircleIcon, TimerIcon } from '@phosphor-icons/react';
+
+<BentoBox.Grid className="min-w-[12rem] max-w-[42rem]">
+  <BentoBox span="full">
+    <BentoBox.Header>
+      <BentoBox.Title>Weekly activity</BentoBox.Title>
+      <BentoBox.Description>A snapshot of your progress</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square">
+          <ChartBarIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>248</BentoBox.Value>
+      <BentoBox.Description>+18% from last week</BentoBox.Description>
+      <ChartContainer
+        config={{ activity: { label: 'Activity' } }}
+        className="h-[6rem] w-full"
+      >
+        <BarChart
+          data={[
+            { activity: 30 },
+            { activity: 52 },
+            { activity: 42 },
+            { activity: 70 },
+            { activity: 56 },
+            { activity: 90 },
+            { activity: 76 },
+          ]}
+        >
+          <Bar
+            dataKey="activity"
+            fill="var(--ixia-brand-default)"
+            radius={[6, 6, 0, 0]}
+            isAnimationActive={false}
+          />
+        </BarChart>
+      </ChartContainer>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox>
+    <BentoBox.Header>
+      <BentoBox.Title>Focus time</BentoBox.Title>
+      <BentoBox.Description>Time well spent</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square" tone="accent">
+          <TimerIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>12h 30m</BentoBox.Value>
+      <BentoBox.Description>4 sessions this week</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox>
+    <BentoBox.Header>
+      <BentoBox.Title>Completed tasks</BentoBox.Title>
+      <BentoBox.Description>Making steady progress</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square" tone="success">
+          <CheckCircleIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>32</BentoBox.Value>
+      <BentoBox.Description>Across 3 projects</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+</BentoBox.Grid>
+```
+
+## Sizes
+
+Use the `size` prop on `BentoBox` to adjust the tile's padding, spacing, and text sizes.
+
+```tsx preview
+<BentoBox.Grid className="min-w-[12rem] max-w-[42rem]">
+  <BentoBox size="small">
+    <BentoBox.Header>
+      <BentoBox.Title>Small</BentoBox.Title>
+      <BentoBox.Description>Active projects</BentoBox.Description>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>12</BentoBox.Value>
+      <BentoBox.Description>+3 this week</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox size="medium">
+    <BentoBox.Header>
+      <BentoBox.Title>Medium</BentoBox.Title>
+      <BentoBox.Description>Active projects</BentoBox.Description>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>12</BentoBox.Value>
+      <BentoBox.Description>+3 this week</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox size="large">
+    <BentoBox.Header>
+      <BentoBox.Title>Large</BentoBox.Title>
+      <BentoBox.Description>Active projects</BentoBox.Description>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>12</BentoBox.Value>
+      <BentoBox.Description>+3 this week</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+</BentoBox.Grid>
+```
+
+## Fill
+
+Set `fill` on `BentoBox` to remove its padding, then use `BentoBox.Image` and `BentoBox.Overlay` for edge-to-edge media with text.
+
+```tsx preview
+<BentoBox fill className="min-w-[12rem] max-w-[26rem]">
+  <BentoBox.Image src="https://picsum.photos/seed/bento-1/800/500" alt="The sun setting behind rolling hills" />
+  <BentoBox.Overlay>
+    <BentoBox.Header>
+      <BentoBox.Title>Make room for ideas.</BentoBox.Title>
+      <BentoBox.Description>Everything you need, all in one place.</BentoBox.Description>
+    </BentoBox.Header>
+  </BentoBox.Overlay>
+</BentoBox>
+```
+
+## Elevation
+
+Use the `elevation` prop on `BentoBox` to choose its surface and shadow depth.
+
+```tsx preview
+<BentoBox.Grid className="min-w-[12rem] max-w-[42rem]">
+  <BentoBox elevation="none">
+    <BentoBox.Header>
+      <BentoBox.Title>None</BentoBox.Title>
+      <BentoBox.Description>Surface</BentoBox.Description>
+    </BentoBox.Header>
+  </BentoBox>
+  <BentoBox elevation="low">
+    <BentoBox.Header>
+      <BentoBox.Title>Low</BentoBox.Title>
+      <BentoBox.Description>Surface</BentoBox.Description>
+    </BentoBox.Header>
+  </BentoBox>
+  <BentoBox elevation="medium">
+    <BentoBox.Header>
+      <BentoBox.Title>Medium</BentoBox.Title>
+      <BentoBox.Description>Surface</BentoBox.Description>
+    </BentoBox.Header>
+  </BentoBox>
+  <BentoBox elevation="high">
+    <BentoBox.Header>
+      <BentoBox.Title>High</BentoBox.Title>
+      <BentoBox.Description>Surface</BentoBox.Description>
+    </BentoBox.Header>
+  </BentoBox>
+  <BentoBox elevation="veryHigh">
+    <BentoBox.Header>
+      <BentoBox.Title>Very high</BentoBox.Title>
+      <BentoBox.Description>Surface</BentoBox.Description>
+    </BentoBox.Header>
+  </BentoBox>
+</BentoBox.Grid>
+```
+
+## API Reference
+
+`BentoBox` renders a `div` and accepts [common DOM props](https://react.dev/reference/react-dom/components/common). It exports the `BentoBoxProps` type.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | Controls the tile spacing and text sizes. |
+| `elevation` | `'none'` \| `'low'` \| `'medium'` \| `'high'` \| `'veryHigh'` | `'medium'` | Sets the tile surface and shadow depth. |
+| `fill` | `boolean` | `false` | Removes the tile's padding. |
+| `span` | `'full'` | - | Spans all columns in `BentoBox.Grid`. |
+| `children` | `React.ReactNode` | - | Content and compound parts inside the tile. |
+| `className` | `string` | - | Adds CSS classes to the root element. |
+| `ref` | `React.Ref<HTMLDivElement>` | - | Ref to the root element. |
+
+### Compound Parts
+
+Each part accepts native props for its rendered element and exports a corresponding `BentoBox*Props` type.
+
+| Part | Element | Description |
+| --- | --- | --- |
+| `BentoBox.Grid` | `div` | Arranges tiles in responsive columns. |
+| `BentoBox.Header` | `div` | Groups the title, description, and optional action. |
+| `BentoBox.Title` | `span` | Displays the tile title. |
+| `BentoBox.Description` | `span` | Displays supporting text. |
+| `BentoBox.HeaderAside` | `div` | Positions content beside the header text. |
+| `BentoBox.Content` | `div` | Holds the main tile content and expands to fill available space. |
+| `BentoBox.Value` | `span` | Displays a prominent value sized to the tile. |
+| `BentoBox.Footer` | `div` | Places supplementary content at the bottom of the tile. |
+| `BentoBox.Image` | `img` | Covers the tile with an image and requires an `alt` prop. |
+| `BentoBox.Overlay` | `div` | Positions text over a filled tile. |

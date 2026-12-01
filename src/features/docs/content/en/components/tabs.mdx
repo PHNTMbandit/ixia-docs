@@ -1,0 +1,53 @@
+---
+title: Tabs
+description: Switches between related panels of content.
+baseUI: https://base-ui.com/react/components/tabs
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/tabs
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-tabs--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Tabs } from 'ixia-ui-react/tabs'
+```
+
+## Usage
+
+Use matching `value` props to associate each tab with its panel. `Tabs.List` already includes the active indicator.
+
+```tsx preview
+<Tabs defaultValue="account">
+  <Tabs.List>
+    <Tabs.Tab value="account">Account</Tabs.Tab>
+    <Tabs.Tab value="security">Security</Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel value="account">
+    <p>Manage your profile and preferences.</p>
+  </Tabs.Panel>
+  <Tabs.Panel value="security">
+    <p>Update your password and sign-in options.</p>
+  </Tabs.Panel>
+</Tabs>
+```
+
+The Base UI tab list provides keyboard navigation and tab/panel semantics. Keep the tab labels concise and ensure each tab value has a corresponding panel.
+
+## API Reference
+
+`Tabs` wraps [Base UI Tabs](https://base-ui.com/react/components/tabs). Its root and parts accept the corresponding Base UI props.
+
+| Part / prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Tabs` `value` | `TabsTabValue` | — | Controlled active tab. |
+| `Tabs` `defaultValue` | `TabsTabValue` | `0` | Initial active tab when uncontrolled. |
+| `Tabs` `onValueChange` | `(value: TabsTabValue, eventDetails) => void` | — | Called when the active tab changes. |
+| `Tabs` `variant` | `'default'` \| `'ghost'` \| `'underline'` | `'default'` | Tab-list appearance. |
+| `Tabs` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | Active-tab color. |
+| `Tabs` `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | Tab sizing. |
+| `Tabs` `fill` | `boolean` | `false` | Fills available width for default and ghost variants. |
+| `Tabs` `showBorder` | `boolean` | `true` | Shows the bottom border for the underline variant. |
+| `Tabs.Tab` `value` | `TabsTabValue` | Required | Value matched with its panel. |
+| `Tabs.Panel` `value` | `TabsTabValue` | Required | Value of the tab that controls this panel. |
+| `Tabs.List`, `Tabs.Indicator` | Base UI part props | — | The list automatically renders an indicator; do not add another unless you need custom composition. |

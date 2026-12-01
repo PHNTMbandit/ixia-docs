@@ -1,0 +1,75 @@
+---
+title: テーブル
+description: 構造化データを行と列で表示します。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/table
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-table--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { useAppTable } from 'ixia-ui-react/table'
+```
+
+## 使い方
+
+型付きの列を作成し、React コンポーネント内で `useAppTable` を使ってテーブルを生成してから、生成されたパーツをレンダーします。
+
+```tsx preview
+<ProductsTable />
+```
+
+フックは React コンポーネント内で呼び出す必要があります。このプレビューでのテーブル設定は次のとおりです。
+
+```tsx
+export const ProductsTable = () => {
+  const table = useAppTable({
+    columns: [
+      { accessorKey: 'name', header: '製品名' },
+      { accessorKey: 'category', header: 'カテゴリ' },
+    ],
+    data: [
+      { name: 'ノート', category: '文房具' },
+      { name: 'デスクライト', category: 'オフィス' },
+    ],
+    key: 'products',
+  })
+
+  return (
+    <table.AppTable>
+      <table.Container>
+        <table.Viewport>
+          <table.Header />
+          <table.Body />
+        </table.Viewport>
+      </table.Container>
+    </table.AppTable>
+  )
+}
+```
+
+`Table.Body` はテーブルモデルから行をレンダーします。手動で行を記述するのではなく、列とデータを渡してください。
+
+## API リファレンス
+
+公開サブパスは TanStack Table のヘルパーとレンダーパーツをエクスポートします。`useAppTable` は以下で使う `table` オブジェクトを返します。特に記載がない限り、各パーツは対応するネイティブ要素のプロパティを受け取ります。
+
+| パーツ / プロパティ | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `useAppTable(options)` | TanStack Table のオプションと Ixia の機能オプション | — | テーブルモデルを作成し、生成された `AppTable` と各パーツを返します。ライブラリはフィルタリング、ページネーション、選択、データセット、表示モードの機能を追加します。 |
+| `createAppColumnHelper<TData>()` | `AppColumnHelper<TData>` | — | 型付きの列定義を作成します。セルのレンダー関数では登録済みの `cell.*Cell` ヘルパーを使えます。 |
+| `table.Layout` | `div` のプロパティ | — | 任意の外側の縦方向レイアウトです。 |
+| `table.Container` `variant` | `'ghost'` \| `'outline'` | `'outline'` | テーブルコンテンツの周囲に任意のフレームを設定します。 |
+| `table.Viewport` `grow` | `boolean` | `false` | 制約付きレイアウト内でビューポートを拡張します。 |
+| `table.Header` | `thead` のプロパティ | — | 列定義からヘッダーをレンダーします。 |
+| `table.Body` `showDivider` | `boolean` | `true` | 行間に区切り線を表示します。 |
+| `table.TopBar`、`table.Toolbar`、`table.BottomBar` | `div` のプロパティ | — | コントロール、結果、ページネーション用の任意の領域です。 |
+| `table.Search` `variant` | `'ghost'` \| `'outline'` \| `'primary'` \| `'secondary'` | `'outline'` | 入力フィールドの外観です。 |
+| `table.Search` `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | 入力フィールドのサイズです。 |
+| `table.Search` のその他のプロパティ | `input` のプロパティ | — | `placeholder`、`name`、`aria-*` 属性などが含まれます。 |
+| `table.Results` `children` | `(start: number, end: number, totalRows: number) => React.ReactElement` | 必須 | 現在の結果範囲をレンダーします。 |
+| `table.Pagination` | `div` のプロパティ | — | ページネーションコントロールのコンテナーです。 |
+| `table.Paging` `min` | `number` | `3` | 表示する先頭ページボタンの数です。 |
+| `table.Paging` `max` | `number` | `1` | 表示する末尾ページボタンの数です。 |
+| `cell.TextCell`、`cell.NumberCell` などの登録済みセル | セル固有のプロパティ | — | セルの値をレンダーします。テキスト、数値、日時、通貨、パーセント、プログレス、真偽値、バッジ、アバター、画像、リンク、タグの各セル用ヘルパーがあります。 |

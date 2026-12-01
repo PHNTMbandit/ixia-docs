@@ -1,0 +1,61 @@
+---
+title: Field
+description: Wraps a form control with its label, description, and error message.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/field
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-field--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Field } from 'ixia-ui-react/field'
+```
+
+## Usage
+
+```tsx preview
+<Field>
+  <label htmlFor="email">Email address</label>
+  <Input id="email" name="email" type="email" placeholder="name@example.com" />
+  <Field.Description>Used for account notifications.</Field.Description>
+</Field>
+```
+
+Use `orientation="horizontal"` for compact settings rows; `responsive` switches to that layout at the `@md` container-query breakpoint. In TanStack forms, `field.Label`, `field.Input`, and `field.Errors` are exposed by the render prop inside `form.AppField` and require that field context.
+
+## Orientation
+
+```tsx preview
+<Field orientation="horizontal">
+  <label htmlFor="timezone">Time zone</label>
+  <Input id="timezone" name="timezone" defaultValue="Pacific Time" />
+  <Field.Description>Used to display local times.</Field.Description>
+</Field>
+```
+
+## API Reference
+
+### `Field`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal'` \| `'responsive'` \| `'vertical'` | `'vertical'` | Positions the first child as the label and aligns remaining children beside it when horizontal. |
+| `className` | `string` | - | Adds classes to the field container. |
+
+### `Field.Label`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `showRequired` | `boolean` | `false` | Adds a visual required marker. |
+| `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | Sets label typography. |
+| `variant` | `'primary'` \| `'secondary'` | `'primary'` | Sets label emphasis. |
+| `children` | `React.ReactNode` | Title-cased field name | Overrides the generated label text. |
+
+### `Field.Legend`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | Sets legend typography. |
+
+`Field.Label`, `Field.Input`, and `Field.Errors` consume the context provided by the `field` render prop from `form.AppField`; they are not standalone label or input elements. A contextual label defaults to the field name in title case, and the input receives the field name, value, and touched-invalid state. `Field.Description` is a regular paragraph; `Field.Set` and `Field.Legend` render semantic fieldset and legend elements. `Checkbox`, `Radio`, `RadioGroup`, `Select`, `Slider`, `Switch`, `TextArea`, `Toggle`, and input-group controls are also available on `Field`.

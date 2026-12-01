@@ -1,0 +1,306 @@
+---
+title: ボタングループ
+description: 関連するボタンを 1 つの連結されたコントロールとしてまとめます。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/button-group
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-button-group--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Button } from 'ixia-ui-react/button';
+import { ButtonGroup, ButtonGroupDivider, ButtonGroupText } from 'ixia-ui-react/button-group';
+```
+
+組み合わせの例では、次のコンポーネントも使用します。
+
+```tsx
+import { Input } from 'ixia-ui-react/input';
+import { InputGroup } from 'ixia-ui-react/input-group';
+import { Menu } from 'ixia-ui-react/menu';
+```
+
+## 使い方
+
+`ButtonGroup` の中に `Button` を配置して、関連する操作をまとめます。選択状態を持つコントロールには [Toggle Group](/docs/components/toggle-group) を使用します。
+
+```tsx preview
+<ButtonGroup>
+  <Button>切り取り</Button>
+  <Button>コピー</Button>
+  <Button>貼り付け</Button>
+</ButtonGroup>
+```
+
+## バリアント
+
+`ButtonGroup` はレイアウトのみを担当するため、各 `Button` の `variant` プロパティで視覚的なスタイルを選びます。すべての `tone` は [Button](/docs/components/button) を参照してください。
+
+```tsx preview
+<ButtonGroup>
+  <Button variant="fill">塗りつぶし</Button>
+  <Button variant="fill">操作</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button variant="secondary">セカンダリ</Button>
+  <Button variant="secondary">操作</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button variant="outline">アウトライン</Button>
+  <Button variant="outline">操作</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button variant="ghost">ゴースト</Button>
+  <Button variant="ghost">操作</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button variant="elevated">エレベーテッド</Button>
+  <Button variant="elevated">操作</Button>
+</ButtonGroup>
+```
+
+## サイズ
+
+各 `Button` の `size` プロパティでサイズを設定します。グループ内のボタンは単独のボタンと同じ寸法を保ちます。
+
+```tsx preview
+<ButtonGroup>
+  <Button size="extraSmall">極小</Button>
+  <Button size="extraSmall">操作</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button size="small">小</Button>
+  <Button size="small">操作</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button size="medium">中</Button>
+  <Button size="medium">操作</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button size="large">大</Button>
+  <Button size="large">操作</Button>
+</ButtonGroup>
+```
+
+## スタイルの組み合わせ
+
+各 `Button` は個別にスタイルを設定できるため、同じ `ButtonGroup` 内のボタンに異なる `size`、`tone`、`variant` を使えます。
+
+```tsx preview
+<ButtonGroup>
+  <Button variant="secondary" tone="neutral">保存</Button>
+  <Button variant="ghost" tone="error">破棄</Button>
+</ButtonGroup>
+```
+
+## 配置方向
+
+`ButtonGroup` の `orientation` プロパティで、ボタンを横または縦に並べます。
+
+```tsx preview
+import { MinusIcon, PlusIcon } from '@phosphor-icons/react';
+
+<ButtonGroup orientation="horizontal">
+  <Button variant="secondary" tone="neutral">元に戻す</Button>
+  <Button variant="secondary" tone="neutral">やり直す</Button>
+</ButtonGroup>
+<ButtonGroup orientation="vertical">
+  <Button variant="secondary" tone="neutral"><PlusIcon /></Button>
+  <Button variant="secondary" tone="neutral"><MinusIcon /></Button>
+</ButtonGroup>
+```
+
+## 区切り線
+
+`ButtonGroup` は既定で隣り合うボタンの間に短い区切り線を描画します。非表示にするには、`ButtonGroup` の `separator` プロパティを `false` に設定します。
+
+```tsx preview
+<ButtonGroup>
+  <Button variant="secondary" tone="neutral">左</Button>
+  <Button variant="secondary" tone="neutral">中央</Button>
+  <Button variant="secondary" tone="neutral">右</Button>
+</ButtonGroup>
+<ButtonGroup separator={false}>
+  <Button variant="secondary" tone="neutral">左</Button>
+  <Button variant="secondary" tone="neutral">中央</Button>
+  <Button variant="secondary" tone="neutral">右</Button>
+</ButtonGroup>
+```
+
+## ディバイダー
+
+ボタンの間に `ButtonGroupDivider` を配置すると、全高の区切り線を表示できます。縦向きの `ButtonGroup` では、`orientation` プロパティを `horizontal` に設定します。
+
+```tsx preview
+<ButtonGroup>
+  <Button>保存</Button>
+  <ButtonGroupDivider />
+  <Button>名前を付けて保存</Button>
+</ButtonGroup>
+<ButtonGroup orientation="vertical">
+  <Button>増やす</Button>
+  <ButtonGroupDivider orientation="horizontal" />
+  <Button>減らす</Button>
+</ButtonGroup>
+```
+
+## ネスト
+
+`ButtonGroup` をネストすると、各セットを連結したまま、関連する操作のセット同士に間隔を空けられます。
+
+```tsx preview
+import { ArrowClockwiseIcon, ArrowCounterClockwiseIcon } from '@phosphor-icons/react';
+
+<ButtonGroup>
+  <ButtonGroup>
+    <Button variant="outline" tone="neutral"><ArrowCounterClockwiseIcon /></Button>
+    <Button variant="outline" tone="neutral"><ArrowClockwiseIcon /></Button>
+  </ButtonGroup>
+  <ButtonGroup>
+    <Button variant="outline" tone="neutral">保存</Button>
+    <Button variant="outline" tone="neutral">破棄</Button>
+  </ButtonGroup>
+</ButtonGroup>
+```
+
+## アイコン
+
+`Button` の中にアイコンをラベルと一緒に、または単独で配置します。アイコンのみのボタンは自動的に正方形になります。
+
+```tsx preview
+import { ArrowClockwiseIcon, ArrowCounterClockwiseIcon, MinusIcon, PlusIcon } from '@phosphor-icons/react';
+
+<ButtonGroup>
+  <Button tone="neutral"><ArrowCounterClockwiseIcon /> 元に戻す</Button>
+  <Button tone="neutral"><ArrowClockwiseIcon /> やり直す</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button tone="neutral"><MinusIcon /></Button>
+  <Button tone="neutral"><PlusIcon /></Button>
+</ButtonGroup>
+```
+
+## テキスト
+
+`ButtonGroup` の中に `ButtonGroupText` を配置すると、静的なラベルを追加できます。`render` プロパティを使うと、隣の入力欄の `label` として描画できます。
+
+```tsx preview
+<ButtonGroup separator={false}>
+  <ButtonGroupText render={<label htmlFor="button-group-amount" />}>金額</ButtonGroupText>
+  <Input id="button-group-amount" variant="outline" defaultValue="10" />
+  <Button variant="outline" tone="neutral">適用</Button>
+</ButtonGroup>
+```
+
+## 入力欄との組み合わせ
+
+`ButtonGroup` の中で `Input` を `Button` の隣に配置し、枠線付きのコントロールがきれいに接するようにグループに `separator={false}` を設定します。
+
+```tsx preview
+<ButtonGroup separator={false}>
+  <Input variant="outline" placeholder="ファイルを検索..." />
+  <Button variant="outline" tone="neutral">検索</Button>
+</ButtonGroup>
+```
+
+## 入力グループとの組み合わせ
+
+`ButtonGroup` のボタンの間に `InputGroup` を配置すると、アドオンと操作を組み合わせられます。
+
+```tsx preview
+import { PlusIcon } from '@phosphor-icons/react';
+
+<ButtonGroup className="w-full max-w-[20rem]">
+  <Button variant="secondary" tone="neutral"><PlusIcon /></Button>
+  <InputGroup variant="secondary">
+    <InputGroup.Addon>@</InputGroup.Addon>
+    <InputGroup.Input placeholder="ユーザー名" />
+  </InputGroup>
+  <Button variant="secondary" tone="neutral">送信</Button>
+</ButtonGroup>
+```
+
+## 分割ボタン
+
+`ButtonGroup` の中で `Button` と `ButtonGroupDivider` の後に `Menu` を配置すると、追加の操作を表示できます。
+
+```tsx preview
+import { CaretDownIcon } from '@phosphor-icons/react';
+
+<ButtonGroup>
+  <Button>公開</Button>
+  <ButtonGroupDivider />
+  <Menu>
+    <Menu.Trigger>
+      <Button>その他 <CaretDownIcon /></Button>
+    </Menu.Trigger>
+    <Menu.Popup align="end">
+      <Menu.Item>公開を予約</Menu.Item>
+      <Menu.Item>下書きとして保存</Menu.Item>
+    </Menu.Popup>
+  </Menu>
+</ButtonGroup>
+```
+
+## 無効なボタン
+
+各 `Button` に `disabled` を設定すると、個別の操作やグループ内のすべての操作を無効にできます。
+
+```tsx preview
+<ButtonGroup>
+  <Button variant="secondary" tone="neutral">コピー</Button>
+  <Button variant="secondary" tone="neutral" disabled>貼り付け</Button>
+  <Button variant="secondary" tone="neutral">共有</Button>
+</ButtonGroup>
+<ButtonGroup>
+  <Button variant="secondary" tone="neutral" disabled>コピー</Button>
+  <Button variant="secondary" tone="neutral" disabled>貼り付け</Button>
+</ButtonGroup>
+```
+
+## 全幅
+
+`ButtonGroup` に `className="w-full"`、各ボタンに `className="flex-1"` を設定すると、利用可能な幅にボタンを均等に配置できます。
+
+```tsx preview
+<ButtonGroup className="w-full">
+  <Button tone="neutral" className="flex-1">コピー</Button>
+  <Button tone="neutral" className="flex-1">貼り付け</Button>
+</ButtonGroup>
+```
+
+## API リファレンス
+
+### ButtonGroup
+
+`ButtonGroup` は `role="group"` を持つ `div` 要素を描画し、[共通の DOM props](https://react.dev/reference/react-dom/components/common) を受け取ります。また、`ButtonGroupProps` 型をエクスポートします。レイアウトのみを担当するため、`size`、`tone`、`variant` は各 `Button` に設定します。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | グループの配置方向を設定します。 |
+| `separator` | `boolean` | `true` | 隣り合う項目の間に短い区切り線を描画します。ネストしたグループと `ButtonGroupDivider` は対象外です。 |
+| `children` | `React.ReactNode` | - | ボタン、入力欄、テキスト、ディバイダー、ネストしたグループです。 |
+| `className` | `string` | - | グループに CSS クラスを追加します。 |
+| `ref` | `React.Ref<HTMLDivElement>` | - | グループ要素への参照です。 |
+
+### ButtonGroupDivider
+
+`ButtonGroupDivider` は Base UI の [Separator](https://base-ui.com/react/components/separator) をラップし、そのプロパティを受け取ります。また、`ButtonGroupDividerProps` 型をエクスポートします。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal'` \| `'vertical'` | `'vertical'` | 区切り線の方向を設定します。縦向きのグループでは `'horizontal'` を使います。 |
+| `className` | `string` | - | ディバイダーに CSS クラスを追加します。 |
+| `ref` | `React.Ref<HTMLDivElement>` | - | ディバイダー要素への参照です。 |
+
+### ButtonGroupText
+
+`ButtonGroupText` は `div` 要素を描画し、[共通の DOM props](https://react.dev/reference/react-dom/components/common) を受け取ります。また、`ButtonGroupTextProps` 型をエクスポートします。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `render` | `React.ReactElement` \| `(props, state) => React.ReactElement` | - | 描画する要素を `label` などに置き換えます。 |
+| `children` | `React.ReactNode` | - | 表示するテキストやアイコンです。 |
+| `className` | `string` | - | テキストに CSS クラスを追加します。 |
+| `ref` | `React.Ref<HTMLDivElement>` | - | テキスト要素への参照です。 |

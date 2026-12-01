@@ -1,0 +1,43 @@
+---
+title: トグルグループ
+description: 1 つ以上の項目を押した状態にできるトグルのセットです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/toggle-group
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-toggle-group--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { ToggleGroup } from 'ixia-ui-react/toggle-group'
+import { Toggle } from 'ixia-ui-react/toggle'
+```
+
+## 使い方
+
+各トグルに一意の `value` を指定します。既定では 1 つだけ選択できます。複数選択を許可するには `multiple` を設定します。
+
+```tsx preview
+<ToggleGroup aria-label="テキストの書式設定" defaultValue={['bold']} multiple>
+  <Toggle value="bold">太字</Toggle>
+  <Toggle value="italic">斜体</Toggle>
+  <Toggle value="underline">下線</Toggle>
+</ToggleGroup>
+```
+
+## API リファレンス
+
+`ToggleGroup` は [Base UI Toggle Group](https://base-ui.com/react/components/toggle-group) をラップし、ルートのプロパティを受け取ります。
+
+| パーツ / プロパティ | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `value` | `string[]` | — | 制御される押下状態の値です。 |
+| `defaultValue` | `string[]` | `[]` | 初期状態で押された値です。 |
+| `onValueChange` | `(value: string[], eventDetails) => void` | — | 選択値が変わったときに呼び出されます。 |
+| `multiple` | `boolean` | `false` | 複数のトグルを押した状態にできます。 |
+| `disabled` | `boolean` | `false` | グループを無効にします。 |
+| `orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | キーボード操作とレイアウトの方向です。 |
+| `loopFocus` | `boolean` | `true` | グループの端で矢印キーによるフォーカス移動を循環させます。 |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | グループのサイズです。上書きしない限り、子の `Toggle` に継承されます。 |
+| `variant` | `'default'` \| `'ghost'` \| `null` | `'default'` | グループの背景スタイルです。`null` にすると背景をなくします。 |
+| その他のプロパティ | Base UI `ToggleGroup` のプロパティ | — | `aria-*`、`className`、`render` などが含まれます。 |

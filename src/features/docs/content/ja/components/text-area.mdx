@@ -1,0 +1,47 @@
+---
+title: テキストエリア
+description: 長い入力に使う複数行のテキストフィールドです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/text-area
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-text-area--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { TextArea } from 'ixia-ui-react/text-area'
+```
+
+## 使い方
+
+`maxLength` を指定すると、入力文字数がリアルタイムで表示されます。
+
+```tsx preview
+<label className="block space-y-xs">
+  <span>フィードバック</span>
+  <TextArea
+    className="w-full"
+    maxLength={240}
+    placeholder="フィードバックを入力してください"
+    rows={4}
+    variant="secondary"
+  />
+</label>
+```
+
+文字数カウンターは `maxLength` を指定した場合にのみ表示されます。`value` で制御する場合は `onChange` で値を更新してください。非制御フィールドには `defaultValue` を使用します。
+
+## API リファレンス
+
+`TextArea` はスタイル付きラッパーの中にネイティブの `textarea` をレンダーし、その属性を受け取ります。
+
+| プロパティ | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `variant` | `'ghost'` \| `'outline'` \| `'primary'` \| `'secondary'` | `'primary'` | コンテナーのスタイルです。 |
+| `maxLength` | `number` | — | ネイティブの文字数制限です。文字数カウンターも有効にします。 |
+| `rows` | `number` | `2` | 表示するテキスト行数です。 |
+| `value` | `string` \| `number` \| `readonly string[]` | — | 制御される入力内容です。 |
+| `defaultValue` | `string` \| `number` \| `readonly string[]` | `''` | 非制御モードでの初期入力内容です。 |
+| `onChange` | `React.ChangeEventHandler<HTMLTextAreaElement>` | — | 入力内容が変わったときに呼び出されます。 |
+| `disabled` | `boolean` | `false` | 編集を無効にします。 |
+| その他のプロパティ | `React.ComponentProps<'textarea'>` | — | `id`、`name`、`placeholder`、`required`、`aria-*` 属性などが含まれます。 |

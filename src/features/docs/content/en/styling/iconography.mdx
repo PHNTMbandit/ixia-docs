@@ -1,0 +1,119 @@
+---
+title: Iconography
+description: Ixia UI uses Phosphor icons inside its components. Change their weight or replace them with your own icon set.
+order: 3
+category: Styling
+---
+
+## Built-in icons
+
+Components such as selects, accordions, dialogs, tables, and dropzones render their icons through a shared registry. By default, each name maps to a [Phosphor](https://phosphoricons.com) icon:
+
+<IconGallery>
+  <IconGallery.All />
+</IconGallery>
+
+## Render a registry icon
+
+Use the `Icon` component to render any registry icon in your own UI, so it stays consistent with the library and respects your overrides:
+
+```tsx
+import { Icon } from 'ixia-ui-react/icon'
+
+export function SearchLabel() {
+  return (
+    <span className="flex items-center gap-xs">
+      <Icon name="search" aria-hidden className="size-md" />
+      Search
+    </span>
+  )
+}
+```
+
+`Icon` accepts every SVG prop, so size and color it with utilities such as `size-md` and `text-brand-default`. Icons inherit the current text color by default.
+
+## Weights
+
+Phosphor icons come in six weights. Set `weight` on a single `Icon`:
+
+<IconWeights name="success">
+  <IconWeights.All />
+</IconWeights>
+
+```tsx
+<Icon name="success" weight="duotone" />
+```
+
+## Customize icons with IconProvider
+
+Wrap part of your app in `IconProvider` to change the icons used by every component below it.
+
+Set `weight` to restyle all default icons at once:
+
+```tsx
+import { IconProvider } from 'ixia-ui-react/icon'
+
+export function App({ children }: { children: React.ReactNode }) {
+  return <IconProvider weight="bold">{children}</IconProvider>
+}
+```
+
+Pass `icons` to replace specific icons. Any component that accepts SVG props works, including icons from other libraries:
+
+```tsx
+import { IconProvider } from 'ixia-ui-react/icon'
+import { ChevronDown, Search, X } from 'lucide-react'
+
+export function App({ children }: { children: React.ReactNode }) {
+  return (
+    <IconProvider icons={{ chevronDown: ChevronDown, close: X, search: Search }}>
+      {children}
+    </IconProvider>
+  )
+}
+```
+
+| Prop     | Type                                                                        | Description                        |
+| -------- | --------------------------------------------------------------------------- | ---------------------------------- |
+| `icons`  | `Partial<Record<IconName, ComponentType<SVGProps>>>`                        | Icons to replace, by registry name |
+| `weight` | `'thin'` \| `'light'` \| `'regular'` \| `'bold'` \| `'fill'` \| `'duotone'` | Weight for default Phosphor icons  |
+
+Providers can be nested: an inner provider overrides only the icons and weight it sets. `weight` applies only to the default Phosphor icons, not to icons you supply.
+
+## Icons in your own UI
+
+For icons outside the registry, use [`@phosphor-icons/react`](https://github.com/phosphor-icons/react) directly to match the library's style. It's already installed as a dependency of Ixia UI, but add it to your own `package.json` if you import it:
+
+```tsx
+import { RocketIcon } from '@phosphor-icons/react'
+import { Button } from 'ixia-ui-react/button'
+
+export function LaunchButton() {
+  return (
+    <Button>
+      <RocketIcon />
+      Launch
+    </Button>
+  )
+}
+```
+
+<Preview>
+  <Button tone="brand">
+    <Icon name="upload" /> Upload
+  </Button>
+  <Button tone="neutral" variant="outline">
+    <Icon name="download" /> Download
+  </Button>
+</Preview>
+
+## Accessibility
+
+- Hide decorative icons from assistive technology with `aria-hidden`, as in the examples above.
+- Give icon-only buttons an accessible name with `aria-label`:
+
+```tsx
+<Button aria-label="Delete file" tone="error" variant="ghost">
+  <Icon name="delete" />
+</Button>
+```

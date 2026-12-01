@@ -1,0 +1,46 @@
+---
+title: メーター
+description: 既知の範囲におけるスカラー値の測定結果を表示します。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/meter
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-meter--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Meter } from 'ixia-ui-react/meter'
+```
+
+## 使い方
+
+```tsx preview
+<Meter value={42} max={60}>
+  <Meter.Header>
+    <Meter.Label>使用済みストレージ</Meter.Label>
+    <Meter.Value />
+  </Meter.Header>
+  <Meter.Track>
+    <Meter.Indicator />
+  </Meter.Track>
+</Meter>
+```
+
+ラベルと現在の値を指定してください。メーターは値と範囲を支援技術に伝えます。これは既知の範囲内の単一の測定値に使用し、タスクの進行状況には使用しないでください（その場合はプログレスインジケーターを使用します）。
+
+## API リファレンス
+
+`Meter` は Base UI の [Meter](https://base-ui.com/react/components/meter) をラップしています。ルートとインジケーターのパーツは Base UI のプロパティを転送し、ヘッダー、フッター、サブタイトルは標準の HTML 属性を使います。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `value` | `number` | 必須 | 現在の測定値です。 |
+| `min` | `number` | `0` | 範囲の最小値です。 |
+| `max` | `number` | `100` | 範囲の最大値です。 |
+| `format` | `Intl.NumberFormatOptions` | — | `Meter.Value` で使う数値の書式設定オプションです。 |
+| `orientation` | `'horizontal'` \| `'vertical'` | `'vertical'` | ラベルとトラックのレイアウト方向です。 |
+| `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | トラックの太さです。 |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | インジケーターの色です。 |
+| `aria-valuetext` | `string` | — | 現在の値を伝えるアクセシブルなテキストです。 |
+
+`Meter.Label`、`Meter.Track`、`Meter.Indicator` を使って、範囲を説明し視覚化します。`Meter.Value` は書式設定された値を表示します。`Meter.Header`、`Meter.Footer`、`Meter.Subtitle` は任意のレイアウトパーツです。

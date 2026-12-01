@@ -1,0 +1,273 @@
+---
+title: インストール
+description: Tailwind CSS 4 を使用する React 19 アプリケーションに Ixia UI を追加します。
+order: 2
+category: Overview
+---
+
+import { createElement } from 'react'
+import { HighlightedCode } from './src/features/docs/components/highlighted-code'
+
+## 動作要件
+
+- **React 19** — `react` と `react-dom` はピア依存関係です。
+- **Tailwind CSS 4** — Ixia UI のスタイルシートは Tailwind のソースなので、ビルドで Tailwind 4 による CSS 処理が必要です（例：`@tailwindcss/vite` や `@tailwindcss/postcss`）。
+
+## パッケージのインストール
+
+お使いのパッケージマネージャーで Ixia UI をインストールします。
+
+export const installationItems = [
+  {
+    id: 'pnpm',
+    label: 'pnpm',
+    name: 'installation',
+    code: 'pnpm add ixia-ui-react',
+    content: createElement(HighlightedCode, { language: 'bash', code: "pnpm add ixia-ui-react" }),
+  },
+  {
+    id: 'npm',
+    label: 'npm',
+    name: 'installation',
+    code: 'npm install ixia-ui-react',
+    content: createElement(HighlightedCode, { language: 'bash', code: "npm install ixia-ui-react" }),
+  },
+  {
+    id: 'yarn',
+    label: 'yarn',
+    name: 'installation',
+    code: 'yarn add ixia-ui-react',
+    content: createElement(HighlightedCode, { language: 'bash', code: "yarn add ixia-ui-react" }),
+  },
+  {
+    id: 'bun',
+    label: 'bun',
+    name: 'installation',
+    code: 'bun add ixia-ui-react',
+    content: createElement(HighlightedCode, { language: 'bash', code: "bun add ixia-ui-react" }),
+  },
+]
+
+<CodeBlock items={installationItems}>
+  <CodeBlock.Header>
+    <CodeBlock.Tabs />
+  </CodeBlock.Header>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+アプリにまだ React が含まれていない場合は、ピア依存関係もインストールします。
+
+export const snippet5Code = `pnpm add react react-dom`
+
+export const snippet5Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'installation-5.bash',
+    code: snippet5Code,
+    content: createElement(HighlightedCode, { language: 'bash', code: snippet5Code }),
+  },
+]
+
+<CodeBlock items={snippet5Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+## Tailwind CSS のセットアップ
+
+Vite の場合は、設定ファイルに Tailwind プラグインを追加します。
+
+export const snippet6Code = [
+  "import tailwindcss from '@tailwindcss/vite'",
+  "import react from '@vitejs/plugin-react'",
+  "import { defineConfig } from 'vite'",
+  '',
+  'export default defineConfig({',
+  '  plugins: [react(), tailwindcss()],',
+  '})',
+].join('\n')
+
+export const snippet6Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'installation-6.ts',
+    code: snippet6Code,
+    content: createElement(HighlightedCode, { language: 'ts', code: snippet6Code }),
+  },
+]
+
+<CodeBlock items={snippet6Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+## スタイルのインポート
+
+アプリのメイン CSS ファイルで Ixia UI のスタイルシートを一度だけインポートします。このスタイルシートは Tailwind CSS のインポート、デザイントークンとテキストユーティリティの登録、Inter と Manrope フォントの読み込みを行うため、`@import 'tailwindcss'` を別途記述する必要はありません。
+
+export const snippet7Code = `@import 'ixia-ui-react/styles';`
+
+export const snippet7Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'installation-7.css',
+    code: snippet7Code,
+    content: createElement(HighlightedCode, { language: 'css', code: snippet7Code }),
+  },
+]
+
+<CodeBlock items={snippet7Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+[カラーパレット](/docs/styling/colors) を使う場合は、使用したいパレットのスタイルシートをベーススタイルの**後に**インポートします。
+
+export const snippet8Code = `@import 'ixia-ui-react/styles';
+@import 'ixia-ui-react/themes/hogarth';
+@import 'ixia-ui-react/themes/mabel';
+@import 'ixia-ui-react/themes/maculata';
+@import 'ixia-ui-react/themes/monadelpha';
+@import 'ixia-ui-react/themes/venus';
+@import 'ixia-ui-react/themes/viridiflora';`
+
+export const snippet8Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'installation-8.css',
+    code: snippet8Code,
+    content: createElement(HighlightedCode, { language: 'css', code: snippet8Code }),
+  },
+]
+
+<CodeBlock items={snippet8Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+使わないパレットは省略してください。パレットを指定しない場合は、デフォルトの Maculata のカラーが適用されます。
+
+## コンポーネントを使う
+
+各コンポーネントは専用のパスからインポートします。パッケージのルートからはインポートできません。
+
+export const snippet9Code = [
+  "import { Button } from 'ixia-ui-react/button'",
+  '',
+  'export function Example() {',
+  '  return <Button>Continue</Button>',
+  '}',
+].join('\n')
+
+export const snippet9Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'installation-9.tsx',
+    code: snippet9Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet9Code }),
+  },
+]
+
+<CodeBlock items={snippet9Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+<Preview>
+  <Button>続ける</Button>
+</Preview>
+
+## プロバイダーの追加
+
+一部のコンポーネントはアプリレベルのプロバイダーを必要とします。使用する機能に応じて、アプリをプロバイダーでラップしてください。
+
+export const snippet10Code = [
+  "import { DrawerProvider } from 'ixia-ui-react/drawer'",
+  "import { ToastProvider } from 'ixia-ui-react/toast'",
+  '',
+  'export function App({ children }: { children: React.ReactNode }) {',
+  '  return (',
+  '    <DrawerProvider>',
+  '      <ToastProvider>{children}</ToastProvider>',
+  '    </DrawerProvider>',
+  '  )',
+  '}',
+].join('\n')
+
+export const snippet10Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'installation-10.tsx',
+    code: snippet10Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet10Code }),
+  },
+]
+
+<CodeBlock items={snippet10Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+## クラス名の結合
+
+Ixia UI は `cn` をエクスポートしています。条件付きのクラス名を結合し、競合する Tailwind クラスを解決します。コンポーネントに `className` を渡すときに使ってください。
+
+export const snippet11Code = [
+  "import { Button } from 'ixia-ui-react/button'",
+  "import { cn } from 'ixia-ui-react/utils'",
+  '',
+  'export function SubmitButton({ isWide }: { isWide: boolean }) {',
+  "  return <Button className={cn('mt-md', isWide && 'w-full')}>Submit</Button>",
+  '}',
+].join('\n')
+
+export const snippet11Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'installation-11.tsx',
+    code: snippet11Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet11Code }),
+  },
+]
+
+<CodeBlock items={snippet11Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+## 次のステップ
+
+- [基礎](/docs/overview/design-principles) でデザイントークンについて学びましょう。
+- [ダークテーマ](/docs/styling/dark-mode) でライトモードとダークモードを設定しましょう。

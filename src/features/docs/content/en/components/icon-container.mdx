@@ -1,0 +1,51 @@
+---
+title: Icon Container
+description: A styled frame that holds and emphasises an icon.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/icon-container
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-icon-container--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { IconContainer } from 'ixia-ui-react/icon-container'
+```
+
+## Usage
+
+```tsx preview
+<IconContainer tone="success" role="img" aria-label="Upload complete">
+  <Icon name="success" />
+</IconContainer>
+```
+
+The container is a static `div`, not a button or live status. Its direct SVG child inherits the size and tone.
+
+## Tones and shapes
+
+```tsx preview
+<div className="flex items-center gap-md">
+  <IconContainer tone="brand" shape="rounded" aria-hidden="true">
+    <Icon name="locked" />
+  </IconContainer>
+  <IconContainer tone="warning" shape="square" aria-hidden="true">
+    <Icon name="warning" />
+  </IconContainer>
+  <IconContainer tone="error" shape="rounded" aria-hidden="true">
+    <Icon name="error" />
+  </IconContainer>
+</div>
+```
+
+## API Reference
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | Sets the semantic background and foreground colors. |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | Scales the container and its direct SVG child. |
+| `shape` | `'rounded'` \| `'square'` | `'rounded'` | Makes the container circular or square-cornered. |
+| `children` | `React.ReactNode` | - | Usually the icon rendered inside the container. |
+| `className` | `string` | - | Adds classes to the container. |
+
+When nearby text explains the icon, mark the container `aria-hidden`. For an icon with no adjacent label, keep one accessible image name on the container and hide the child icon.

@@ -1,0 +1,229 @@
+---
+title: ダークテーマ
+category: Styling
+description: Ixia UI はライトとダークのカラースキームに対応し、デフォルトではオペレーティングシステムの設定に従い、実行時に切り替えることもできます。
+---
+
+import { createElement } from 'react'
+import { HighlightedCode } from './src/features/docs/components/highlighted-code'
+
+## 仕組み
+
+Ixia UI のすべてのカラートークンは CSS の `light-dark()` 関数で定義されているため、要素の `color-scheme` に応じてライトまたはダークの値が選ばれます。デフォルトではルート要素に `color-scheme: light dark` が設定されているので、**JavaScript なしでオペレーティングシステムの外観に従います**。
+
+スキームを固定するには、ルート要素に `data-theme` を設定します。
+
+export const snippet1Code = `<html data-theme="dark">`
+
+export const snippet1Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'dark-theme-1.tsx',
+    code: snippet1Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet1Code }),
+  },
+]
+
+<CodeBlock items={snippet1Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+| `data-theme`             | 結果                           |
+| ------------------------ | ------------------------------ |
+| `light`                  | 常にライト                     |
+| `dark`                   | 常にダーク                     |
+| _未設定_ または `system` | オペレーティングシステムに従う |
+
+`data-theme` はルートだけでなく、どの要素にも使えます。ページのテーマに関係なく、特定の領域を一つのスキームに保ちたいときに使います。
+
+<ThemeSchemes
+  lightLabel="このパネルは常にライトで表示されます。"
+  darkLabel="このパネルは常にダークで表示されます。"
+  primaryAction="続ける"
+  secondaryAction="キャンセル"
+/>
+
+export const snippet2Code = `<aside data-theme="dark">…</aside>`
+
+export const snippet2Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'dark-theme-2.tsx',
+    code: snippet2Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet2Code }),
+  },
+]
+
+<CodeBlock items={snippet2Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+## ユーザーにテーマを選ばせる
+
+Ixia UI には `ThemeProvider` が含まれています。ユーザーの選択を `localStorage` に保存し、ルート要素の `data-theme` 属性に適用します。アプリをこのプロバイダーでラップし、`useTheme` でテーマを読み取り・更新します。
+
+export const snippet3Code = [
+  "import { ThemeProvider } from 'ixia-ui-react/hooks'",
+  '',
+  'export function App({ children }: { children: React.ReactNode }) {',
+  '  return <ThemeProvider defaultTheme="system">{children}</ThemeProvider>',
+  '}',
+].join('\n')
+
+export const snippet3Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'dark-theme-3.tsx',
+    code: snippet3Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet3Code }),
+  },
+]
+
+<CodeBlock items={snippet3Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+export const snippet4Code = [
+  "import { Button } from 'ixia-ui-react/button'",
+  "import { useTheme } from 'ixia-ui-react/hooks'",
+  '',
+  'export function ThemeToggle() {',
+  '  const { theme, setTheme } = useTheme()',
+  '',
+  '  return (',
+  '    <Button',
+  '      tone="neutral"',
+  '      variant="ghost"',
+  "      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}",
+  '    >',
+  '      Toggle theme',
+  '    </Button>',
+  '  )',
+  '}',
+].join('\n')
+
+export const snippet4Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'dark-theme-4.tsx',
+    code: snippet4Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet4Code }),
+  },
+]
+
+<CodeBlock items={snippet4Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+| プロパティ     | 型                                  | デフォルト        | 説明                                           |
+| -------------- | ----------------------------------- | ----------------- | ---------------------------------------------- |
+| `defaultTheme` | `'light'` \| `'dark'` \| `'system'` | `'light'`         | 保存された値がないときに使うテーマ             |
+| `storageKey`   | `string`                            | `'ixia-ui-theme'` | ユーザーの選択を保存する `localStorage` のキー |
+
+パッケージは `THEME_STORAGE_KEY` と `DEFAULT_THEME` に加え、`{ value, label, icon }` の選択肢リストからテーマピッカーを構築するための `getThemeByValue` もエクスポートしています。このサイトのヘッダーにあるテーマセレクターもその方法で作られています。
+
+## サーバーレンダリング
+
+`ThemeProvider` は最初のレンダリングで `localStorage` を読み取るため、ブラウザでのみ動作します。サーバーレンダリングのアプリ（TanStack Start、Next.js、Remix）では、クライアント側でのみレンダリングするか、テーマを自分で適用してください。
+
+1. 選択を Cookie に保存し、サーバーが正しい `data-theme` をレンダリングできるようにします。
+2. `<head>` に小さなインラインスクリプトを追加し、最初の描画の前に `data-theme` を設定して、誤ったテーマが一瞬表示されるのを防ぎます。
+3. ユーザーがテーマを変更したときに属性を同期させます。
+
+export const snippet5Code = [
+  "const stored = localStorage.getItem('theme') ?? 'system'",
+  "const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches",
+  "const resolved = stored === 'system' ? (prefersDark ? 'dark' : 'light') : stored",
+  '',
+  'document.documentElement.dataset.theme = resolved',
+].join('\n')
+
+export const snippet5Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'dark-theme-5.ts',
+    code: snippet5Code,
+    content: createElement(HighlightedCode, { language: 'ts', code: snippet5Code }),
+  },
+]
+
+<CodeBlock items={snippet5Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+## チャート
+
+ライトとダークで別々の色を定義するチャートのカラー設定は、`.dark` クラスでダークの色を選択します。テーマ別のチャートカラーを使う場合は、ルート要素の `dark` クラスも切り替えてください。
+
+export const snippet6Code = `document.documentElement.classList.toggle('dark', resolved === 'dark')`
+
+export const snippet6Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'dark-theme-6.ts',
+    code: snippet6Code,
+    content: createElement(HighlightedCode, { language: 'ts', code: snippet6Code }),
+  },
+]
+
+<CodeBlock items={snippet6Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+## ダークカラーのカスタマイズ
+
+トークンは `light-dark(lightValue, darkValue)` として定義されています。一方のスキームだけ色を変えたい場合は、独自のペアで変数を上書きします。
+
+export const snippet7Code = `:root {
+  --ixia-surface-background: light-dark(var(--neutral-50), var(--black));
+}`
+
+export const snippet7Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'dark-theme-7.css',
+    code: snippet7Code,
+    content: createElement(HighlightedCode, { language: 'css', code: snippet7Code }),
+  },
+]
+
+<CodeBlock items={snippet7Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+トークンの一覧は [基礎](/docs/overview/design-principles) を、両方のスキームのブランドカラーをまとめて変更するには [カラーパレット](/docs/styling/colors) を参照してください。

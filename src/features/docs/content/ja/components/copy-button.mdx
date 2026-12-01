@@ -1,0 +1,35 @@
+---
+title: コピーボタン
+description: 値をクリップボードにコピーし、成功したことを知らせるボタンです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/copy-button
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-copy-button--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { CopyButton } from 'ixia-ui-react/copy-button'
+```
+
+## 使い方
+
+```tsx preview
+<CopyButton content="https://example.com/docs" timeout={2000}>
+  {(copied) => (copied ? 'リンクをコピーしました' : 'ドキュメントのリンクをコピー')}
+</CopyButton>
+```
+
+コピーには Clipboard API を使用するため、HTTPS や localhost などのセキュアコンテキストが必要です。レンダー関数に `true` が渡されるのは、コピーが成功した場合のみです。
+
+## API リファレンス
+
+`CopyButton` は `children` を除く Button のプロパティを受け取ります。`children` にはコピー状態に応じた内容をレンダーする関数を指定します。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `content` | `string` | - | クリップボードに書き込むテキストです。必須です。 |
+| `children` | `(copied: boolean) => React.ReactNode` | - | 現在のコピー状態に応じたボタンの内容をレンダーします。 |
+| `timeout` | `number` | `2000` | コピー状態を表示する時間をミリ秒で指定します。 |
+| `aria-label` | `string` | - | ボタンに名前を付けます。特にアイコンのみの場合に指定してください。 |
+| `className` | `string` | - | 内部の Button にクラスを追加します。 |

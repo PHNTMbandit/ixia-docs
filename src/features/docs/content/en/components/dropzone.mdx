@@ -1,0 +1,79 @@
+---
+title: Dropzone
+description: An area where users can drag and drop or browse for files.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/dropzone
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-dropzone--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Dropzone } from 'ixia-ui-react/dropzone'
+```
+
+## Usage
+
+```tsx preview
+<Dropzone accept=".pdf,.png" maxFiles={3} maxFileSize={5000000} multiple>
+  <Dropzone.Container>
+    <Dropzone.Icon>
+      <Icon name="fileUpload" />
+    </Dropzone.Icon>
+    <Dropzone.Info>
+      <Dropzone.Heading>Drop files here</Dropzone.Heading>
+      <Dropzone.Subtitle>
+        Accepted: <Dropzone.Formats /> · <Dropzone.FileSizeLimit /> maximum each
+      </Dropzone.Subtitle>
+    </Dropzone.Info>
+  </Dropzone.Container>
+  <Dropzone.Trigger>Select files</Dropzone.Trigger>
+  <Dropzone.Error />
+  <Dropzone.Files>
+    <Dropzone.FilesHeader>
+      <Dropzone.FilesTitle>Selected files</Dropzone.FilesTitle>
+      <Dropzone.FileLimit />
+    </Dropzone.FilesHeader>
+    <Dropzone.FilesList />
+  </Dropzone.Files>
+  <Dropzone.Actions>
+    <Dropzone.Clear>Clear files</Dropzone.Clear>
+  </Dropzone.Actions>
+</Dropzone>
+```
+
+Keep `Dropzone.Trigger` outside `Dropzone.Container`: the container is a label, while the trigger is a keyboard-accessible browse button. Without `onUpload`, selected files are displayed as complete; provide it to report real upload progress.
+
+## API Reference
+
+`Dropzone` owns the file input and selection state. `accept`, `multiple`, and other input attributes are passed to its hidden file input; `className` styles the outer wrapper.
+
+### `Dropzone`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `accept` | `string` | - | Comma-separated file extensions or MIME types accepted by the picker. |
+| `multiple` | `boolean` | `false` | Allows selecting multiple files. |
+| `maxFiles` | `number` | - | Limits the number of selected files. |
+| `maxFileSize` | `number` | - | Limits each file size in bytes. |
+| `onUpload` | `(file: File, onProgress: (percent: number) => void) => void \| Promise<void>` | - | Uploads a file and reports progress from 0 to 100. |
+| `onConfirm` | `(files: File[]) => void` | - | Receives the selected files when confirmed. |
+| `maxFilesErrorLabel` | `(maxFiles: number) => string` | `` (maxFiles) => `You can select up to ${maxFiles} file${maxFiles === 1 ? '' : 's'}.` `` | Formats the file-count error. |
+| `maxFileSizeErrorLabel` | `(fileName: string, maxFileSize: string) => string` | `` (name, size) => `"${name}" exceeds the maximum size of ${size}.` `` | Formats the file-size error. |
+| `fileTypeErrorLabel` | `(fileName: string) => string` | `` (name) => `"${name}" is not an accepted file type.` `` | Formats the file-type error. |
+
+### `Dropzone.Container`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | - | Renders the drop target and its instructions. |
+| `className` | `string` | - | Adds classes to the label drop target. |
+
+### `Dropzone.Trigger`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | - | Supplies the visible, accessible button label. |
+| `className` | `string` | - | Adds classes to the button. |
+
+`Dropzone.Trigger` accepts native button props and opens the file picker. `Dropzone.Confirm` invokes `onConfirm` only when supplied and remains disabled until files are selected. `Dropzone.Formats`, `FileSizeLimit`, and `FileLimit` read their text from the root configuration; other parts accept the corresponding native element or Button props.

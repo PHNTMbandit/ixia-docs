@@ -1,0 +1,42 @@
+---
+title: Preview Card
+description: A card that previews linked content on hover.
+baseUI: https://base-ui.com/react/components/preview-card
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/preview-card
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-preview-card--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { PreviewCard } from 'ixia-ui-react/preview-card'
+```
+
+## Usage
+
+```tsx preview
+<PreviewCard>
+  <span>Read the guide to <PreviewCard.Trigger href="https://en.wikipedia.org/wiki/Typography">typography</PreviewCard.Trigger>.</span>
+  <PreviewCard.Popup sideOffset={8}>
+    <div className="w-56 p-3">
+      <strong>Typography</strong>
+      <p>Learn how type choices make text clear and readable.</p>
+    </div>
+  </PreviewCard.Popup>
+</PreviewCard>
+```
+
+Keep the preview supplementary: keyboard and screen-reader users follow the link, so make all essential information available at its destination.
+
+## API Reference
+
+`PreviewCard` wraps Base UI Preview Card. The trigger is a link; the popup forwards positioning props to Base UI's positioner. See [Base UI Preview Card](https://base-ui.com/react/components/preview-card) for inherited trigger and positioning props.
+
+| Part / prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `PreviewCard.defaultOpen` | `boolean` | `false` | Opens the preview initially when it is uncontrolled. |
+| `PreviewCard.open` | `boolean` | - | Controls whether the preview is open. |
+| `PreviewCard.onOpenChange` | `PreviewCardProps['onOpenChange']` | - | Called when the preview's open state changes. |
+| `PreviewCard.Trigger.href` | `string` | - | Destination opened when the link is activated. |
+| `PreviewCard.Popup.sideOffset` | `PreviewCardPopupProps['sideOffset']` | `0` | Sets the distance between the link and preview. |

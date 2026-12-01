@@ -1,0 +1,58 @@
+---
+title: Scroll Area
+description: A scrollable container with custom styled scrollbars.
+baseUI: https://base-ui.com/react/components/scroll-area
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/scroll-area
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-scroll-area--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { ScrollArea } from 'ixia-ui-react/scroll-area'
+```
+
+## Usage
+
+```tsx preview
+<ScrollArea className="h-36 w-72">
+  <div className="space-y-sm">
+    <p>Keep this panel a comfortable height for the surrounding layout.</p>
+    <p>Additional content remains available by scrolling inside the viewport.</p>
+    <p>The viewport is keyboard focusable and uses the browser's native scrolling behavior.</p>
+  </div>
+</ScrollArea>
+```
+
+Use a constrained height or width to make overflow scrollable. The internal viewport is keyboard-focusable.
+
+## Horizontal
+
+```tsx preview
+<div className="h-24 w-72">
+  <ScrollArea orientation="horizontal">
+    <div className="flex h-full gap-sm">
+      <div className="flex w-36 shrink-0 items-center justify-center rounded-lg bg-surface p-sm">
+        Overview
+      </div>
+      <div className="flex w-36 shrink-0 items-center justify-center rounded-lg bg-surface p-sm">
+        Activity
+      </div>
+      <div className="flex w-36 shrink-0 items-center justify-center rounded-lg bg-surface p-sm">
+        Settings
+      </div>
+    </div>
+  </ScrollArea>
+</div>
+```
+
+## API Reference
+
+`ScrollArea` wraps [Base UI Scroll Area](https://base-ui.com/react/components/scroll-area); its other root props are inherited from Base UI.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal'` \| `'vertical'` | `'vertical'` | Sets the scroll axis and scrollbar direction. |
+| `variant` | `'default'` \| `'ghost'` \| `'outline'` | `'default'` | Sets the container's surface and border treatment. |
+| `className` | `string` | - | Adds CSS classes; set a constrained size to enable overflow. |

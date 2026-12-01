@@ -1,0 +1,344 @@
+---
+title: Bento ボックス
+description: コンテンツをコンパクトなタイルに整理するための柔軟なコンテナです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/bento-box
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-bento-box--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { BentoBox } from 'ixia-ui-react/bento-box';
+```
+
+例では、次のコンポーネントも使用します。
+
+```tsx
+import { ChartContainer } from 'ixia-ui-react/chart';
+import { IconContainer } from 'ixia-ui-react/icon-container';
+import { Meter } from 'ixia-ui-react/meter';
+import { Bar, BarChart } from 'recharts';
+```
+
+## 使い方
+
+`BentoBox` の中に `BentoBox.Header`、`Title`、`Description`、`HeaderAside`、`Content` を組み合わせて、タイルの見出しと本文を整理します。目立たせたい数値には `BentoBox.Value` を使用し、複数のタイルは `BentoBox.Grid` で配置します。
+
+```tsx preview
+import {
+  CheckCircleIcon,
+  CloudArrowUpIcon,
+  ShareNetworkIcon,
+  UploadSimpleIcon,
+} from '@phosphor-icons/react';
+
+<BentoBox.Grid className="min-w-[12rem] max-w-[48rem] items-stretch">
+  <BentoBox fill>
+    <BentoBox.Image
+      src="https://picsum.photos/seed/bento-1/800/500"
+      alt="なだらかな丘に沈む夕日"
+    />
+    <BentoBox.Overlay>
+      <BentoBox.Header>
+        <BentoBox.Title>アイデアのための場所を。</BentoBox.Title>
+        <BentoBox.Description>ファイルをひとつの場所に。</BentoBox.Description>
+      </BentoBox.Header>
+    </BentoBox.Overlay>
+  </BentoBox>
+  <BentoBox>
+    <BentoBox.Header>
+      <BentoBox.Title>クラウドストレージ</BentoBox.Title>
+      <BentoBox.Description>すべてのデバイスで同期済み</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square">
+          <CloudArrowUpIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>42 GB</BentoBox.Value>
+      <BentoBox.Description>100 GB 中</BentoBox.Description>
+      <Meter value={42} size="large">
+        <Meter.Track>
+          <Meter.Indicator />
+        </Meter.Track>
+      </Meter>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox span="full">
+    <BentoBox.Header>
+      <BentoBox.Title>今週のアップロード</BentoBox.Title>
+      <BentoBox.Description>すべてのフォルダーに追加されたファイル</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square" tone="accent">
+          <UploadSimpleIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>1,284</BentoBox.Value>
+      <BentoBox.Description>先週比 +24%</BentoBox.Description>
+      <ChartContainer
+        config={{ uploads: { label: 'アップロード' } }}
+        className="h-[6rem] w-full"
+      >
+        <BarChart
+          data={[
+            { uploads: 120 },
+            { uploads: 186 },
+            { uploads: 154 },
+            { uploads: 240 },
+            { uploads: 198 },
+            { uploads: 226 },
+            { uploads: 160 },
+          ]}
+        >
+          <Bar
+            dataKey="uploads"
+            fill="var(--ixia-brand-default)"
+            radius={[6, 6, 0, 0]}
+            isAnimationActive={false}
+          />
+        </BarChart>
+      </ChartContainer>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox>
+    <BentoBox.Header>
+      <BentoBox.Title>共有ファイル</BentoBox.Title>
+      <BentoBox.Description>8 人のメンバーと共有中</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square" tone="info">
+          <ShareNetworkIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>326</BentoBox.Value>
+      <BentoBox.Description>今週 12 件追加</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox>
+    <BentoBox.Header>
+      <BentoBox.Title>バックアップ</BentoBox.Title>
+      <BentoBox.Description>2 時間前に実行</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square" tone="success">
+          <CheckCircleIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>100%</BentoBox.Value>
+      <BentoBox.Description>すべてのデバイスを保護中</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+</BentoBox.Grid>
+```
+
+## Bento グリッド
+
+`BentoBox.Grid` でレスポンシブなレイアウトを作成し、`BentoBox` に `span="full"` を設定すると、タイルをグリッド全体に広げられます。
+
+タイルの高さは、デフォルトでコンテンツに合わせて調整されます。同じ行のタイルを同じ高さに揃えるには、`BentoBox.Grid` の `className` に `items-stretch` を追加します。
+
+```tsx preview
+import { ChartBarIcon, CheckCircleIcon, TimerIcon } from '@phosphor-icons/react';
+
+<BentoBox.Grid className="min-w-[12rem] max-w-[42rem]">
+  <BentoBox span="full">
+    <BentoBox.Header>
+      <BentoBox.Title>今週のアクティビティ</BentoBox.Title>
+      <BentoBox.Description>進捗の概要</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square">
+          <ChartBarIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>248</BentoBox.Value>
+      <BentoBox.Description>先週比 +18%</BentoBox.Description>
+      <ChartContainer
+        config={{ activity: { label: 'アクティビティ' } }}
+        className="h-[6rem] w-full"
+      >
+        <BarChart
+          data={[
+            { activity: 30 },
+            { activity: 52 },
+            { activity: 42 },
+            { activity: 70 },
+            { activity: 56 },
+            { activity: 90 },
+            { activity: 76 },
+          ]}
+        >
+          <Bar
+            dataKey="activity"
+            fill="var(--ixia-brand-default)"
+            radius={[6, 6, 0, 0]}
+            isAnimationActive={false}
+          />
+        </BarChart>
+      </ChartContainer>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox>
+    <BentoBox.Header>
+      <BentoBox.Title>集中時間</BentoBox.Title>
+      <BentoBox.Description>充実した時間</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square" tone="accent">
+          <TimerIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>12 時間 30 分</BentoBox.Value>
+      <BentoBox.Description>今週 4 セッション</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox>
+    <BentoBox.Header>
+      <BentoBox.Title>完了したタスク</BentoBox.Title>
+      <BentoBox.Description>着実に進行中</BentoBox.Description>
+      <BentoBox.HeaderAside>
+        <IconContainer size="small" shape="square" tone="success">
+          <CheckCircleIcon />
+        </IconContainer>
+      </BentoBox.HeaderAside>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>32</BentoBox.Value>
+      <BentoBox.Description>3 件のプロジェクト</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+</BentoBox.Grid>
+```
+
+## サイズ
+
+`BentoBox` の `size` プロパティで、タイルのパディング、間隔、文字サイズを調整します。
+
+```tsx preview
+<BentoBox.Grid className="min-w-[12rem] max-w-[42rem]">
+  <BentoBox size="small">
+    <BentoBox.Header>
+      <BentoBox.Title>小</BentoBox.Title>
+      <BentoBox.Description>進行中のプロジェクト</BentoBox.Description>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>12</BentoBox.Value>
+      <BentoBox.Description>今週 +3 件</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox size="medium">
+    <BentoBox.Header>
+      <BentoBox.Title>中</BentoBox.Title>
+      <BentoBox.Description>進行中のプロジェクト</BentoBox.Description>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>12</BentoBox.Value>
+      <BentoBox.Description>今週 +3 件</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+  <BentoBox size="large">
+    <BentoBox.Header>
+      <BentoBox.Title>大</BentoBox.Title>
+      <BentoBox.Description>進行中のプロジェクト</BentoBox.Description>
+    </BentoBox.Header>
+    <BentoBox.Content>
+      <BentoBox.Value>12</BentoBox.Value>
+      <BentoBox.Description>今週 +3 件</BentoBox.Description>
+    </BentoBox.Content>
+  </BentoBox>
+</BentoBox.Grid>
+```
+
+## 塗りつぶし
+
+`BentoBox` に `fill` を設定してパディングを取り除き、`BentoBox.Image` と `BentoBox.Overlay` で画像の上にテキストを表示します。
+
+```tsx preview
+<BentoBox fill className="min-w-[12rem] max-w-[26rem]">
+  <BentoBox.Image src="https://picsum.photos/seed/bento-1/800/500" alt="丘に沈む太陽" />
+  <BentoBox.Overlay>
+    <BentoBox.Header>
+      <BentoBox.Title>アイデアを広げる場所。</BentoBox.Title>
+      <BentoBox.Description>必要なものを、ひとつの場所に。</BentoBox.Description>
+    </BentoBox.Header>
+  </BentoBox.Overlay>
+</BentoBox>
+```
+
+## エレベーション
+
+`BentoBox` の `elevation` プロパティで、タイルのサーフェスと影の深さを選択します。
+
+```tsx preview
+<BentoBox.Grid className="min-w-[12rem] max-w-[42rem]">
+  <BentoBox elevation="none">
+    <BentoBox.Header>
+      <BentoBox.Title>なし</BentoBox.Title>
+      <BentoBox.Description>サーフェス</BentoBox.Description>
+    </BentoBox.Header>
+  </BentoBox>
+  <BentoBox elevation="low">
+    <BentoBox.Header>
+      <BentoBox.Title>低</BentoBox.Title>
+      <BentoBox.Description>サーフェス</BentoBox.Description>
+    </BentoBox.Header>
+  </BentoBox>
+  <BentoBox elevation="medium">
+    <BentoBox.Header>
+      <BentoBox.Title>中</BentoBox.Title>
+      <BentoBox.Description>サーフェス</BentoBox.Description>
+    </BentoBox.Header>
+  </BentoBox>
+  <BentoBox elevation="high">
+    <BentoBox.Header>
+      <BentoBox.Title>高</BentoBox.Title>
+      <BentoBox.Description>サーフェス</BentoBox.Description>
+    </BentoBox.Header>
+  </BentoBox>
+  <BentoBox elevation="veryHigh">
+    <BentoBox.Header>
+      <BentoBox.Title>最も高い</BentoBox.Title>
+      <BentoBox.Description>サーフェス</BentoBox.Description>
+    </BentoBox.Header>
+  </BentoBox>
+</BentoBox.Grid>
+```
+
+## API リファレンス
+
+`BentoBox` は `div` をレンダーし、[共通 DOM プロパティ](https://react.dev/reference/react-dom/components/common)を受け取ります。また、`BentoBoxProps` 型をエクスポートします。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | タイルの間隔と文字サイズを設定します。 |
+| `elevation` | `'none'` \| `'low'` \| `'medium'` \| `'high'` \| `'veryHigh'` | `'medium'` | タイルのサーフェスと影の深さを設定します。 |
+| `fill` | `boolean` | `false` | タイルのパディングを取り除きます。 |
+| `span` | `'full'` | - | `BentoBox.Grid` のすべての列に広げます。 |
+| `children` | `React.ReactNode` | - | タイル内のコンテンツと複合パーツです。 |
+| `className` | `string` | - | ルート要素に CSS クラスを追加します。 |
+| `ref` | `React.Ref<HTMLDivElement>` | - | ルート要素への参照です。 |
+
+### 複合パーツ
+
+各パーツは、レンダーする要素のネイティブプロパティを受け取り、対応する `BentoBox*Props` 型をエクスポートします。
+
+| パーツ | 要素 | 説明 |
+| --- | --- | --- |
+| `BentoBox.Grid` | `div` | タイルをレスポンシブな列に配置します。 |
+| `BentoBox.Header` | `div` | タイトル、説明、任意のアクションをまとめます。 |
+| `BentoBox.Title` | `span` | タイルのタイトルを表示します。 |
+| `BentoBox.Description` | `span` | 補足テキストを表示します。 |
+| `BentoBox.HeaderAside` | `div` | ヘッダーテキストの横にコンテンツを配置します。 |
+| `BentoBox.Content` | `div` | メインコンテンツを配置し、利用可能なスペースに合わせて広がります。 |
+| `BentoBox.Value` | `span` | タイルのサイズに合わせて目立つ数値を表示します。 |
+| `BentoBox.Footer` | `div` | タイル下部に補足コンテンツを配置します。 |
+| `BentoBox.Image` | `img` | タイルを画像で覆い、`alt` プロパティを必須とします。 |
+| `BentoBox.Overlay` | `div` | 塗りつぶしたタイル上にテキストを配置します。 |

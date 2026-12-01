@@ -1,0 +1,46 @@
+---
+title: サイトヘッダー
+description: ブランドとグローバルナビゲーションを含む最上位のヘッダーです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/site-header
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-site-header--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { SiteHeader } from 'ixia-ui-react/site-header'
+```
+
+## 使い方
+
+`SiteHeader` はレイアウト用プリミティブです。ページのバナーとして使う場合は、セマンティックな `<header>` で囲んでください。
+
+```tsx preview
+<header>
+  <SiteHeader sticky>
+    <SiteHeader.Group>
+      <SiteHeader.Title>Acme</SiteHeader.Title>
+    </SiteHeader.Group>
+    <SiteHeader.Group position="end">
+      <a href="/docs">ドキュメント</a>
+      <SiteHeader.Separator />
+      <a href="/account">アカウント</a>
+    </SiteHeader.Group>
+  </SiteHeader>
+</header>
+```
+
+## API リファレンス
+
+`SiteHeader` は `div` をレンダーします。各パーツもレイアウト要素であり、対応するネイティブ属性を受け取ります。
+
+| パーツ / プロパティ | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `SiteHeader` `sticky` | `boolean` | `false` | スクロールコンテナーの上部にヘッダーを固定します。 |
+| `SiteHeader` `children` | `React.ReactNode` | — | ヘッダーの内容です。通常は 1 つ以上のグループを指定します。 |
+| `SiteHeader.Group` `position` | `'start'` \| `'center'` \| `'end'` | `'start'` | グループ内のコンテンツの配置を設定します。 |
+| `SiteHeader.Group` `children` | `React.ReactNode` | — | グループの内容です。 |
+| `SiteHeader.Title` `children` | `React.ReactNode` | — | スタイル付きタイトルのテキストです。見出しではなく `span` をレンダーします。 |
+| `SiteHeader.Separator` | `Separator` のプロパティ | `orientation="vertical"`、`h-md` | 視覚的な区切り線です。Separator コンポーネントのプロパティを受け取ります。 |
+| すべてのパーツ | `className` を含むネイティブ要素のプロパティ | — | ルートとグループには `div` のプロパティ、タイトルには `span` のプロパティ、区切り線には Separator のプロパティを指定します。 |

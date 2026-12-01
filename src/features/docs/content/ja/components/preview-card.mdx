@@ -1,0 +1,41 @@
+---
+title: プレビューカード
+description: ホバー時にリンク先のコンテンツをプレビューするカードです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/preview-card
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-preview-card--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { PreviewCard } from 'ixia-ui-react/preview-card'
+```
+
+## 使い方
+
+```tsx preview
+<PreviewCard>
+  <span><PreviewCard.Trigger href="https://en.wikipedia.org/wiki/Typography">タイポグラフィ</PreviewCard.Trigger>のガイドを読んでください。</span>
+  <PreviewCard.Popup sideOffset={8}>
+    <div className="w-56 p-3">
+      <strong>タイポグラフィ</strong>
+      <p>書体の選択がテキストの明瞭さと読みやすさにどう影響するかを学びます。</p>
+    </div>
+  </PreviewCard.Popup>
+</PreviewCard>
+```
+
+プレビューは補足情報として使ってください。キーボードやスクリーンリーダーのユーザーはリンク先を参照するため、重要な情報はすべてリンク先でも確認できるようにします。
+
+## API リファレンス
+
+`PreviewCard` は Base UI Preview Card をラップしています。トリガーはリンクで、ポップアップは位置調整のプロパティを Base UI の positioner に転送します。継承されるトリガーおよび位置調整プロパティは [Base UI Preview Card](https://base-ui.com/react/components/preview-card) を参照してください。
+
+| パーツ / プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `PreviewCard.defaultOpen` | `boolean` | `false` | 非制御モードでプレビューを初期状態から開きます。 |
+| `PreviewCard.open` | `boolean` | - | プレビューの開閉状態を制御します。 |
+| `PreviewCard.onOpenChange` | `PreviewCardProps['onOpenChange']` | - | プレビューの開閉状態が変わったときに呼び出されます。 |
+| `PreviewCard.Trigger.href` | `string` | - | リンクを開いたときの移動先です。 |
+| `PreviewCard.Popup.sideOffset` | `PreviewCardPopupProps['sideOffset']` | `0` | リンクとプレビューとの距離を設定します。 |

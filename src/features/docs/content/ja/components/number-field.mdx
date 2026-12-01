@@ -1,0 +1,43 @@
+---
+title: 数値フィールド
+description: 数値の入力や増減に使用する入力フィールドです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/number-field
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-number-field--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { NumberField } from 'ixia-ui-react/number-field'
+```
+
+## 使い方
+
+```tsx preview
+<NumberField label="数量" defaultValue={2} min={0} max={10} step={1} />
+```
+
+フィールドには増減ボタンが含まれ、キーボードによる値の変更やポインターによるスクラブ操作にも対応します。`label` で入力に名前を付けてください。指定しない場合、入力には汎用的なアクセシブル名「Number value」が付けられます。
+
+## API リファレンス
+
+`NumberField` は Base UI の [Number Field](https://base-ui.com/react/components/number-field) をラップし、入力、増減ボタン、任意のスクラブラベルを組み込みます。子要素を指定すると、入力の後ろにサフィックスとして表示されます。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `label` | `string` | — | 表示するフィールドラベルと、入力のアクセシブルな名前です。 |
+| `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | 入力と増減ボタンのサイズです。 |
+| `variant` | `'ghost'` \| `'primary'` \| `'secondary'` | `'primary'` | 入力グループの表面スタイルです。 |
+| `value` | `number` \| `null` | — | 制御される数値です。 |
+| `defaultValue` | `number` | — | 非制御モードでの初期値です。 |
+| `onValueChange` | `(value: number \| null, eventDetails: NumberField.Root.ChangeEventDetails) => void` | — | 値が変わったときに呼び出されます。 |
+| `min` | `number` | — | 含まれる下限値です。 |
+| `max` | `number` | — | 含まれる上限値です。 |
+| `step` | `number` \| `'any'` | `1` | 増減する値です。 |
+| `disabled` | `boolean` | `false` | フィールド全体を無効にします。 |
+| `disableInput` | `boolean` | `false` | 増減ボタンは使える状態のまま、テキスト編集を無効にします。 |
+| `children` | `React.ReactNode` | — | 入力の後ろに表示する任意のサフィックスです。 |
+| `className` | `string` | — | ルートに CSS クラスを追加します。 |
+
+ルートは `format`、`locale`、`smallStep`、`largeStep`、`allowWheelScrub` など、Base UI Number Field のプロパティも受け取ります。`min` または `max` を設定すると、範囲外の値は自動的に無効としてマークされます。

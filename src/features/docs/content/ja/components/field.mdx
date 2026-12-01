@@ -1,0 +1,61 @@
+---
+title: フィールド
+description: フォームコントロールをラベル、説明、エラーメッセージで囲みます。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/field
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-field--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Field } from 'ixia-ui-react/field'
+```
+
+## 使い方
+
+```tsx preview
+<Field>
+  <label htmlFor="email">メールアドレス</label>
+  <Input id="email" name="email" type="email" placeholder="name@example.com" />
+  <Field.Description>アカウント通知に使用します。</Field.Description>
+</Field>
+```
+
+コンパクトな設定行には `orientation="horizontal"` を使用します。`responsive` を指定すると、コンテナークエリのブレークポイント `@md` で横方向のレイアウトに切り替わります。TanStack Form では、`form.AppField` 内のレンダープロパティから `field.Label`、`field.Input`、`field.Errors` を使用できます。これらにはフィールドのコンテキストが必要です。
+
+## 向き
+
+```tsx preview
+<Field orientation="horizontal">
+  <label htmlFor="timezone">タイムゾーン</label>
+  <Input id="timezone" name="timezone" defaultValue="Pacific Time" />
+  <Field.Description>現地時刻の表示に使用します。</Field.Description>
+</Field>
+```
+
+## API リファレンス
+
+### `Field`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal'` \| `'responsive'` \| `'vertical'` | `'vertical'` | 横方向の場合、最初の子要素をラベルとして配置し、残りの子要素を横に並べます。 |
+| `className` | `string` | - | フィールドコンテナーにクラスを追加します。 |
+
+### `Field.Label`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `showRequired` | `boolean` | `false` | 必須であることを示すマーカーを表示します。 |
+| `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | ラベルのタイポグラフィを設定します。 |
+| `variant` | `'primary'` \| `'secondary'` | `'primary'` | ラベルの強調度を設定します。 |
+| `children` | `React.ReactNode` | タイトルケースのフィールド名 | 自動生成されるラベルテキストを置き換えます。 |
+
+### `Field.Legend`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | 凡例のタイポグラフィを設定します。 |
+
+`Field.Label`、`Field.Input`、`Field.Errors` は `form.AppField` の `field` レンダープロパティが提供するコンテキストを使用します。単独のラベルや入力要素ではありません。コンテキストを使うラベルは、既定でタイトルケースにしたフィールド名を表示します。入力にはフィールド名、値、操作後の無効状態が設定されます。`Field.Description` は通常の段落です。`Field.Set` と `Field.Legend` はそれぞれセマンティックな fieldset と legend 要素をレンダーします。`Field` では `Checkbox`、`Radio`、`RadioGroup`、`Select`、`Slider`、`Switch`、`TextArea`、`Toggle`、および input-group コントロールも利用できます。

@@ -1,0 +1,47 @@
+---
+title: ポップオーバー
+description: リッチコンテンツを表示する、トリガーに固定されたフローティングパネルです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/popover
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-popover--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Popover } from 'ixia-ui-react/popover'
+```
+
+## 使い方
+
+```tsx preview
+<Popover>
+  <Popover.Trigger>詳細を開く</Popover.Trigger>
+  <Popover.Panel side="bottom">
+    <Popover.Header>
+      <Popover.Title>ワークスペースへのアクセス</Popover.Title>
+      <Popover.Description>チームメンバーを招待して、このプロジェクトで共同作業できます。</Popover.Description>
+    </Popover.Header>
+    <Popover.Content>チームメンバーをこのプロジェクトに招待します。</Popover.Content>
+  </Popover.Panel>
+</Popover>
+```
+
+`Popover.Panel` はポータルとポップアップの位置を管理します。ポップアップのアクセシブルな名前と説明を提供するため、タイトルと説明を含めてください。
+
+## API リファレンス
+
+`Popover` は Base UI Popover をラップしています。ルートとトリガーのプロパティは [Base UI Popover](https://base-ui.com/react/components/popover) から継承し、`Panel` は位置調整のプロパティを positioner に転送します。
+
+| パーツ / プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `Popover.defaultOpen` | `boolean` | `false` | 非制御モードでポップオーバーを初期状態から開きます。 |
+| `Popover.open` | `boolean` | - | ポップオーバーの開閉状態を制御します。 |
+| `Popover.onOpenChange` | `PopoverProps['onOpenChange']` | - | ポップオーバーの開閉状態が変わったときに呼び出されます。 |
+| `Popover.Panel.elevation` | `'high'` \| `'low'` \| `'medium'` | `'medium'` | パネルの表面の浮き具合を設定します。 |
+| `Popover.Panel.sideOffset` | `PopoverPanelProps['sideOffset']` | `8` | トリガーとパネルの距離を設定します。 |
+| `Popover.Header` | `PopoverHeaderProps` | - | タイトルと説明をまとめます。 |
+| `Popover.Content` | `PopoverContentProps` | - | パネルの本文を配置します。 |
+| `Popover.Title` | `PopoverTitleProps` | - | 支援技術向けにポップアップの名前を指定します。 |
+| `Popover.Description` | `PopoverDescriptionProps` | - | ポップアップに関連する説明テキストを追加します。 |
+| `Popover.Button` | `PopoverButtonProps` | - | パネル内に Ixia の `Button` をレンダーします。 |

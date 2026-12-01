@@ -1,0 +1,166 @@
+---
+title: Button
+description: Triggers an action or submits a form. Use variants and tones to communicate how important and how risky an action is.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/button
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-button--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Button } from 'ixia-ui-react/button';
+```
+
+## Usage
+
+Render `Button` with a text label to create an action.
+
+```tsx preview
+<Button>Get started</Button>
+```
+
+## Variants
+
+Use the `variant` prop on `Button` to change its visual emphasis, from a solid `fill` to a text-only `link`.
+
+```tsx preview
+<Button variant="fill">Fill</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="outline">Outline</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="elevated">Elevated</Button>
+<Button variant="link">Link</Button>
+```
+
+## Tones
+
+Use the `tone` prop on `Button` to set its semantic color, such as `error` for destructive actions.
+
+```tsx preview
+<Button tone="brand">Brand</Button>
+<Button tone="accent">Accent</Button>
+<Button tone="neutral">Neutral</Button>
+<Button tone="info">Info</Button>
+<Button tone="success">Success</Button>
+<Button tone="warning">Warning</Button>
+<Button tone="error">Error</Button>
+```
+
+## Variants and Tones
+
+Combine the `variant` and `tone` props on `Button` to match an action's importance and risk.
+
+```tsx preview
+<Button variant="fill" tone="error">Delete</Button>
+<Button variant="secondary" tone="error">Delete</Button>
+<Button variant="outline" tone="error">Delete</Button>
+<Button variant="ghost" tone="error">Delete</Button>
+<Button variant="link" tone="error">Delete</Button>
+```
+
+## Sizes
+
+Use the `size` prop on `Button` to scale its height, padding, text, and icons.
+
+```tsx preview
+<Button size="extraSmall">Extra small</Button>
+<Button size="small">Small</Button>
+<Button size="medium">Medium</Button>
+<Button size="large">Large</Button>
+```
+
+## Icons
+
+Place an icon before or after the label inside `Button`; it is sized to match the button's `size`.
+
+```tsx preview
+import { ArrowRightIcon, PlusIcon } from '@phosphor-icons/react';
+
+<Button><PlusIcon /> New project</Button>
+<Button variant="outline" tone="neutral">Continue <ArrowRightIcon /></Button>
+```
+
+## Icon Only
+
+Pass a single icon as the only child of `Button` to render a square button sized by its `size` prop.
+
+```tsx preview
+import { PlusIcon } from '@phosphor-icons/react';
+
+<Button size="extraSmall"><PlusIcon /></Button>
+<Button size="small"><PlusIcon /></Button>
+<Button size="medium"><PlusIcon /></Button>
+<Button size="large"><PlusIcon /></Button>
+```
+
+## Loading
+
+Set the `disabled` prop on `Button` and add a spinning icon while an action is in progress. Add `focusableWhenDisabled` to keep the button in the tab order.
+
+```tsx preview
+import { CircleNotchIcon } from '@phosphor-icons/react';
+
+<Button disabled focusableWhenDisabled><CircleNotchIcon className="animate-spin" /> Saving...</Button>
+```
+
+## Disabled
+
+Use the `disabled` prop on `Button` to prevent activation and dim it.
+
+```tsx preview
+<Button disabled>Continue</Button>
+<Button variant="outline" tone="neutral" disabled>Cancel</Button>
+```
+
+## Full Width
+
+Add the `w-full` class to `Button` to stretch it across its container.
+
+```tsx preview
+<Button className="w-full">Sign in</Button>
+```
+
+## Link
+
+Use the `render` prop on `Button` to render an anchor, and set `nativeButton` to `false` because the element is no longer a `<button>`.
+
+```tsx preview
+import { ArrowSquareOutIcon } from '@phosphor-icons/react';
+
+<Button render={<a href="https://base-ui.com" target="_blank" rel="noreferrer" />} nativeButton={false}>
+  Base UI <ArrowSquareOutIcon />
+</Button>
+```
+
+## Grouping
+
+Place related buttons inside [Button Group](/docs/components/button-group) to join them into one control. Each `Button` keeps its own `variant`, `tone`, and `size`.
+
+```tsx preview
+import { ButtonGroup } from 'ixia-ui-react/button-group';
+
+<ButtonGroup>
+  <Button variant="secondary" tone="neutral">Day</Button>
+  <Button variant="secondary" tone="neutral">Week</Button>
+  <Button variant="secondary" tone="neutral">Month</Button>
+</ButtonGroup>
+```
+
+## API Reference
+
+Button wraps [Base UI Button](https://base-ui.com/react/components/button) and accepts its props and native button attributes. Its exported props type is `ButtonExtendedProps`.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'elevated'` \| `'fill'` \| `'ghost'` \| `'link'` \| `'outline'` \| `'secondary'` | `'fill'` | Visual treatment of the button. |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | Semantic color of the button. |
+| `size` | `'extraSmall'` \| `'small'` \| `'medium'` \| `'large'` | `'medium'` | Controls the button and icon size. |
+| `disabled` | `boolean` | `false` | Prevents activation and applies disabled styling. |
+| `focusableWhenDisabled` | `boolean` | `false` | Keeps a disabled button focusable by keyboard. |
+| `type` | `'button'` \| `'submit'` \| `'reset'` | `'button'` | Controls native form behavior. |
+| `children` | `React.ReactNode` | - | Button label and optional icons. |
+| `onClick` | Mouse event handler | - | Called when the button is activated. |
+| `className` | `string` | - | Adds CSS classes to the button. |
+| `render` | React element or render function | - | Replaces the rendered element or composes it with another component. |
+| `nativeButton` | `boolean` | `true` | Set to `false` when `render` produces a non-button element. |

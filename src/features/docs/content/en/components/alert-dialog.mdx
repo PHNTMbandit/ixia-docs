@@ -1,0 +1,253 @@
+---
+title: Alert Dialog
+description: A modal dialog that interrupts the user to confirm an important or destructive action.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/alert-dialog
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-alert-dialog--overview
+category: Component
+---
+
+import { CheckCircleIcon, InfoIcon, WarningIcon, XCircleIcon } from '@phosphor-icons/react'
+import { Button } from 'ixia-ui-react/button'
+
+## Import
+
+```tsx
+import { AlertDialog } from 'ixia-ui-react/alert-dialog'
+```
+
+## Usage
+
+```tsx preview
+<AlertDialog>
+  <AlertDialog.Trigger>
+    <Button>Review access</Button>
+  </AlertDialog.Trigger>
+  <AlertDialog.Popup>
+    <AlertDialog.Header>
+      <AlertDialog.Icon>
+        <InfoIcon />
+      </AlertDialog.Icon>
+      <AlertDialog.Title>Review workspace access</AlertDialog.Title>
+      <AlertDialog.Description>
+        Invited members can view shared projects.
+      </AlertDialog.Description>
+    </AlertDialog.Header>
+    <AlertDialog.Footer>
+      <AlertDialog.Close>Cancel</AlertDialog.Close>
+      <AlertDialog.Confirm>I understand</AlertDialog.Confirm>
+    </AlertDialog.Footer>
+  </AlertDialog.Popup>
+</AlertDialog>
+```
+
+## Tones
+
+Use the `tone` prop on `AlertDialog.Popup` to apply different visual styles.
+
+```tsx preview
+<div className="flex flex-wrap gap-sm">
+  <AlertDialog>
+    <AlertDialog.Trigger>
+      <Button tone="brand">
+        Brand
+      </Button>
+    </AlertDialog.Trigger>
+    <AlertDialog.Popup tone="brand">
+      <AlertDialog.Header>
+        <AlertDialog.Icon>
+          <InfoIcon />
+        </AlertDialog.Icon>
+        <AlertDialog.Title>Workspace settings</AlertDialog.Title>
+        <AlertDialog.Description>
+          Review your workspace preferences.
+        </AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>Cancel</AlertDialog.Close>
+        <AlertDialog.Confirm>Continue</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+  <AlertDialog>
+    <AlertDialog.Trigger>
+      <Button tone="accent">
+        Accent
+      </Button>
+    </AlertDialog.Trigger>
+    <AlertDialog.Popup tone="accent">
+      <AlertDialog.Header>
+        <AlertDialog.Icon>
+          <InfoIcon />
+        </AlertDialog.Icon>
+        <AlertDialog.Title>New workspace features</AlertDialog.Title>
+        <AlertDialog.Description>
+          Explore the latest tools for your team.
+        </AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>Later</AlertDialog.Close>
+        <AlertDialog.Confirm>Explore</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+  <AlertDialog>
+    <AlertDialog.Trigger>
+      <Button tone="neutral">
+        Neutral
+      </Button>
+    </AlertDialog.Trigger>
+    <AlertDialog.Popup tone="neutral">
+      <AlertDialog.Header>
+        <AlertDialog.Icon>
+          <InfoIcon />
+        </AlertDialog.Icon>
+        <AlertDialog.Title>Session preferences</AlertDialog.Title>
+        <AlertDialog.Description>
+          Choose how long to stay signed in.
+        </AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>Cancel</AlertDialog.Close>
+        <AlertDialog.Confirm>Review</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+  <AlertDialog>
+    <AlertDialog.Trigger>
+      <Button tone="info">
+        Info
+      </Button>
+    </AlertDialog.Trigger>
+    <AlertDialog.Popup tone="info">
+      <AlertDialog.Header>
+        <AlertDialog.Icon>
+          <InfoIcon />
+        </AlertDialog.Icon>
+        <AlertDialog.Title>Scheduled maintenance</AlertDialog.Title>
+        <AlertDialog.Description>
+          Editing will be unavailable tonight from 22:00 to 23:00 UTC.
+        </AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>Close</AlertDialog.Close>
+        <AlertDialog.Confirm>Got it</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+  <AlertDialog>
+    <AlertDialog.Trigger>
+      <Button tone="success">
+        Success
+      </Button>
+    </AlertDialog.Trigger>
+    <AlertDialog.Popup tone="success">
+      <AlertDialog.Header>
+        <AlertDialog.Icon>
+          <CheckCircleIcon />
+        </AlertDialog.Icon>
+        <AlertDialog.Title>Backup complete</AlertDialog.Title>
+        <AlertDialog.Description>
+          Your latest changes are safely backed up.
+        </AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>Close</AlertDialog.Close>
+        <AlertDialog.Confirm>Done</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+  <AlertDialog>
+    <AlertDialog.Trigger>
+      <Button tone="warning">
+        Warning
+      </Button>
+    </AlertDialog.Trigger>
+    <AlertDialog.Popup tone="warning">
+      <AlertDialog.Header>
+        <AlertDialog.Icon>
+          <WarningIcon />
+        </AlertDialog.Icon>
+        <AlertDialog.Title>Scheduled maintenance</AlertDialog.Title>
+        <AlertDialog.Description>
+          Editing will be unavailable tonight from 22:00 to 23:00 UTC.
+        </AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>Cancel</AlertDialog.Close>
+        <AlertDialog.Confirm>Understood</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+  <AlertDialog>
+    <AlertDialog.Trigger>
+      <Button tone="error">
+        Error
+      </Button>
+    </AlertDialog.Trigger>
+    <AlertDialog.Popup tone="error">
+      <AlertDialog.Header>
+        <AlertDialog.Icon>
+          <XCircleIcon />
+        </AlertDialog.Icon>
+        <AlertDialog.Title>Backup failed</AlertDialog.Title>
+        <AlertDialog.Description>
+          Your latest changes have not been backed up. Keep this tab open until a backup succeeds.
+        </AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>Cancel</AlertDialog.Close>
+        <AlertDialog.Confirm>Acknowledged</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+</div>
+```
+
+## API Reference
+
+Alert Dialog wraps [Base UI Alert Dialog](https://base-ui.com/react/components/alert-dialog). Include `Title` and `Description` to give the popup an accessible name and description.
+
+### AlertDialog
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultOpen` | `boolean` | `false` | Opens the dialog initially. |
+| `open` | `boolean` | - | Controls whether the dialog is open. |
+| `onOpenChange` | `AlertDialogProps['onOpenChange']` | - | Receives the open state and event details. |
+| `onOpenChangeComplete` | `(open: boolean) => void` | - | Runs after the opening or closing animation. |
+
+### AlertDialog.Trigger
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | - | Supply a single button element, such as `Button`. |
+| `disabled` | `boolean` | `false` | Prevents the trigger from opening the dialog. |
+
+### AlertDialog.Popup
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | Colors the icon and confirm action. |
+| `initialFocus` | `AlertDialogPopupProps['initialFocus']` | - | Overrides focus on opening; otherwise follows Base UI's default. |
+| `finalFocus` | `AlertDialogPopupProps['finalFocus']` | - | Overrides focus restoration on closing. |
+
+### AlertDialog.Close
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'elevated'` \| `'fill'` \| `'ghost'` \| `'link'` \| `'outline'` \| `'secondary'` | `'outline'` | Visual treatment of the cancel button. |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | Color of the cancel button. |
+| `size` | `'extraSmall'` \| `'small'` \| `'medium'` \| `'large'` | `'medium'` | Size of the cancel button. |
+| `disabled` | `boolean` | `false` | Prevents activation. |
+
+### AlertDialog.Confirm
+
+Confirm closes the dialog immediately; it does not perform a business action or wait for a promise from `onClick`.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `onClick` | `AlertDialogConfirmProps['onClick']` | - | Runs the action when the button is activated. |
+| `disabled` | `boolean` | `false` | Prevents confirmation. |
+| `children` | `React.ReactNode` | - | Label describing the confirmation. |
+
+`Title` and `Description` accept their corresponding Base UI props. `Header`, `Footer`, and `Icon` accept native `div` props.

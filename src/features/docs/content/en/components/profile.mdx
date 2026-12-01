@@ -1,0 +1,41 @@
+---
+title: Profile
+description: Displays a user's avatar alongside their name and details.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/profile
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-profile--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Profile } from 'ixia-ui-react/profile'
+import { Avatar, AvatarFallback } from 'ixia-ui-react/avatar'
+```
+
+## Usage
+
+```tsx preview
+<Profile>
+  <Avatar>
+    <AvatarFallback>AL</AvatarFallback>
+  </Avatar>
+  <Profile.Content>
+    <Profile.Name>Alex Lee</Profile.Name>
+    <Profile.Subname>alex@example.com</Profile.Subname>
+  </Profile.Content>
+</Profile>
+```
+
+Use `Profile.Action` for trailing controls. Supply meaningful alternative text when using an avatar image.
+
+## API Reference
+
+The profile parts are styled `div` and `span` elements and accept their native React props.
+
+| Part / prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `Profile.Content.compact` | `boolean` | `false` | Hides the name and detail content in compact layouts. |
+| `Profile.Action` | `ProfileActionProps` | - | Places trailing content at the end of the row. |
+| `Profile.Name` | `ProfileNameProps` | - | Renders the primary identity text. |
+| `Profile.Subname` | `ProfileSubnameProps` | - | Renders supporting identity text. |

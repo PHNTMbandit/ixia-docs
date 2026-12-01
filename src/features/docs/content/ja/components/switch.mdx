@@ -1,0 +1,40 @@
+---
+title: スイッチ
+description: 設定をオンまたはオフに切り替えるコントロールです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/switch
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-switch--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Switch } from 'ixia-ui-react/switch'
+```
+
+## 使い方
+
+スイッチは子要素をラベルで囲むため、そのテキストがアクセシブルな名前にもなります。
+
+```tsx preview
+<Switch defaultChecked>通知を有効にする</Switch>
+```
+
+表示ラベルを省略する場合は `aria-label` を使います。`checked` を指定すると制御モードになります。値を更新するには `onCheckedChange` と組み合わせてください。
+
+## API リファレンス
+
+`Switch` は [Base UI Switch](https://base-ui.com/react/components/switch) をラップし、ルートのプロパティとネイティブのボタン属性を受け取ります。
+
+| プロパティ | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | — | スイッチを囲むラベル内に表示するテキストです。 |
+| `checked` | `boolean` | — | 制御されるオン／オフ状態です。 |
+| `defaultChecked` | `boolean` | `false` | 非制御モードでの初期状態です。 |
+| `onCheckedChange` | `(checked: boolean, eventDetails) => void` | — | スイッチの状態が変わったときに呼び出されます。 |
+| `disabled` | `boolean` | `false` | 操作を無効にします。 |
+| `readOnly` | `boolean` | `false` | 現在の状態を変更できないようにします。 |
+| `required` | `boolean` | `false` | フォーム送信時にスイッチがオンであることを必須にします。 |
+| `name` | `string` | — | フォームフィールド名です。 |
+| `value` | `string` | `'on'` | オンの場合に送信される値です。 |
+| その他のルートプロパティ | `Switch.Root` のプロパティとネイティブのボタン属性 | — | `id`、`form`、`aria-*` 属性などが含まれます。 |

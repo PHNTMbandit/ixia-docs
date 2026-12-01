@@ -1,222 +1,199 @@
 import {
   ArrowRightIcon,
-  GithubLogoIcon,
-  ParachuteIcon,
+  CubeIcon,
+  DevicesIcon,
+  FlowArrowIcon,
   PaletteIcon,
-  SparkleIcon,
-  StackIcon,
-} from '@phosphor-icons/react'
-import { createFileRoute, Link } from '@tanstack/react-router'
-import {
-  BentoBox,
-  BentoBoxContent,
-  BentoBoxDescription,
-  BentoBoxFooter,
-  BentoBoxHeader,
-  BentoBoxTitle,
-  Button,
-} from 'dawn-ui-react'
-import { SiBetterauth, SiGithubactions, SiNeon, SiReact, SiStorybook, SiVite } from 'react-icons/si'
+  ShieldCheckIcon,
+  TextAaIcon,
+} from "@phosphor-icons/react/dist/ssr";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Alert } from "ixia-ui-react/alert";
+import { Avatar } from "ixia-ui-react/avatar";
+import { Badge } from "ixia-ui-react/badge";
+import { BentoBox } from "ixia-ui-react/bento-box";
+import { Button } from "ixia-ui-react/button";
+import { IconContainer } from "ixia-ui-react/icon-container";
+import { Meter } from "ixia-ui-react/meter";
+import { Switch } from "ixia-ui-react/switch";
 
-import { LanguageSelect } from '@/components/language-select'
-import { ThemeSelect } from '@/components/theme-select'
-import { m } from '@/paraglide/messages'
+import { docsHead } from "@/features/docs/utils/seo";
 
-// Replace this public landing page with the home screen for your application.
-export const Route = createFileRoute('/')({ component: Home })
+export const Route = createFileRoute("/")({
+    component: Home,
+    head: () =>
+      docsHead({
+        description:
+          "A TypeScript-first React component library built on Base UI and Tailwind CSS 4, with semantic design tokens, six color palettes, and light and dark themes.",
+      }),
+  }),
+  FEATURES = [
+    {
+      description:
+        "Interactive components wrap Base UI primitives, so keyboard support, focus management, and ARIA wiring come from a dedicated accessibility layer.",
+      icon: ShieldCheckIcon,
+      title: "Built on Base UI",
+    },
+    {
+      description:
+        "Colors are named by intent — brand, neutral, error — and every component reads them through CSS variables you can override.",
+      icon: CubeIcon,
+      title: "Semantic design tokens",
+    },
+    {
+      description:
+        "Six built-in palettes and light, dark, or system color schemes, switchable at runtime with a single attribute.",
+      icon: PaletteIcon,
+      title: "Themeable by default",
+    },
+    {
+      description:
+        "Compound components such as Dialog, Select, and Sidebar expose each part, so you control layout without forking the library.",
+      icon: FlowArrowIcon,
+      title: "Composable APIs",
+    },
+    {
+      description:
+        "Every component and hook ships with type declarations, and variant props are typed unions you can autocomplete.",
+      icon: TextAaIcon,
+      title: "TypeScript-first",
+    },
+    {
+      description:
+        "Fluid spacing and type scales adapt between mobile and desktop without breakpoint-specific overrides.",
+      icon: DevicesIcon,
+      title: "Responsive tokens",
+    },
+  ];
+
+function Showcase() {
+  return (
+    <div className="grid gap-sm sm:grid-cols-2">
+      <div className="h-[200px]">
+        <BentoBox className="h-full">
+          <BentoBox.Header>
+            <BentoBox.Title>Storage</BentoBox.Title>
+            <BentoBox.Description>42 GB of 100 GB used</BentoBox.Description>
+          </BentoBox.Header>
+          <BentoBox.Content>
+            <Meter aria-label="Storage used" orientation="horizontal" value={42}>
+              <Meter.Track>
+                <Meter.Indicator />
+              </Meter.Track>
+            </Meter>
+          </BentoBox.Content>
+        </BentoBox>
+      </div>
+      <div className="h-[200px]">
+        <BentoBox className="h-full">
+          <BentoBox.Header>
+            <BentoBox.Title>Team</BentoBox.Title>
+            <BentoBox.Description>3 members online</BentoBox.Description>
+          </BentoBox.Header>
+          <BentoBox.Content className="flex items-center gap-xs">
+            <Avatar>
+              <Avatar.Fallback>AK</Avatar.Fallback>
+            </Avatar>
+            <Avatar>
+              <Avatar.Fallback>JM</Avatar.Fallback>
+            </Avatar>
+            <Badge tone="success" variant="soft">
+              Active
+            </Badge>
+          </BentoBox.Content>
+        </BentoBox>
+      </div>
+      <div className="sm:col-span-2">
+        <Alert tone="success">
+          <Alert.Title>Deployment complete</Alert.Title>
+          <Alert.Description>Version 2.4.0 is live in production.</Alert.Description>
+        </Alert>
+      </div>
+      <div className="flex flex-wrap items-center gap-sm sm:col-span-2">
+        <Button>Publish</Button>
+        <Button tone="neutral" variant="outline">
+          Preview
+        </Button>
+        <Switch defaultChecked>Email alerts</Switch>
+      </div>
+    </div>
+  );
+}
 
 function Home() {
-  // Starter repo is the primary link; Dawn UI is credited as the UI layer.
-  const STARTER_REPO = 'https://github.com/PHNTMbandit/dawn-ui-starter',
-    DAWN_UI_REPO = 'https://github.com/PHNTMbandit/dawn-ui-react',
-    SPONSOR_URL = 'https://github.com/sponsors/PHNTMbandit',
-    // Each card sells a reason to start from this template.
-    features = [
-      {
-        description: m['site.features.react.description'](),
-        docs: [{ href: 'https://react.dev/learn', label: m['site.docs.react']() }],
-        icon: <SiReact aria-hidden="true" />,
-        iconBackground: 'color-mix(in srgb, #087ea4 12%, var(--color-surface))',
-        iconColor: 'color-mix(in srgb, #087ea4 60%, var(--color-on-surface))',
-        title: m['site.features.react.title'](),
-      },
-      {
-        description: m['site.features.tanstack.description'](),
-        docs: [{ href: 'https://tanstack.com', label: m['site.docs.tanstack']() }],
-        icon: <StackIcon aria-hidden="true" weight="bold" />,
-        iconBackground: 'color-mix(in srgb, #ff4154 12%, var(--color-surface))',
-        iconColor: 'color-mix(in srgb, #ff4154 60%, var(--color-on-surface))',
-        title: m['site.features.tanstack.title'](),
-      },
-      {
-        description: m['site.features.auth.description'](),
-        docs: [{ href: 'https://www.better-auth.com/docs', label: m['site.docs.betterAuth']() }],
-        icon: <SiBetterauth aria-hidden="true" />,
-        iconBackground: 'var(--color-neutral-subtle)',
-        iconColor: 'var(--color-on-surface)',
-        title: m['site.features.auth.title'](),
-      },
-      {
-        description: m['site.features.database.description'](),
-        docs: [{ href: 'https://neon.tech/docs', label: m['site.docs.neon']() }],
-        icon: <SiNeon aria-hidden="true" />,
-        iconBackground: 'color-mix(in srgb, #00c781 12%, var(--color-surface))',
-        iconColor: 'color-mix(in srgb, #00c781 60%, var(--color-on-surface))',
-        title: m['site.features.database.title'](),
-      },
-      {
-        description: m['site.features.i18n.description'](),
-        docs: [{ href: 'https://paraglidejs.com/', label: m['site.docs.paraglide']() }],
-        icon: <ParachuteIcon aria-hidden="true" />,
-        iconBackground: 'color-mix(in srgb, #ed6a3f 12%, var(--color-surface))',
-        iconColor: 'color-mix(in srgb, #ed6a3f 60%, var(--color-on-surface))',
-        title: m['site.features.i18n.title'](),
-      },
-      {
-        description: m['site.features.dawnUi.description'](),
-        docs: [
-          {
-            href: 'https://github.com/PHNTMbandit/dawn-ui-react',
-            label: m['site.docs.dawnUi'](),
-          },
-        ],
-        icon: <PaletteIcon aria-hidden="true" weight="bold" />,
-        iconBackground: 'var(--color-brand-subtle)',
-        iconColor: 'var(--color-brand-default)',
-        title: m['site.features.dawnUi.title'](),
-      },
-      {
-        description: m['site.features.toolchain.description'](),
-        docs: [{ href: 'https://viteplus.dev/guide/', label: m['site.docs.vitePlus']() }],
-        icon: <SiVite aria-hidden="true" />,
-        iconBackground: 'color-mix(in srgb, #646cff 12%, var(--color-surface))',
-        iconColor: 'color-mix(in srgb, #646cff 60%, var(--color-on-surface))',
-        title: m['site.features.toolchain.title'](),
-      },
-      {
-        description: m['site.features.storybook.description'](),
-        docs: [{ href: 'https://storybook.js.org/docs', label: m['site.docs.storybook']() }],
-        icon: <SiStorybook aria-hidden="true" />,
-        iconBackground: 'color-mix(in srgb, #ff4785 12%, var(--color-surface))',
-        iconColor: 'color-mix(in srgb, #ff4785 60%, var(--color-on-surface))',
-        title: m['site.features.storybook.title'](),
-      },
-      {
-        description: m['site.features.cicd.description'](),
-        docs: [
-          { href: 'https://viteplus.dev/guide/commit-hooks', label: m['site.docs.gitHooks']() },
-        ],
-        icon: <SiGithubactions aria-hidden="true" />,
-        iconBackground: 'color-mix(in srgb, #2088ff 12%, var(--color-surface))',
-        iconColor: 'color-mix(in srgb, #2088ff 60%, var(--color-on-surface))',
-        title: m['site.features.cicd.title'](),
-      },
-    ]
-
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-10 border-b border-border bg-surface-background">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-md py-sm">
-          <a
-            href={STARTER_REPO}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-xs style-text-strong-2"
-          >
-            <span className="flex size-lg items-center justify-center rounded-lg bg-brand-default text-brand-on-default">
-              <SparkleIcon weight="fill" />
-            </span>
-            Dawn UI Starter
-          </a>
-          <div className="flex items-center gap-3xs">
-            <LanguageSelect compact />
-            <ThemeSelect />
-            <a href={SPONSOR_URL} target="_blank" rel="noreferrer">
-              <Button variant="outline">{m['site.sponsor']()} &#128512;</Button>
-            </a>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto w-full max-w-6xl flex-1 px-md">
-        <section className="flex flex-col items-center gap-lg py-3xl text-center">
-          <div className="space-y-md">
-            <h1 className="mx-auto max-w-4xl style-text-strong-5">{m['site.hero.title']()}</h1>
-            <p className="mx-auto max-w-prose style-text-prose-1 text-on-surface-variant">
-              {m['site.hero.description']()}
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-sm">
-            <Link to="/sign-in">
-              <Button>
-                {m['site.signIn']()}
-                <ArrowRightIcon weight="bold" />
-              </Button>
-            </Link>
-            <a href={STARTER_REPO} target="_blank" rel="noreferrer">
-              <Button variant="outline" tone="neutral">
-                <GithubLogoIcon weight="bold" />
-                {m['site.hero.starOnGithub']()}
-              </Button>
-            </a>
-          </div>
-          <p className="style-text-prose--1 text-on-surface-muted">
-            {m['site.hero.styledWith']()}{' '}
-            <a href={DAWN_UI_REPO} target="_blank" rel="noreferrer">
-              <Button variant="link" size="small">
-                Dawn UI
-              </Button>
-            </a>
+    <div className="mx-auto flex w-full max-w-[1180px] flex-col gap-3xl px-md py-2xl md:px-xl">
+      <section className="grid items-center gap-2xl lg:grid-cols-[1.1fr_1fr]">
+        <div className="flex flex-col items-start gap-md">
+          <Badge size="medium" tone="brand" variant="soft" className="h-sm">
+            React 19 · Tailwind CSS 4 · Base UI
+          </Badge>
+          <h1 className="style-text-strong-5 text-balance text-on-surface">
+            React components for polished product interfaces
+          </h1>
+          <p className="max-w-[560px] style-text-prose-1 text-pretty text-on-surface-variant">
+            Ixia UI is a TypeScript-first component library with accessible interaction patterns,
+            composable parts, and a semantic token system you can adapt to your brand.
           </p>
-        </section>
-
-        <section className="grid gap-md pb-3xl sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
-            <BentoBox key={feature.title} size="large">
-              <BentoBoxHeader>
-                <span
-                  className="flex size-xl items-center justify-center rounded-xl"
-                  style={{ backgroundColor: feature.iconBackground, color: feature.iconColor }}
-                >
-                  {feature.icon}
-                </span>
-              </BentoBoxHeader>
-              <BentoBoxContent>
-                <BentoBoxTitle>{feature.title}</BentoBoxTitle>
-                <BentoBoxDescription>{feature.description}</BentoBoxDescription>
-              </BentoBoxContent>
-              <BentoBoxFooter>
-                {feature.docs.map((doc) => (
-                  <Link key={doc.href} to={doc.href} target="_blank" rel="noreferrer">
-                    <Button variant="link" size="small">
-                      {doc.label}
-                    </Button>
-                  </Link>
-                ))}
-              </BentoBoxFooter>
-            </BentoBox>
-          ))}
-        </section>
-      </main>
-
-      <footer className="border-t border-border">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-xs p-md text-center style-text-prose--1 text-on-surface-muted sm:flex-row sm:text-left">
-          <span className="flex items-center gap-3xs">
-            {m['site.footer.builtWith']()}{' '}
-            <a
-              href={DAWN_UI_REPO}
-              target="_blank"
-              rel="noreferrer"
-              className="text-brand-muted hover:underline"
+          <div className="flex flex-wrap gap-sm">
+            <Button nativeButton={false} render={<Link to="/docs" />} size="large">
+              Get started
+              <ArrowRightIcon aria-hidden />
+            </Button>
+            <Button
+              nativeButton={false}
+              render={<Link to="/docs/components" />}
+              size="large"
+              tone="neutral"
+              variant="outline"
             >
-              Dawn UI
-            </a>
-          </span>
-          <span>
-            {m['site.footer.license']()} · © {new Date().getFullYear()}
-          </span>
+              Browse components
+            </Button>
+          </div>
         </div>
-      </footer>
+        <Showcase />
+      </section>
+
+      <section aria-labelledby="features-title" className="flex flex-col gap-lg">
+        <div className="flex flex-col gap-xs">
+          <h2 className="style-text-strong-3 text-on-surface" id="features-title">
+            A design system, not just a component list
+          </h2>
+          <p className="max-w-[640px] style-text-prose-0 text-on-surface-variant">
+            Components, tokens, and themes are designed together, so custom UI you build with the
+            same utilities looks like it belongs.
+          </p>
+        </div>
+        <ul className="grid gap-sm sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((feature) => (
+            <li
+              key={feature.title}
+              className="flex flex-col gap-sm rounded-xl border border-border bg-surface p-md"
+            >
+              <IconContainer aria-hidden size="small" tone="brand">
+                <feature.icon weight="duotone" />
+              </IconContainer>
+              <h3 className="style-text-strong-0 text-on-surface">{feature.title}</h3>
+              <p className="style-text-prose--1 text-on-surface-variant">{feature.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="flex flex-col items-start gap-sm rounded-2xl border border-border bg-surface p-xl">
+        <h2 className="style-text-strong-2 text-on-surface">Render your first component</h2>
+        <p className="max-w-[600px] style-text-prose-0 text-on-surface-variant">
+          Install the package, import one stylesheet, and start composing. The installation guide
+          covers Tailwind CSS setup, providers, and server rendering.
+        </p>
+        <Button
+          nativeButton={false}
+          render={<Link to="/docs/overview/$slug" params={{ slug: "quick-start" }} />}
+        >
+          Read the installation guide
+          <ArrowRightIcon aria-hidden />
+        </Button>
+      </section>
     </div>
-  )
+  );
 }

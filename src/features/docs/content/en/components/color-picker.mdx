@@ -1,0 +1,89 @@
+---
+title: Color Picker
+description: Lets users choose a colour visually or by value.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/color-picker
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-color-picker--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { ColorPicker } from 'ixia-ui-react/color-picker'
+```
+
+`chroma-js` is an optional peer dependency of Ixia UI and is required by this subpath.
+
+## Usage
+
+```tsx preview
+<ColorPicker
+  defaultColor="#2563eb"
+  defaultValueType="hex"
+  defaultPalette={['#2563eb', '#16a34a', '#f97316']}
+  paletteLimit={5}
+  className="w-full max-w-sm"
+>
+  <ColorPicker.Area />
+  <ColorPicker.Group>
+    <ColorPicker.HueSlider />
+    <ColorPicker.TransparencySlider />
+    <ColorPicker.LightnessSlider />
+    <ColorPicker.Row>
+      <ColorPicker.ValueType />
+      <ColorPicker.Input />
+    </ColorPicker.Row>
+  </ColorPicker.Group>
+  <ColorPicker.Group>
+    <ColorPicker.Row>
+      <ColorPicker.Label>Saved colors</ColorPicker.Label>
+      <ColorPicker.PaletteLimit />
+    </ColorPicker.Row>
+    <ColorPicker.PaletteList>
+      <ColorPicker.PaletteAdd />
+    </ColorPicker.PaletteList>
+  </ColorPicker.Group>
+</ColorPicker>
+```
+
+The area responds to pointer input; it is not keyboard-operable. Keyboard users can adjust the labeled sliders or edit the labeled color and transparency fields, which apply on Enter or blur.
+
+## API Reference
+
+| Part | Description |
+| --- | --- |
+| `ColorPicker` | Provides color and palette state to its descendants. |
+| `ColorPicker.Area` | Pointer-operated saturation and value area. |
+| `ColorPicker.Group` | Groups controls vertically. |
+| `ColorPicker.Row` | Arranges controls in a row. |
+| `ColorPicker.HueSlider` | Labeled hue slider from 0 to 360. |
+| `ColorPicker.TransparencySlider` | Labeled alpha slider from 0 to 100. |
+| `ColorPicker.LightnessSlider` | Labeled HSL lightness slider from 0 to 100. |
+| `ColorPicker.Input` | Shows the value field and optional transparency field; can host a picker popover. |
+| `ColorPicker.ValueType` | Selects the value format and has the accessible name “Color value format.” |
+| `ColorPicker.Label` | Styled text span for labels or palette headings. |
+| `ColorPicker.PaletteList` | Renders the saved colors as selectable swatches and appends its children. |
+| `ColorPicker.PaletteSwatch` | Button that selects the supplied color. |
+| `ColorPicker.PaletteAdd` | Button that saves the current color. |
+| `ColorPicker.PaletteLimit` | Displays the saved-color count when a limit is set. |
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | - | Sets the selected color in a controlled picker. |
+| `onValueChange` | `(color: string) => void` | - | Runs with the selected color as a hex string. |
+| `defaultColor` | `string` | `'#ffffff'` | Sets the initial color. |
+| `variant` | `'elevated'` \| `'ghost'` \| `'outline'` | `'elevated'` | Sets the picker treatment. |
+| `defaultValueType` | `'rgb'` \| `'css'` \| `'hex'` \| `'hsl'` \| `'hsv'` | `'rgb'` | Sets the initial format shown by `ValueType` and `Input`. |
+| `palette` | `string[]` | - | Sets saved colors in a controlled palette. |
+| `defaultPalette` | `string[]` | `[]` | Sets the initial saved colors. |
+| `onPaletteChange` | `(palette: string[]) => void` | - | Runs with the updated palette as color strings. |
+| `paletteLimit` | `number` | - | Sets the positive saved-color limit and enables the count. |
+
+| Part / prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `ColorPicker.Input.showPopover` | `boolean` | `false` | Opens its children in a popover. |
+| `ColorPicker.Input.showTransparencyField` | `boolean` | `true` | Shows the percentage field beside the color value. |
+| `ColorPicker.PaletteSwatch.color` | `string` | Required | Sets the color selected when the swatch is activated. |
+| `ColorPicker.PaletteSwatch.size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | Sets the swatch size. |
+
+`rgb`, `hsl`, and `hsv` formats display channel values; `css` displays a CSS color string and `hex` displays a hexadecimal value. The transparency field edits alpha separately. Hue, transparency, and lightness sliders have built-in accessible names; the value and transparency inputs are labeled “Color value” and “Transparency percentage.”

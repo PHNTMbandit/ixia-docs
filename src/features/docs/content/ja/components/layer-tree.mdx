@@ -1,0 +1,41 @@
+---
+title: レイヤーツリー
+description: 入れ子になったレイヤーを参照・管理するための階層ツリーです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/layer-tree
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-layer-tree--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import {
+  createLayerTreeColumnHelper,
+  LayerTree,
+  useLayerTreeTable,
+} from 'ixia-ui-react/layer-tree'
+```
+
+## 使い方
+
+```tsx preview
+<LayerTreePreview />
+```
+
+`useLayerTreeTable` でテーブルを構築し、`LayerTree` の周囲に `AppTable` プロバイダーをレンダーします。テーブルの `getSubRows` と `getRowCanExpand` オプションで入れ子構造を定義し、`LayerTreeBody` で行を表示します。Storybook の例では、検索、並べ替え、表示／非表示、ロック、展開の各コントロールを追加する方法を確認できます。
+
+## API リファレンス
+
+レイヤーツリーは TanStack Table と、エクスポートされる `LayerTree` の各パーツおよびヘルパーを組み合わせています。`LayerTree` ルートは標準の `div` プロパティを受け取ります。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `onDNDStart` | `(event: { nodeId: string }) => void` | — | ノードのドラッグ開始時に呼び出されます。 |
+| `onDNDEnd` | `(event: { sourceNodeId: string; targetNodeId: string }) => void` | — | ノードのドラッグ終了時に呼び出されます。ターゲットは移動先のノードまたはフォルダーを示します。 |
+| `className` | `string` | — | ルートにクラスを追加します。 |
+| `children` | `React.ReactNode` | — | 通常は `LayerTreeBody` と、テーブルフックの任意のフッターコントロールを指定します。 |
+| `LayerTreeRow` `rowId` | `string` | 必須 | レンダーする TanStack の行 ID です。 |
+| `LayerTreeTriggerCell` `dndDisabled` | `boolean` | `false` | この行のドラッグを無効にします。 |
+| `LayerTreeNodeIcon` `icon` | `IconComponent` | 必須 | ノードのアイコンコンポーネントです。 |
+
+その他の便利なエクスポートには、`LayerTreeSearch`、`LayerTreeSort`、`LayerTreeVisibilityCell`、`LayerTreeLockedCell`、`createLayerTreeColumnHelper`、`useLayerTreeTable` があります。`onDNDEnd` は文字列の `targetNodeId` として型付けされていますが、ドロップ先がない場合、実行時には `null` が渡されることがあります。この型と実行時の差異を考慮して処理してください。

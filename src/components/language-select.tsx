@@ -1,26 +1,26 @@
-import { TranslateIcon } from '@phosphor-icons/react'
+import { TranslateIcon } from "@phosphor-icons/react/dist/ssr";
 import {
-  cn,
   Select,
   SelectItem,
   SelectList,
   SelectPopup,
   SelectTrigger,
   SelectValue,
-} from 'dawn-ui-react'
+} from "ixia-ui-react/select";
+import { cn } from "ixia-ui-react/utils";
 
-import { m } from '@/paraglide/messages'
-import { getLocale, locales, setLocale } from '@/paraglide/runtime'
-import { languages } from '@/utils/languages'
+import { m } from "@/paraglide/messages";
+import { getLocale, locales, setLocale } from "@/paraglide/runtime";
+import { languages } from "@/utils/languages";
 
 type LanguageSelectProps = React.ComponentProps<typeof SelectTrigger> & {
-  compact?: boolean
-}
+  compact?: boolean;
+};
 
 function handleValueChange(value: unknown) {
-  const selectedLocale = locales.find((locale) => locale === value)
+  const selectedLocale = locales.find((locale) => locale === value);
   if (selectedLocale) {
-    void setLocale(selectedLocale)
+    void setLocale(selectedLocale);
   }
 }
 
@@ -29,13 +29,13 @@ export function LanguageSelect({ className, ref, ...props }: LanguageSelectProps
     <Select items={languages} onValueChange={handleValueChange} value={getLocale()}>
       <SelectTrigger
         variant="ghost"
-        aria-label={m['common.languageSelector']()}
+        aria-label={m["common.languageSelector"]()}
         {...props}
-        className={cn('w-full', className)}
+        className={cn("", className)}
         ref={ref}
       >
         <SelectValue>
-          <TranslateIcon weight="bold" />
+          <TranslateIcon />
         </SelectValue>
       </SelectTrigger>
       <SelectPopup>
@@ -48,5 +48,5 @@ export function LanguageSelect({ className, ref, ...props }: LanguageSelectProps
         </SelectList>
       </SelectPopup>
     </Select>
-  )
+  );
 }

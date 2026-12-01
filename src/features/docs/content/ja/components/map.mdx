@@ -1,0 +1,50 @@
+---
+title: マップ
+description: 地理データを表示するインタラクティブなマップです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/map
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-map--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Map } from 'ixia-ui-react/map'
+```
+
+## 使い方
+
+```tsx preview
+<Map
+  layers={[
+    { id: 'markers', kind: 'marker', name: '拠点', visible: true },
+  ]}
+>
+  <Map.LayerList>
+    {(layer) => (
+      <Map.LayerItem key={layer.id} layer={layer}>
+        <Map.LayerName />
+      </Map.LayerItem>
+    )}
+  </Map.LayerList>
+</Map>
+```
+
+`Map` はコントロール用パーツにレイヤーデータと表示状態のコンテキストを提供しますが、マップキャンバスはレンダーしません。独自のマップ実装内にコントロールを配置してください。`Map.LayerVisibilityToggle` で表示状態を変更するには、`onVisibilityChange` から `layers` の状態を更新します。
+
+組み込みの `Map.LayerList` トリガーはアイコンのみです。ユーザーに表示する前に、アクセシブルな名前が付いていることを確認してください。
+
+## API リファレンス
+
+ルートには `MapLayerConfig[]` を指定します。レイヤーはマーカーオーバーレイ（`kind: 'marker'`）または DeckGL レイヤー（`kind: 'deckgl'`、`visualLayer` と `layerProps` を指定）のいずれかです。レイヤーコントロールをグループ化するには、`MapLayerGroupConfig` も利用できます。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `layers` | `MapLayerConfig[]` | 必須 | マップコントロールと共有するレイヤー定義です。 |
+| `onVisibilityChange` | `(layer: MapLayerConfig, visible: boolean) => void` | — | `Map.LayerVisibilityToggle` が要求された表示状態とともに呼び出します。 |
+| `children` | `React.ReactNode` | — | マップキャンバスまたは組み合わせたコントロールです。 |
+| `Map.LayerItem` `layer` | `MapLayerConfig` | 必須 | アイテムが表すレイヤーです。 |
+| `Map.LayerItem` `fadeWhenInvisible` | `boolean` | `true` | `layer.visible` が `false` のときに不透明度を下げます。 |
+| `Map.LayerList` `children` | `(layer: MapLayerConfig) => React.ReactNode` | 必須 | リスト内の各レイヤー項目をレンダーします。 |
+
+`Map.LayerList` と `Map.LayerGroupList` は、各レイヤーまたはグループを引数に取る関数として子要素をレンダーします。表示切り替えは既定でレイヤーの `visible` 値を使い、省略されている場合は表示状態として扱います。

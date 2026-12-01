@@ -1,0 +1,56 @@
+---
+title: Dialog
+description: A window overlaid on the page that focuses the user on a task.
+baseUI: https://base-ui.com/react/components/dialog
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/dialog
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-dialog--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Dialog } from 'ixia-ui-react/dialog'
+```
+
+## Usage
+
+```tsx preview
+<Dialog>
+  <Dialog.Trigger>
+    <Button>Review changes</Button>
+  </Dialog.Trigger>
+  <Dialog.Popup>
+    <Dialog.Header>
+      <Dialog.Title>Publish changes?</Dialog.Title>
+      <Dialog.Description>This makes the current draft visible to your team.</Dialog.Description>
+    </Dialog.Header>
+    <Dialog.Content>
+      <p>You can continue editing after publishing.</p>
+    </Dialog.Content>
+    <Dialog.Close />
+  </Dialog.Popup>
+</Dialog>
+```
+
+`Dialog.Popup` inserts the portal and backdrop. Include a title and, when useful, a description; Escape closes the dialog and focus returns to its trigger.
+
+## API Reference
+
+`Dialog` wraps Base UI Dialog. Parts accept their Base UI props; `Popup` owns the portal and backdrop, while `Content`, `Header`, `Footer`, and `Icon` are layout divs.
+
+### `Dialog`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultOpen` | `boolean` | `false` | Opens the dialog initially when uncontrolled. |
+| `open` | `boolean` | - | Controls whether the dialog is open. |
+
+### `Dialog.Close`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | Close icon | Replaces the default close icon with visible button content. |
+| `aria-label` | `string` | `'Close'` | Accessible name for the close button. |
+
+`Dialog.Trigger`, `Popup`, `Title`, and `Description` accept Base UI props. See the [Base UI API reference](https://base-ui.com/react/components/dialog#api-reference).

@@ -1,0 +1,53 @@
+---
+title: Input OTP
+description: A segmented input for entering one-time passcodes.
+baseUI: https://base-ui.com/react/components/otp-field
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-input-otp--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { InputOTP } from 'ixia-ui-react/input-otp'
+```
+
+## Usage
+
+```tsx preview
+<div>
+  <InputOTP length={4} aria-describedby="code-help">
+    <InputOTP.Slot />
+    <InputOTP.Slot aria-label="Character 2 of 4" />
+    <InputOTP.Separator />
+    <InputOTP.Slot aria-label="Character 3 of 4" />
+    <InputOTP.Slot aria-label="Character 4 of 4" />
+  </InputOTP>
+  <p id="code-help">Enter the four-digit code.</p>
+</div>
+```
+
+`InputOTP` creates the accessible field label “One-time password” for the first slot. Add an accessible name to each remaining slot, and use `aria-describedby` to associate helper text. Slots are separate `InputOTP.Slot` parts; the separator is optional and presentational.
+
+## API Reference
+
+`InputOTP` wraps Base UI's [OTP Field](https://base-ui.com/react/components/otp-field). `InputOTP.Slot` and `InputOTP.Separator` inherit the corresponding Base UI part props.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `length` | `number` | Required | Number of OTP characters. Render the same number of `InputOTP.Slot` parts. |
+| `variant` | `'ghost'` \| `'outline'` \| `'primary'` \| `'secondary'` | `'primary'` | Visual style for the slots. |
+| `id` | `string` | Generated | ID for the first input; the component generates one when omitted. |
+| `value` | `string` | — | Controlled OTP value. |
+| `defaultValue` | `string` | — | Initial uncontrolled OTP value. |
+| `onValueChange` | `(value: string, eventDetails: OTPField.Root.ChangeEventDetails) => void` | — | Called when the value changes. |
+| `validationType` | `'numeric'` \| `'alphanumeric'` \| `'none'` | `'numeric'` | Allowed character set. |
+| `mask` | `boolean` | `false` | Masks entered characters. |
+| `autoSubmit` | `boolean` | `false` | Submits the owning form once all slots are filled. |
+| `disabled` | `boolean` | `false` | Disables the field. |
+| `readOnly` | `boolean` | `false` | Prevents editing the field. |
+| `required` | `boolean` | `false` | Requires a value for form submission. |
+| `autoComplete` | `string` | `'one-time-code'` | Input autocomplete hint. |
+| `className` | `string` \| `((state: OTPField.Root.State) => string \| undefined)` | — | Adds classes to the root element. |
+
+The root also accepts Base UI OTP Field props, including `onValueComplete`, `normalizeValue`, and `onValueInvalid`. `onValueComplete` runs when the full code is available; use `autoSubmit` only when automatic form submission is intended.

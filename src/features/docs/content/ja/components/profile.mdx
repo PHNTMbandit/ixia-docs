@@ -1,0 +1,41 @@
+---
+title: プロフィール
+description: ユーザーのアバターを名前や詳細と一緒に表示します。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/profile
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-profile--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Profile } from 'ixia-ui-react/profile'
+import { Avatar, AvatarFallback } from 'ixia-ui-react/avatar'
+```
+
+## 使い方
+
+```tsx preview
+<Profile>
+  <Avatar>
+    <AvatarFallback>AL</AvatarFallback>
+  </Avatar>
+  <Profile.Content>
+    <Profile.Name>Alex Lee</Profile.Name>
+    <Profile.Subname>alex@example.com</Profile.Subname>
+  </Profile.Content>
+</Profile>
+```
+
+末尾にコントロールを置くには `Profile.Action` を使います。アバター画像には意味のある代替テキストを指定してください。
+
+## API リファレンス
+
+Profile の各パーツはスタイル付きの `div` または `span` 要素で、React のネイティブプロパティを受け取ります。
+
+| パーツ / プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `Profile.Content.compact` | `boolean` | `false` | コンパクトなレイアウトで名前と詳細を非表示にします。 |
+| `Profile.Action` | `ProfileActionProps` | - | 行の末尾にコンテンツを配置します。 |
+| `Profile.Name` | `ProfileNameProps` | - | メインのユーザー識別テキストを表示します。 |
+| `Profile.Subname` | `ProfileSubnameProps` | - | 補足となるユーザー識別テキストを表示します。 |

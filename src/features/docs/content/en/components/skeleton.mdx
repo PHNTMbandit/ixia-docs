@@ -1,0 +1,39 @@
+---
+title: Skeleton
+description: A placeholder that indicates content is loading.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/skeleton
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-skeleton--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Skeleton } from 'ixia-ui-react/skeleton'
+```
+
+## Usage
+
+Give each placeholder dimensions that resemble the content it replaces.
+
+```tsx preview
+<div aria-busy="true" aria-label="Loading profile" className="flex items-center gap-md" role="status">
+  <Skeleton aria-hidden="true" className="size-md shrink-0 rounded-full" />
+  <div className="flex-1 space-y-xs">
+    <Skeleton aria-hidden="true" className="h-2xs w-xl rounded-sm" />
+    <Skeleton aria-hidden="true" className="h-3xs w-lg rounded-sm" />
+  </div>
+</div>
+```
+
+Skeletons are visual only. Keep meaningful loading status available to assistive technology on the surrounding region, and hide decorative placeholders with `aria-hidden`.
+
+## API Reference
+
+`Skeleton` renders a `div` and accepts its native attributes.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | Pulse animation, `rounded-lg`, `bg-surface-2`, and `shadow-sm` | Controls the placeholder’s shape, size, and styling. |
+| `children` | `React.ReactNode` | — | Optional nested content. |
+| Other `div` props | `React.ComponentProps<'div'>` | — | Includes attributes such as `aria-hidden`, `aria-label`, and `aria-busy`. |

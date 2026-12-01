@@ -1,0 +1,199 @@
+---
+title: アラートダイアログ
+description: 重要または破壊的な操作を確認するため、ユーザーの作業を中断して表示するモーダルダイアログです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/alert-dialog
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-alert-dialog--overview
+category: Component
+---
+
+import { CheckCircleIcon, InfoIcon, WarningIcon, XCircleIcon } from '@phosphor-icons/react'
+import { Button } from 'ixia-ui-react/button'
+
+## インポート
+
+```tsx
+import { AlertDialog } from 'ixia-ui-react/alert-dialog'
+```
+
+## 使い方
+
+```tsx preview
+<AlertDialog>
+  <AlertDialog.Trigger>
+    <Button>アクセスを確認</Button>
+  </AlertDialog.Trigger>
+  <AlertDialog.Popup>
+    <AlertDialog.Header>
+      <AlertDialog.Icon>
+        <InfoIcon />
+      </AlertDialog.Icon>
+      <AlertDialog.Title>ワークスペースへのアクセスを確認</AlertDialog.Title>
+      <AlertDialog.Description>
+        招待されたメンバーは共有プロジェクトを閲覧できます。
+      </AlertDialog.Description>
+    </AlertDialog.Header>
+    <AlertDialog.Footer>
+      <AlertDialog.Close>キャンセル</AlertDialog.Close>
+      <AlertDialog.Confirm>確認しました</AlertDialog.Confirm>
+    </AlertDialog.Footer>
+  </AlertDialog.Popup>
+</AlertDialog>
+```
+
+## トーン
+
+`AlertDialog.Popup` の `tone` プロパティで異なる視覚スタイルを適用します。
+
+```tsx preview
+<div className="flex flex-wrap gap-sm">
+  <AlertDialog>
+    <AlertDialog.Trigger><Button tone="brand">ブランド</Button></AlertDialog.Trigger>
+    <AlertDialog.Popup tone="brand">
+      <AlertDialog.Header>
+        <AlertDialog.Icon><InfoIcon /></AlertDialog.Icon>
+        <AlertDialog.Title>ワークスペースの設定</AlertDialog.Title>
+        <AlertDialog.Description>ワークスペースの設定を確認してください。</AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>キャンセル</AlertDialog.Close>
+        <AlertDialog.Confirm>続ける</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+  <AlertDialog>
+    <AlertDialog.Trigger><Button tone="accent">アクセント</Button></AlertDialog.Trigger>
+    <AlertDialog.Popup tone="accent">
+      <AlertDialog.Header>
+        <AlertDialog.Icon><InfoIcon /></AlertDialog.Icon>
+        <AlertDialog.Title>ワークスペースの新機能</AlertDialog.Title>
+        <AlertDialog.Description>チーム向けの最新ツールを確認してください。</AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>後で</AlertDialog.Close>
+        <AlertDialog.Confirm>確認する</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+  <AlertDialog>
+    <AlertDialog.Trigger><Button tone="neutral">ニュートラル</Button></AlertDialog.Trigger>
+    <AlertDialog.Popup tone="neutral">
+      <AlertDialog.Header>
+        <AlertDialog.Icon><InfoIcon /></AlertDialog.Icon>
+        <AlertDialog.Title>セッションの設定</AlertDialog.Title>
+        <AlertDialog.Description>サインイン状態を維持する時間を選択してください。</AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>キャンセル</AlertDialog.Close>
+        <AlertDialog.Confirm>確認する</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+  <AlertDialog>
+    <AlertDialog.Trigger><Button tone="info">情報</Button></AlertDialog.Trigger>
+    <AlertDialog.Popup tone="info">
+      <AlertDialog.Header>
+        <AlertDialog.Icon><InfoIcon /></AlertDialog.Icon>
+        <AlertDialog.Title>定期メンテナンス</AlertDialog.Title>
+        <AlertDialog.Description>本日 22:00 から 23:00 UTC まで編集できません。</AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>閉じる</AlertDialog.Close>
+        <AlertDialog.Confirm>了解</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+  <AlertDialog>
+    <AlertDialog.Trigger><Button tone="success">成功</Button></AlertDialog.Trigger>
+    <AlertDialog.Popup tone="success">
+      <AlertDialog.Header>
+        <AlertDialog.Icon><CheckCircleIcon /></AlertDialog.Icon>
+        <AlertDialog.Title>バックアップが完了しました</AlertDialog.Title>
+        <AlertDialog.Description>最新の変更は安全にバックアップされました。</AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>閉じる</AlertDialog.Close>
+        <AlertDialog.Confirm>完了</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+  <AlertDialog>
+    <AlertDialog.Trigger><Button tone="warning">警告</Button></AlertDialog.Trigger>
+    <AlertDialog.Popup tone="warning">
+      <AlertDialog.Header>
+        <AlertDialog.Icon><WarningIcon /></AlertDialog.Icon>
+        <AlertDialog.Title>定期メンテナンス</AlertDialog.Title>
+        <AlertDialog.Description>本日 22:00 から 23:00 UTC まで編集できません。</AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>キャンセル</AlertDialog.Close>
+        <AlertDialog.Confirm>確認しました</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+  <AlertDialog>
+    <AlertDialog.Trigger><Button tone="error">エラー</Button></AlertDialog.Trigger>
+    <AlertDialog.Popup tone="error">
+      <AlertDialog.Header>
+        <AlertDialog.Icon><XCircleIcon /></AlertDialog.Icon>
+        <AlertDialog.Title>バックアップに失敗しました</AlertDialog.Title>
+        <AlertDialog.Description>
+          最新の変更はバックアップされていません。バックアップが成功するまで、このタブを開いたままにしてください。
+        </AlertDialog.Description>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Close>キャンセル</AlertDialog.Close>
+        <AlertDialog.Confirm>確認しました</AlertDialog.Confirm>
+      </AlertDialog.Footer>
+    </AlertDialog.Popup>
+  </AlertDialog>
+</div>
+```
+
+## API リファレンス
+
+Alert Dialog は [Base UI Alert Dialog](https://base-ui.com/react/components/alert-dialog) をラップしています。ポップアップにアクセシブルな名前と説明を付けるには、`Title` と `Description` を含めてください。
+
+### AlertDialog
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `defaultOpen` | `boolean` | `false` | ダイアログを初期状態から開きます。 |
+| `open` | `boolean` | - | ダイアログの開閉状態を制御します。 |
+| `onOpenChange` | `AlertDialogProps['onOpenChange']` | - | 開閉状態とイベントの詳細を受け取ります。 |
+| `onOpenChangeComplete` | `(open: boolean) => void` | - | 開閉アニメーションの完了後に呼び出されます。 |
+
+### AlertDialog.Trigger
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `children` | `React.ReactNode` | - | `Button` など、単一のボタン要素を指定します。 |
+| `disabled` | `boolean` | `false` | トリガーからダイアログを開けないようにします。 |
+
+### AlertDialog.Popup
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | アイコンと確定アクションの色を設定します。 |
+| `initialFocus` | `AlertDialogPopupProps['initialFocus']` | - | 開いたときのフォーカスを上書きします。指定がなければ Base UI の既定動作を使います。 |
+| `finalFocus` | `AlertDialogPopupProps['finalFocus']` | - | 閉じたときのフォーカス復帰先を上書きします。 |
+
+### AlertDialog.Close
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `variant` | `'elevated'` \| `'fill'` \| `'ghost'` \| `'link'` \| `'outline'` \| `'secondary'` | `'outline'` | キャンセルボタンの視覚スタイルです。 |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | キャンセルボタンの色です。 |
+| `size` | `'extraSmall'` \| `'small'` \| `'medium'` \| `'large'` | `'medium'` | キャンセルボタンのサイズです。 |
+| `disabled` | `boolean` | `false` | 操作を無効にします。 |
+
+### AlertDialog.Confirm
+
+Confirm はダイアログをすぐに閉じます。ビジネスアクションを実行したり、`onClick` の Promise を待ったりはしません。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `onClick` | `AlertDialogConfirmProps['onClick']` | - | ボタンが操作されたときにアクションを実行します。 |
+| `disabled` | `boolean` | `false` | 確定操作を無効にします。 |
+| `children` | `React.ReactNode` | - | 確定操作を説明するラベルです。 |
+
+`Title` と `Description` は対応する Base UI プロパティを受け取ります。`Header`、`Footer`、`Icon` はネイティブの `div` プロパティを受け取ります。

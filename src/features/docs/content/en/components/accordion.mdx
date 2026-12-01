@@ -1,0 +1,234 @@
+---
+title: Accordion
+description: A stacked set of headings that expand and collapse to reveal related content.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/accordion
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-accordion--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Accordion } from 'ixia-ui-react/accordion'
+```
+
+## Usage
+
+```tsx preview
+import { ShieldCheckIcon, UserIcon } from '@phosphor-icons/react';
+import { Accordion } from 'ixia-ui-react/accordion';
+
+<Accordion defaultValue={['account']} className="w-full">
+  <Accordion.Item value="account">
+    <Accordion.Header>
+      <Accordion.HeaderContent>
+        <Accordion.Icon><UserIcon aria-hidden="true" /></Accordion.Icon>
+        <Accordion.Title>Account details</Accordion.Title>
+        <Accordion.Subtitle>Manage your profile</Accordion.Subtitle>
+      </Accordion.HeaderContent>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>Update your name, email address, and profile photo.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item value="security">
+    <Accordion.Header>
+      <Accordion.HeaderContent>
+        <Accordion.Icon><ShieldCheckIcon aria-hidden="true" /></Accordion.Icon>
+        <Accordion.Title>Security</Accordion.Title>
+        <Accordion.Subtitle>Protect your account</Accordion.Subtitle>
+      </Accordion.HeaderContent>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>Manage your password and active sessions.</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## Ghost
+
+Use the `variant="ghost"` prop to render an accordion with a minimal, ghost-style appearance.
+
+
+```tsx preview
+<Accordion variant="ghost" className="w-full">
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Title>How do I check the status of my account?</Accordion.Title>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>Open your account settings to view your current status and any required actions.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Title>How can I keep my account secure?</Accordion.Title>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>Use a strong password and review your active sessions regularly.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Title>How do I update my contact details?</Accordion.Title>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>Open account settings to change your email address or phone number.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Title>Where can I get help with my account?</Accordion.Title>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>Contact support and include the email address linked to your account.</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## Tones
+
+Use the `tone` prop on each `Accordion.Item` to apply different visual styles.
+
+```tsx preview
+<Accordion className="w-full">
+  <Accordion.Item tone="brand">
+    <Accordion.Header><Accordion.Title>Brand</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>Brand guidelines and shared assets.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item tone="accent">
+    <Accordion.Header><Accordion.Title>Accent</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>Explore the latest workspace features.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item tone="neutral">
+    <Accordion.Header><Accordion.Title>Neutral</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>General workspace information.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item tone="error">
+    <Accordion.Header><Accordion.Title>Error</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>Review the errors in your latest import.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item tone="info">
+    <Accordion.Header><Accordion.Title>Info</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>Additional context for this setting.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item tone="success">
+    <Accordion.Header><Accordion.Title>Success</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>Your workspace backup is complete.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item tone="warning">
+    <Accordion.Header><Accordion.Title>Warning</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>Review the impact before changing this setting.</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## Sizes
+
+Use the `size` prop on each `Accordion.Item` to control its height and spacing.
+
+
+```tsx preview
+<Accordion className="w-full">
+  <Accordion.Item size="small">
+    <Accordion.Header><Accordion.Title>Small</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>Compact settings and secondary details.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item size="medium">
+    <Accordion.Header><Accordion.Title>Medium</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>The default item size.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item size="large">
+    <Accordion.Header><Accordion.Title>Large</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>Prominent sections and supporting details.</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## Multiple
+
+Expanded values are always an array, even when `multiple` is `false`.
+
+```tsx preview
+<Accordion multiple defaultValue={['email', 'push']} className="w-full">
+  <Accordion.Item value="email">
+    <Accordion.Header><Accordion.Title>Email notifications</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>Receive a daily summary by email.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item value="push">
+    <Accordion.Header><Accordion.Title>Push notifications</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>Receive updates on your device.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item value="sms" disabled>
+    <Accordion.Header><Accordion.Title>SMS notifications</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>Add a phone number to enable SMS notifications.</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## With an Icon and Subtitle
+
+```tsx preview
+import { InfoIcon } from '@phosphor-icons/react';
+
+<Accordion className="w-full">
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.HeaderContent>
+        <Accordion.Icon><InfoIcon aria-hidden="true" /></Accordion.Icon>
+        <Accordion.Title>Workspace settings</Accordion.Title>
+        <Accordion.Subtitle>Name and visibility</Accordion.Subtitle>
+      </Accordion.HeaderContent>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>Choose how your workspace appears to other members.</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## API Reference
+
+Accordion wraps [Base UI Accordion](https://base-ui.com/react/components/accordion). Use `hiddenUntilFound` when browser find-in-page should reveal matching content in closed panels.
+
+### Accordion
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'surface'` \| `'ghost'` | `'surface'` | Background treatment of the group. |
+| `withSeparator` | `boolean` | `true` | Adds separators between items. |
+| `multiple` | `boolean` | `false` | Allows multiple panels to stay open. |
+| `defaultValue` | `AccordionProps['defaultValue']` | - | Array of initially expanded item values. |
+| `value` | `AccordionProps['value']` | - | Array of expanded values in controlled mode. |
+| `onValueChange` | `AccordionProps['onValueChange']` | - | Receives the new array and event details. |
+| `disabled` | `boolean` | `false` | Disables interaction for all items. |
+| `hiddenUntilFound` | `boolean` | `false` | Keeps closed content searchable by the browser. |
+| `keepMounted` | `boolean` | `false` | Keeps closed panels in the DOM. |
+
+### Accordion.Item
+
+Item size and tone are independent; a disabled root disables every item.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `AccordionItemProps['value']` | Generated ID | Identifies the item for initial or controlled expansion. |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | Semantic color of the item. |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | Controls item typography and icon sizing. |
+| `disabled` | `boolean` | `false` | Disables this item. |
+| `onOpenChange` | `AccordionItemProps['onOpenChange']` | - | Receives the item's open state and event details. |
+
+### Accordion.Header
+
+The header renders an `h3`; use `render` to match the surrounding heading hierarchy.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `render` | `AccordionHeaderProps['render']` | - | Replaces the heading element, not its trigger. |
+| `children` | `React.ReactNode` | - | Label content and optional expand icon. |
+
+### Accordion.Panel
+
+Mounting props inherit from the root unless overridden on the panel; `hiddenUntilFound` takes precedence over `keepMounted`.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `hiddenUntilFound` | `boolean` | Inherited | Allows browser search to reveal this panel. |
+| `keepMounted` | `boolean` | Inherited | Keeps this panel mounted while closed. |
+| `children` | `React.ReactNode` | - | Collapsible content. |
+
+`HeaderContent`, `Title`, `Subtitle`, `Icon`, and `ExpandIcon` accept native `div` props. `ExpandIcon` supplies a chevron when no children are provided.

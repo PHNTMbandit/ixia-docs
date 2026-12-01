@@ -1,0 +1,48 @@
+---
+title: Popover
+description: A floating panel anchored to a trigger for rich content.
+baseUI: https://base-ui.com/react/components/popover
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/popover
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-popover--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Popover } from 'ixia-ui-react/popover'
+```
+
+## Usage
+
+```tsx preview
+<Popover>
+  <Popover.Trigger>Open details</Popover.Trigger>
+  <Popover.Panel side="bottom">
+    <Popover.Header>
+      <Popover.Title>Workspace access</Popover.Title>
+      <Popover.Description>Invite teammates to collaborate on this project.</Popover.Description>
+    </Popover.Header>
+    <Popover.Content>Invite teammates to this project.</Popover.Content>
+  </Popover.Panel>
+</Popover>
+```
+
+`Popover.Panel` handles the portal and popup positioning. Include a title and description to give the popup an accessible name and context.
+
+## API Reference
+
+`Popover` wraps Base UI Popover. Root and trigger props are inherited from [Base UI Popover](https://base-ui.com/react/components/popover); `Panel` forwards positioning props to its positioner.
+
+| Part / prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `Popover.defaultOpen` | `boolean` | `false` | Opens the popover initially when it is uncontrolled. |
+| `Popover.open` | `boolean` | - | Controls whether the popover is open. |
+| `Popover.onOpenChange` | `PopoverProps['onOpenChange']` | - | Called when the popover's open state changes. |
+| `Popover.Panel.elevation` | `'high'` \| `'low'` \| `'medium'` | `'medium'` | Sets the panel surface elevation. |
+| `Popover.Panel.sideOffset` | `PopoverPanelProps['sideOffset']` | `8` | Sets the distance between the trigger and panel. |
+| `Popover.Header` | `PopoverHeaderProps` | - | Groups the title and description. |
+| `Popover.Content` | `PopoverContentProps` | - | Holds the panel's body content. |
+| `Popover.Title` | `PopoverTitleProps` | - | Labels the popup for assistive technology. |
+| `Popover.Description` | `PopoverDescriptionProps` | - | Adds descriptive text associated with the popup. |
+| `Popover.Button` | `PopoverButtonProps` | - | Renders an Ixia `Button` inside the panel. |

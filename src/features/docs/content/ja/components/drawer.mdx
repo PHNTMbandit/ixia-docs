@@ -1,0 +1,57 @@
+---
+title: ドロワー
+description: 画面の端からスライドして表示されるパネルです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/drawer
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-drawer--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Drawer } from 'ixia-ui-react/drawer'
+```
+
+## 使い方
+
+```tsx preview
+<Drawer swipeDirection="right">
+  <Drawer.Trigger>
+    <Button>設定を開く</Button>
+  </Drawer.Trigger>
+  <Drawer.Popup>
+    <Drawer.Content>
+      <Drawer.Header>
+        <div>
+          <Drawer.Title>設定</Drawer.Title>
+          <Drawer.Description>ワークスペースの設定を管理します。</Drawer.Description>
+        </div>
+        <Drawer.Close>閉じる</Drawer.Close>
+      </Drawer.Header>
+      <p>通知は有効です。</p>
+    </Drawer.Content>
+  </Drawer.Popup>
+</Drawer>
+```
+
+ルートの既定は下から表示されるシート（`swipeDirection="down"`）です。`Drawer.Popup` がポータル、背景、ビューポートを提供します。アプリレイアウトのインデント効果を使う場合にのみ、ツリーを `Drawer.Provider` で囲んでください。
+
+## API リファレンス
+
+`Drawer` は Base UI Drawer をラップしています。ここに記載がない場合、各パーツは Base UI のプロパティを受け取ります。各ドロワーにはアクセシブルなタイトルまたは `aria-label` を指定してください。
+
+### `Drawer`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `swipeDirection` | `'down'` \| `'left'` \| `'right'` \| `'up'` | `'down'` | ドロワーが入ってくる画面の端と、閉じるためのスワイプ方向を設定します。 |
+| `defaultOpen` | `boolean` | `false` | 非制御モードでドロワーを初期状態から開きます。 |
+| `open` | `boolean` | - | ドロワーの開閉状態を制御します。 |
+
+### `Drawer.Popup`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `className` | `string` | - | ポップアップパネルにクラスを追加します。 |
+
+`Drawer.Provider` は子要素を Base UI Provider と Indent で囲みます。`Drawer.Content` ではスワイプ操作を妨げずにテキストを選択できます。`Title` と `Description` はダイアログのアクセシブルな名前と説明になります。詳しくは [Base UI API リファレンス](https://base-ui.com/react/components/drawer#api-reference)を参照してください。

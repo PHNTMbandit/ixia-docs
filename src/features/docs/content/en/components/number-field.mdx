@@ -1,0 +1,43 @@
+---
+title: Number Field
+description: An input for entering and stepping numeric values.
+baseUI: https://base-ui.com/react/components/number-field
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-number-field--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { NumberField } from 'ixia-ui-react/number-field'
+```
+
+## Usage
+
+```tsx preview
+<NumberField label="Quantity" defaultValue={2} min={0} max={10} step={1} />
+```
+
+The field includes increment/decrement buttons and supports keyboard stepping and pointer scrubbing. Use `label` to name the input; without it the input receives the generic accessible name “Number value.”
+
+## API Reference
+
+`NumberField` wraps Base UI's [Number Field](https://base-ui.com/react/components/number-field), with built-in input, steppers, and optional scrub label. Children, when provided, appear as a suffix after the input.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | — | Visible field label and accessible input name. |
+| `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | Input and stepper size. |
+| `variant` | `'ghost'` \| `'primary'` \| `'secondary'` | `'primary'` | Input group surface style. |
+| `value` | `number` \| `null` | — | Controlled numeric value. |
+| `defaultValue` | `number` | — | Initial uncontrolled value. |
+| `onValueChange` | `(value: number \| null, eventDetails: NumberField.Root.ChangeEventDetails) => void` | — | Called when the value changes. |
+| `min` | `number` | — | Inclusive lower bound. |
+| `max` | `number` | — | Inclusive upper bound. |
+| `step` | `number` \| `'any'` | `1` | Increment/decrement amount. |
+| `disabled` | `boolean` | `false` | Disables the whole field. |
+| `disableInput` | `boolean` | `false` | Disables text editing while leaving the stepper controls available. |
+| `children` | `React.ReactNode` | — | Optional suffix displayed after the input. |
+| `className` | `string` | — | Adds CSS classes to the root. |
+
+The root also accepts Base UI Number Field props, including `format`, `locale`, `smallStep`, `largeStep`, and `allowWheelScrub`. Out-of-range values are marked invalid automatically when `min` or `max` is set.

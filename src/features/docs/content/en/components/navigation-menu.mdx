@@ -1,0 +1,51 @@
+---
+title: Navigation Menu
+description: A collection of links with optional dropdown panels for site navigation.
+baseUI: https://base-ui.com/react/components/navigation-menu
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-navigation-menu--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { NavigationMenu } from 'ixia-ui-react/navigation-menu'
+```
+
+## Usage
+
+```tsx preview
+<NavigationMenu>
+  <NavigationMenu.List>
+    <NavigationMenu.Item>
+      <NavigationMenu.Trigger>Resources</NavigationMenu.Trigger>
+      <NavigationMenu.Content>
+        <NavigationMenu.ContentLink>
+          <NavigationMenu.Link href="/guides">Guides</NavigationMenu.Link>
+        </NavigationMenu.ContentLink>
+      </NavigationMenu.Content>
+    </NavigationMenu.Item>
+    <NavigationMenu.Item>
+      <NavigationMenu.Link href="/about">About</NavigationMenu.Link>
+    </NavigationMenu.Item>
+  </NavigationMenu.List>
+  <NavigationMenu.Popup />
+</NavigationMenu>
+```
+
+Keep `NavigationMenu.Popup` as a sibling of `NavigationMenu.List`; it supplies the shared portal and floating viewport for the menu content. `NavigationMenu.ContentLink` is a styled `div`, so place an actual `NavigationMenu.Link` inside it when the card should navigate.
+
+## API Reference
+
+`NavigationMenu` wraps Base UI's [Navigation Menu](https://base-ui.com/react/components/navigation-menu). Root and structural parts accept their corresponding Base UI props.
+
+| Part / prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `NavigationMenu` `defaultValue` | `Value` \| `null` | `null` | Initially open item in uncontrolled mode. |
+| `NavigationMenu.Trigger` `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | Trigger size. |
+| `NavigationMenu.Trigger` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | Trigger color treatment. |
+| `NavigationMenu.Link` `size` | `'large'` \| `'medium'` \| `'small'` | `'medium'` | Top-level link size. |
+| `NavigationMenu.Link` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | Top-level link color treatment. |
+| `NavigationMenu.ContentLink` `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | Card surface color treatment. |
+
+`NavigationMenu.Link` renders an anchor and supports Base UI link props such as `href` and `active`; the `active` state identifies the current page.

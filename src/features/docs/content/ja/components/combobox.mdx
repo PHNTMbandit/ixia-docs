@@ -1,0 +1,100 @@
+---
+title: コンボボックス
+description: 入力欄とリストを組み合わせ、選択肢の絞り込みと選択を行います。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/combobox
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-combobox--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Combobox } from 'ixia-ui-react/combobox'
+```
+
+## 使い方
+
+```tsx preview
+<Combobox items={['りんご', 'バナナ', 'オレンジ']}>
+  <Combobox.Input aria-label="果物" placeholder="果物を選択" />
+  <Combobox.Popup>
+    <Combobox.Empty>果物が見つかりません。</Combobox.Empty>
+    <Combobox.List>
+      {(fruit) => (
+        <Combobox.Item key={fruit} value={fruit}>
+          {fruit}
+        </Combobox.Item>
+      )}
+    </Combobox.List>
+  </Combobox.Popup>
+</Combobox>
+```
+
+`Combobox.Popup` はポータルと位置調整を自動で提供します。文字を入力して絞り込み、矢印キーで選択肢を移動し、Enter キーで選択、Escape キーで閉じます。Combobox は定義済みの選択肢向けであり、自由入力検索には使いません。任意のテキストを有効にする場合は Autocomplete を使用してください。
+
+## ポップアップ内の入力欄
+
+```tsx preview
+<Combobox items={['りんご', 'バナナ', 'オレンジ']}>
+  <Combobox.Trigger placeholder="果物を選択" />
+  <Combobox.Popup>
+    <Combobox.Input inline aria-label="果物を絞り込み" placeholder="入力して絞り込み" />
+    <Combobox.Empty>果物が見つかりません。</Combobox.Empty>
+    <Combobox.List>
+      {(fruit) => (
+        <Combobox.Item key={fruit} value={fruit}>
+          {fruit}
+        </Combobox.Item>
+      )}
+    </Combobox.List>
+  </Combobox.Popup>
+</Combobox>
+```
+
+このパターンでは `Combobox.Trigger` がアクセシブルな選択コントロールです。`Combobox.Input` はポップアップが開いてから選択肢を絞り込みます。
+
+## API リファレンス
+
+ここに記載がない場合、ルートと各パーツは Base UI Combobox のプロパティを受け取ります。`Combobox.Input` は既定でクリアと展開のコントロールを表示し、`Combobox.Popup` はポータル経由でレンダーします。
+
+### `Combobox`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `items` | `readonly any[] \| ComboboxItemCollection<unknown, any>` | - | リストに表示する選択肢を指定します。 |
+| `multiple` | `boolean` | `false` | 複数の選択肢を選べるようにします。 |
+| `value` | `unknown \| null` | - | 選択値を制御します。 |
+| `defaultValue` | `unknown \| null` | - | 非制御モードで初期選択する値を設定します。 |
+
+### `Combobox.Input`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `variant` | `'ghost'` \| `'outline'` \| `'primary'` \| `'secondary'` | `'primary'` | 入力フィールドの表面スタイルを設定します。 |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | 入力フィールドのサイズを設定します。 |
+| `inline` | `boolean` | `false` | ポップアップ内で使うインライン入力をレンダーします。 |
+
+### `Combobox.Trigger`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | - | 未選択時の値を表示し、トリガーのアクセシブルな名前にもなります。 |
+
+### `Combobox.Popup`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `sideOffset` | `number` | `20` | 入力欄からの距離を設定します。 |
+| `className` | `string` | - | 位置調整要素にクラスを追加します。 |
+
+### `Combobox.List` と `Combobox.Item`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `List.children` | `React.ReactNode` \| `((item: unknown) => React.ReactNode)` | - | ルートから渡された項目をレンダーします。 |
+| `Item.value` | `unknown` | - | 選択肢を識別します。必須です。 |
+| `Item.children` | `React.ReactNode` | - | 表示する選択肢のラベルを指定します。 |
+
+`Combobox.Empty` は Base UI Empty のプロパティを受け取り、絞り込み結果がない場合に子要素を表示します。詳しくは [Base UI API リファレンス](https://base-ui.com/react/components/combobox#api-reference)を参照してください。
+
+その他のパーツには `Chip`、`Chips`、`Collection`、`Group`、`GroupLabel`、`Status`、`Value`、`VirtualizedList` があります。その他のプロパティは Base UI に準じます。

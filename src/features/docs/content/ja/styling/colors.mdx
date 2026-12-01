@@ -1,0 +1,577 @@
+---
+title: カラー
+category: Styling
+description: Ixia UI のセマンティックカラー・トークンとプリミティブスケール。OKLCH で設計し、APCA と WCAG によるコントラスト検証を行っています。
+order: 0
+---
+
+import { createElement } from 'react'
+import { HighlightedCode } from './src/features/docs/components/highlighted-code'
+
+Ixia UI では色相ではなく用途に基づいて色を定義します。`brand`、`accent`、`neutral` と 4 つのステータスカラーという少数のセマンティックロールで、ほとんどのインターフェースのニーズをカバーできます。各ロールでは共通のトークンセットを利用できます。用途に合ったトークンを選ぶと、ライト／ダークモードや現在の[カラーパレット](/docs/styling/colors)に応じて色が切り替わります。
+
+すべての色は OKLCH で設計し、主なコントラスト評価方法として APCA を用い、補助的に WCAG 2.x でも確認しています。設計では、アクセシビリティ、意味の分かりやすさ、視覚的な一貫性、Ixia らしさ、美しさの順に重視しています。
+
+> このページの色見本は実際に連動します。ヘッダーでテーマやパレットを切り替えると、色見本も更新されます。
+
+## ブランド
+
+ブランドカラーは製品のアイデンティティを表します。主要なアクションやフォーカスリングなど、重要な場面で控えめに使い、印象を保ちましょう。デフォルトの Maculata パレットでは、_Ixia maculata_ のアプリコットコーラル色の花びらに着想を得た `orange` スケールを使用します。
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="brand" />
+</ColorSwatches>
+
+## アクセント
+
+アクセントカラーは、補助的な強調やハイライトに使います。デフォルトのパレットでは、ブランドカラーを引き立てる翡翠色として、_Ixia viridiflora_ に由来する `teal` を使用します。
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="accent" />
+</ColorSwatches>
+
+## ニュートラル
+
+ニュートラルカラーは、デフォルトのボタン、入力欄、タグ、テーブルのヘッダーなど、強調度の低い UI の基盤です。温かみのあるストーン系のスケールを使用します。塗りつぶしのニュートラルなコントロールは、ライトモードではほぼ黒、ダークモードではほぼ白になります。
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="neutral" />
+</ColorSwatches>
+
+## 成功
+
+成功を表す色は、確認、完了状態、有効な入力を示します。アクセントの `teal` と明確に区別できる `green` を使用します。
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="success" />
+</ColorSwatches>
+
+## 情報
+
+情報色は、役立つものの重要度が高くない情報を示します。アクセントカラーや成功色とは異なる `blue` を使用します。
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="info" />
+</ColorSwatches>
+
+## 警告
+
+警告色は、注意が必要な状況を示します。オレンジはブランドカラー用に確保し、黄土色の `amber` を使用します。
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="warning" />
+</ColorSwatches>
+
+## エラー
+
+エラー色は、失敗や破壊的なアクションを示します。ブランドカラーとは色相を分け、深紅の `red` を使用します。
+
+<ColorSwatches>
+  <ColorSwatches.Role tone="error" />
+</ColorSwatches>
+
+## ロールトークン
+
+すべてのトーンで同じトークンを利用でき、`{utility}-{tone}-{token}` の形式で指定します。例: `bg-success-container`、`text-error-on-container`。
+
+| トークン             | 用途                                                                                |
+| -------------------- | ----------------------------------------------------------------------------------- |
+| `default`            | 塗りつぶしコントロールの強い塗り。色付きのテキストやアイコン                            |
+| `muted`              | `default` のホバー／押下時の塗り。補助的な色付きテキストやアイコン                       |
+| `on-default`         | `default` と `muted` 上のラベルやアイコン                                               |
+| `container-low`      | テーブルヘッダーなどに使う、控えめな色付き背景                                          |
+| `container`          | 色付きのサーフェス、セカンダリボタン、淡いバッジ、透明なコントロールのホバー状態          |
+| `container-high`     | セカンダリボタンのホバー、塗りつぶしトグルグループ、メニュー項目などの強いハイライト      |
+| `on-container`       | すべてのコンテナレベル上の主要なテキストやアイコン                                      |
+| `on-container-muted` | コンテナ上の補助的なテキスト                                                            |
+| `border`             | 装飾的な輪郭線や区切り線                                                                |
+| `border-strong`      | コントロールの輪郭など、意味のある境界線（APCA Lc ≥ 30、WCAG ≥ 3:1）                    |
+| `shadow`             | 色味のある装飾的な影                                                                    |
+
+透明なコントロールと常時表示する色付きサーフェスは `container` を共有するため、この値を変更すると両方に影響します。コントロールがすでに `container` 上にある場合は、ホバー状態に `container-high` を使います。塗りつぶしのコントロールでは、代わりにホバー時に `muted` を使います。
+
+### スケールの段階
+
+有彩色のロール（`brand`、`accent`、`success`、`info`、`warning`、`error`）は共通の段階パターンを使い、スケールだけが異なります。
+
+| トークン             | ライト     | ダーク        |
+| -------------------- | ---------- | ------------- |
+| `default`            | 600        | 400           |
+| `muted`              | 700        | 300           |
+| `on-default`         | `white`    | `neutral-950` |
+| `container-low`      | `white`    | `neutral-950` |
+| `container`          | 100        | 950           |
+| `container-high`     | 200        | 900           |
+| `on-container`       | 900        | 100           |
+| `on-container-muted` | 700        | 300           |
+| `border`             | 300        | 700           |
+| `border-strong`      | 500        | 500           |
+| `shadow`             | 700（25%） | 400（35%）    |
+
+ニュートラルなコントロールのホバー状態を視認できる範囲で控えめにするため、`neutral` には独自の対応関係があります。
+
+| トークン             | ライト        | ダーク                                 |
+| -------------------- | ------------- | -------------------------------------- |
+| `default`            | `neutral-900` | `neutral-50`                           |
+| `muted`              | `neutral-700` | `neutral-200`                          |
+| `on-default`         | `white`       | `neutral-950`                          |
+| `container-low`      | `neutral-100` | `neutral-900`                          |
+| `container`          | `neutral-200` | `neutral-800` と `neutral-900` の混合 |
+| `container-high`     | `neutral-300` | `neutral-800` と `neutral-700` の混合 |
+| `on-container`       | `neutral-900` | `neutral-50`                           |
+| `on-container-muted` | `neutral-700` | `on-surface-muted` と同じ               |
+| `border`             | `neutral-400` | `neutral-600`                          |
+| `border-strong`      | `neutral-500` | `neutral-500`                          |
+
+## サーフェス
+
+サーフェスは、コンテンツを配置するニュートラルなレイヤーです。ライトモードでは、浮き上がったレイヤーは白で、境界線や影によって区別されます。ダークモードでは、レイヤーごとに一段ずつ明るくなります。
+
+<ColorSwatches>
+  <ColorSwatches.Item name="surface-background" on="on-surface" />
+  <ColorSwatches.Item name="surface" on="on-surface" />
+  <ColorSwatches.Item name="surface-2" on="on-surface" />
+  <ColorSwatches.Item name="surface-3" on="on-surface" />
+  <ColorSwatches.Item name="surface-low" on="on-surface" />
+  <ColorSwatches.Item name="surface-inverse" on="on-surface-inverse" />
+</ColorSwatches>
+
+| トークン             | ライト        | ダーク        | 用途                                    |
+| -------------------- | ------------- | ------------- | --------------------------------------- |
+| `surface-background` | `neutral-50`  | `neutral-950` | ページの背景                            |
+| `surface`            | `white`       | `neutral-900` | カードやパネル                          |
+| `surface-2`          | `white`       | `neutral-800` | ポップオーバー、メニュー、入れ子のレイヤー |
+| `surface-3`          | `white`       | `neutral-700` | 最も高く浮き上がったレイヤー            |
+| `surface-low`        | `neutral-200` | `black`       | 溝やトラックなど、くぼんだ領域          |
+| `surface-inverse`    | `neutral-900` | `neutral-100` | ツールチップなど、コントラストの高い要素 |
+
+## 前景色
+
+テキストカラーは、主要なものから無効状態までの階層を形成します。`surface-inverse` 上では `on-surface-inverse` を使います。
+
+<ColorSwatches>
+  <ColorSwatches.Item kind="text" name="on-surface" />
+  <ColorSwatches.Item kind="text" name="on-surface-variant" />
+  <ColorSwatches.Item kind="text" name="on-surface-muted" />
+  <ColorSwatches.Item kind="text" name="on-surface-disabled" />
+</ColorSwatches>
+
+| トークン              | ライト        | ダーク                                 | 用途                                   |
+| --------------------- | ------------- | -------------------------------------- | -------------------------------------- |
+| `on-surface`          | `neutral-900` | `neutral-50`                           | 本文や見出し                            |
+| `on-surface-variant`  | `neutral-700` | `neutral-300`                          | 補助的なテキスト                        |
+| `on-surface-muted`    | `neutral-600` | `neutral-400` と `neutral-300` の混合   | ヒント、キャプション、プレースホルダー  |
+| `on-surface-disabled` | `neutral-400` | `neutral-600`                          | 無効状態のテキスト（重要な情報には使わない） |
+| `on-surface-inverse`  | `neutral-50`  | `neutral-900`                          | `surface-inverse` 上のテキスト          |
+
+ダークモードの `surface-3` 上では、`on-surface-variant` と `on-surface-muted` のテキストは推奨する APCA 目標を下回ります。本文や小さくても重要なラベルには `on-surface` を使ってください。
+
+## 境界線とフォーカス
+
+<ColorSwatches>
+  <ColorSwatches.Item kind="border" name="border" />
+  <ColorSwatches.Item kind="border" name="border-strong" />
+  <ColorSwatches.Item kind="border" name="surface-focus-ring" />
+</ColorSwatches>
+
+| トークン             | ライト                  | ダーク                  | 用途                         |
+| -------------------- | ----------------------- | ----------------------- | ---------------------------- |
+| `border`             | `neutral-200`           | `neutral-800`           | 装飾的な境界線、区切り線     |
+| `border-strong`      | `neutral-400`           | `neutral-700`           | より強い境界線               |
+| `surface-focus-ring` | `brand-default` と同じ  | `brand-default` と同じ  | フォーカスの輪郭             |
+
+`border` は装飾用であり、境界に 3:1 のコントラストを保証するものではありません。輪郭線だけでコントロールを識別させる場合は、`*-border-strong` トークンを使ってください。
+
+## その他
+
+<ColorSwatches>
+  <ColorSwatches.Item name="scrim" />
+  <ColorSwatches.Item name="shadow" />
+  <ColorSwatches.Item name="shadow-strong" />
+</ColorSwatches>
+
+| トークン        | ライト               | ダーク         | 用途                             |
+| --------------- | -------------------- | -------------- | -------------------------------- |
+| `scrim`         | `neutral-950`（80%） | `black`（80%） | ダイアログの背後の背景           |
+| `shadow`        | `neutral-950`（30%） | `black`（40%） | デフォルトの影色                 |
+| `shadow-strong` | `neutral-950`（45%） | `black`（60%） | 高く浮き上がったレイヤーの影     |
+
+## プリミティブ
+
+セマンティックトークンは、`50` から `950` までの 16 段階のプリミティブスケールを基にしています。プリミティブはライト／ダークモードで変化せず、Tailwind のユーティリティも生成されません。トークンを定義するときは、`var(--teal-600)` のように CSS 変数として参照してください。`white` と `black` も利用できます。
+
+<PrimitivePalette>
+  <PrimitivePalette.Steps />
+  <PrimitivePalette.Scale family="neutral" />
+  <PrimitivePalette.Scale family="red" />
+  <PrimitivePalette.Scale family="orange" />
+  <PrimitivePalette.Scale family="amber" />
+  <PrimitivePalette.Scale family="yellow" />
+  <PrimitivePalette.Scale family="lime" />
+  <PrimitivePalette.Scale family="green" />
+  <PrimitivePalette.Scale family="emerald" />
+  <PrimitivePalette.Scale family="teal" />
+  <PrimitivePalette.Scale family="cyan" />
+  <PrimitivePalette.Scale family="sky" />
+  <PrimitivePalette.Scale family="blue" />
+  <PrimitivePalette.Scale family="indigo" />
+  <PrimitivePalette.Scale family="violet" />
+  <PrimitivePalette.Scale family="pink" />
+  <PrimitivePalette.Scale family="rose" />
+</PrimitivePalette>
+
+すべての有彩色スケールでは同じ段階に同じ OKLCH 明度を使用するため、どの色相でも各段階のコントラストはほぼ同じです。`error` を `warning` に、またはブランドカラーをアクセントカラーに置き換えても、テキストの読みやすさを保てます。
+
+| 段階 | 明度      | 用途                                                                   |
+| ---: | --------: | ---------------------------------------------------------------------- |
+|   50 |     97.5% | ごく淡い装飾用の背景                                                   |
+|  100 |     94.8% | 明るいコンテナやアラート。ダークモードの 900～950 上のテキスト          |
+|  200 |     90.5% | より強い明るいコンテナ。ダークモードの本文                             |
+|  300 |     83.5% | ライトモードの装飾的な境界線。ダークモードのホバー塗りや控えめなテキスト |
+|  400 |     79.0% | ダークモードの塗りや色付きテキスト。ライトモードでは装飾用途のみ         |
+|  500 |     64.5% | 明るい背景上の強い境界線、アイコン、チャート、大きなテキスト（本文には不適） |
+|  600 |     54.0% | 白いラベルを載せるライトモードの塗り。色付きの UI テキスト             |
+|  700 |     48.0% | ライトモードのホバー塗りや補助的な色付きテキスト。ダークモードの境界線   |
+|  800 |     40.5% | 明るい背景上の強いテキストや強調                                       |
+|  900 |     33.5% | 明るいコンテナ上のテキスト。ダークモードの `container-high` コンテナ    |
+|  950 |     26.0% | ダークモードのコンテナや控えめな色味                                   |
+
+例外となるスケールが 2 つあります。
+
+- **`neutral`** は独自の幅広い明度段階（98.6%～18%）を持ち、4 種類のダークサーフェスと明確なテキスト階層を実現します。
+- **`yellow`** は 400～500 が実際に黄色に見えるよう明度を高くしています。明るいサーフェス上でテキストに使える段階は 600 ではなく 700 です。`yellow-500` は塗りとして使い、テキストには `neutral-950` を使用してください。白地のテキスト色としては使わないでください。
+
+原則として、明るいサーフェス上のテキストには 50～400 の段階（または `yellow-500` と `yellow-600`）を使わず、暗いサーフェス上のテキストには 500～950 の段階を使わないでください。
+
+## アクセシビリティ
+
+コントラスト目標には APCA の絶対明度コントラスト（Lc）を使用します。目標値はトークン名ではなく、実際のフォントサイズと太さによって決まります。
+
+|  Lc | 用途                                                                        |
+| --: | --------------------------------------------------------------------------- |
+|  90 | 小さなテキスト: 14px レギュラー。本文で推奨                                |
+|  75 | 18px レギュラーの本文、16px ミディアムまたは 14px ボールドの UI テキスト     |
+|  60 | 本文以外の UI テキスト: 16px ボールド、18px セミボールド、24px レギュラー    |
+|  45 | 本文以外の見出し: 24px ボールドまたは 36px レギュラー                        |
+|  30 | 非テキスト: コントロールの境界、フォーカスリング、意味のあるアイコン（WCAG 3:1 も満たす） |
+|  15 | 意味を持たない装飾的な区切り線や輪郭線                                      |
+
+対応するテキストの組み合わせは WCAG AA 4.5:1 も満たし、意味のある非テキスト境界は 3:1 を満たします。これらはスクリーニング用の目標値であり、すべてのフォントや閲覧条件での保証ではありません。16px で合格する組み合わせでも、10px のラベルに安全とは限りません。実際に使用する組み合わせを確認してください。
+
+色相だけに頼らないでください。ステータスカラーにはアイコンやラベルを組み合わせましょう。特に、Hogarth のゴールドと `warning`、Monadelpha のインディゴと `info` のように、ブランドカラーとステータスカラーの色相が近いパレットでは重要です。
+
+## カラーの使用
+
+マークアップでは、トークンユーティリティを使います。
+
+export const snippet1Code = `<div className="bg-surface-background text-on-surface">
+  <button className="bg-brand-default text-brand-on-default hover:bg-brand-muted">
+    続ける
+  </button>
+  <p className="rounded-md bg-warning-container p-md text-warning-on-container">
+    トライアルはあと 3 日で終了します。
+  </p>
+</div>`
+
+export const snippet1Items = [
+  {
+    id: 'code',
+    label: 'コード',
+    name: 'colors-1.tsx',
+    code: snippet1Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet1Code }),
+  },
+]
+
+<CodeBlock items={snippet1Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+CSS では `--ixia-*` 変数を直接参照します。
+
+export const snippet2Code = `.callout {
+  background: var(--ixia-info-container);
+  color: var(--ixia-info-on-container);
+  border: 1px solid var(--ixia-info-border);
+}`
+
+export const snippet2Items = [
+  {
+    id: 'code',
+    label: 'コード',
+    name: 'colors-2.css',
+    code: snippet2Code,
+    content: createElement(HighlightedCode, { language: 'css', code: snippet2Code }),
+  },
+]
+
+<CodeBlock items={snippet2Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+コンポーネントでは色のクラスの代わりに `tone` プロパティを指定します。各バリアントや状態に合ったトークンが選択されます。
+
+export const snippet3Code = `<Button tone="brand">保存</Button>
+<Button tone="neutral" variant="outline">キャンセル</Button>
+<Button tone="error" variant="ghost">削除</Button>`
+
+export const snippet3Items = [
+  {
+    id: 'code',
+    label: 'コード',
+    name: 'colors-3.tsx',
+    code: snippet3Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet3Code }),
+  },
+]
+
+<CodeBlock items={snippet3Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+## カラーのカスタマイズ
+
+トークン値では `light-dark()` を使うため、1 つの宣言で両方のモードに対応できます。モードを選ぶには `<html>` に `data-theme="light"` または `data-theme="dark"` を設定します。設定しない場合は、ブラウザーのカラースキームが使われます。詳しくは[ダークテーマ](/docs/styling/dark-mode)を参照してください。
+
+ブランドカラーとアクセントカラーを全体的に変更するには、[カラーパレット](/docs/styling/colors)を使用するか、新しく作成します。個々のトークンを調整するには、スタイルをインポートした後に `--ixia-*` 変数を上書きし、同じスコープ内で対応する `--color-*` エイリアスも再バインドします。そうしないと、エイリアスが外側の値を基にすでに解決されている場合があります。
+
+export const snippet4Code = [
+  "@import 'ixia-ui-react/styles';",
+  '',
+  ':root {',
+  '  --ixia-brand-container: light-dark(var(--orange-200), var(--orange-900));',
+  '  --ixia-brand-on-container: light-dark(var(--orange-950), var(--orange-50));',
+  '',
+  '  --color-brand-container: var(--ixia-brand-container);',
+  '  --color-brand-on-container: var(--ixia-brand-on-container);',
+  '}',
+].join('\n')
+
+export const snippet4Items = [
+  {
+    id: 'code',
+    label: 'コード',
+    name: 'colors-4.css',
+    code: snippet4Code,
+    content: createElement(HighlightedCode, { language: 'css', code: snippet4Code }),
+  },
+]
+
+<CodeBlock items={snippet4Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+他のトークンから参照されているトークンを上書きする場合は、それらのトークンも再バインドしてください。たとえば、フォーカスリングは `brand-default` に連動します。
+
+独自の色を追加するには、プリミティブを使って定義し、`@theme inline` で Tailwind に公開します。
+
+export const snippet5Code = [
+  ':root {',
+  '  --ixia-highlight: light-dark(var(--violet-100), var(--violet-950));',
+  '  --ixia-on-highlight: light-dark(var(--violet-900), var(--violet-100));',
+  '}',
+  '',
+  '@theme inline {',
+  '  --color-highlight: var(--ixia-highlight);',
+  '  --color-on-highlight: var(--ixia-on-highlight);',
+  '}',
+].join('\n')
+
+export const snippet5Items = [
+  {
+    id: 'code',
+    label: 'コード',
+    name: 'colors-5.css',
+    code: snippet5Code,
+    content: createElement(HighlightedCode, { language: 'css', code: snippet5Code }),
+  },
+]
+
+<CodeBlock items={snippet5Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+その後は、他のトークンと同じように `bg-highlight text-on-highlight` として使えます。新しいテキストとサーフェスの組み合わせは、両方のモードでコントラストを確認してください。
+
+
+## カラーパレット
+
+## 組み込みパレット
+
+| パレット    | 値            | ブランド             | アクセント           |
+| ----------- | ------------- | -------------------- | -------------------- |
+| Hogarth     | `hogarth`     | クリームゴールド     | カーマインローズ     |
+| Mabel       | `mabel`       | セリーズローズ       | ジェイド             |
+| Maculata    | `maculata`    | アプリコットコーラル | ジェイド             |
+| Monadelpha  | `monadelpha`  | ブルーバイオレット   | ターコイズティール   |
+| Venus       | `venus`       | オーキッドマゼンタ   | リーフエメラルド     |
+| Viridiflora | `viridiflora` | ジェイド             | アプリコットコーラル |
+
+Maculata がデフォルトで、パレットが選択されていない場合はそのカラーが適用されます。パレットが変更するのは `brand` と `accent` のトーンだけです。ニュートラル、ステータス、サーフェスのカラーは変わらないため、どのパレットでも一貫したコントラストが保たれます。各パレットはライトとダークの両方の値を定義しているので、[ダークテーマ](/docs/styling/dark-mode) とも自動的に連動します。
+
+## パレットを使う
+
+1. 使用するパレットのスタイルシートをベーススタイルの後にインポートします。
+
+export const paletteSnippet1Code = `@import 'ixia-ui-react/styles';
+@import 'ixia-ui-react/themes/venus';
+@import 'ixia-ui-react/themes/viridiflora';`
+
+export const paletteSnippet1Items = [
+  {
+    id: 'code',
+    label: 'コード',
+    name: 'color-palettes-1.css',
+    code: paletteSnippet1Code,
+    content: createElement(HighlightedCode, { language: 'css', code: paletteSnippet1Code }),
+  },
+]
+
+<CodeBlock items={paletteSnippet1Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+2. ルート要素に `data-brand` を設定します。
+
+export const paletteSnippet2Code = `<html data-brand="venus">`
+
+export const paletteSnippet2Items = [
+  {
+    id: 'code',
+    label: 'コード',
+    name: 'color-palettes-2.tsx',
+    code: paletteSnippet2Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: paletteSnippet2Code }),
+  },
+]
+
+<CodeBlock items={paletteSnippet2Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+コンポーネントや、`bg-brand-default`、`text-accent-default` などのトークンユーティリティはすぐに更新されます。
+
+## パレットの適用範囲を限定する
+
+`data-brand` はどの要素にも使えます。マーケティングバナーやテナントのワークスペースなど、特定のセクションだけをページの他の部分とは異なるパレットで表示したいときに使います。
+
+export const paletteSnippet3Code = `<section data-brand="viridiflora">
+  <Button tone="brand">Viridiflora を使用</Button>
+</section>`
+
+export const paletteSnippet3Items = [
+  {
+    id: 'code',
+    label: 'コード',
+    name: 'color-palettes-3.tsx',
+    code: paletteSnippet3Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: paletteSnippet3Code }),
+  },
+]
+
+<CodeBlock items={paletteSnippet3Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+このページ上部のカードもこの方法を使っており、各カードが独自の `data-brand` を設定しています。
+
+## 実行時にパレットを切り替える
+
+属性を変更するとパレットが切り替わります。ユーザーが選べる場合は選択を保存してください。
+
+export const paletteSnippet4Code = `function setPalette(palette: string) {
+  document.documentElement.dataset.brand = palette
+  localStorage.setItem('color-palette', palette)
+}`
+
+export const paletteSnippet4Items = [
+  {
+    id: 'code',
+    label: 'コード',
+    name: 'color-palettes-4.ts',
+    code: paletteSnippet4Code,
+    content: createElement(HighlightedCode, { language: 'ts', code: paletteSnippet4Code }),
+  },
+]
+
+<CodeBlock items={paletteSnippet4Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+サーバーレンダリングのアプリでは、パレットを Cookie に保存してサーバー側で `data-brand` をレンダリングし、デフォルトカラーが一瞬表示されるのを防ぎます。このサイトのヘッダーにあるパレットセレクターもその方法で動作しています。試してみて、ドキュメント全体で各パレットをプレビューしてください。
+
+## カスタムパレットを作る
+
+パレットは、ある `data-brand` の値に対して `--ixia-brand-*` と `--ixia-accent-*` の変数を再定義する CSS ファイルです。Tailwind のカラーユーティリティが参照する `--color-*` 変数は宣言された場所で解決されるため、同じセレクター内で再バインドしてください。
+
+export const paletteSnippet5Code = [
+  "[data-brand='ocean'] {",
+  '  --ixia-brand-default: light-dark(var(--blue-600), var(--blue-400));',
+  '  --ixia-brand-on-default: light-dark(var(--white), var(--neutral-950));',
+  '  --ixia-brand-container: light-dark(var(--blue-100), var(--blue-950));',
+  '  /* …すべてのブランド／アクセントロールを定義 */',
+  '',
+  '  --ixia-surface-focus-ring: var(--ixia-brand-default);',
+  '  --color-surface-focus-ring: var(--ixia-surface-focus-ring);',
+  '  --color-brand-default: var(--ixia-brand-default);',
+  '  --color-brand-on-default: var(--ixia-brand-on-default);',
+  '  --color-brand-container: var(--ixia-brand-container);',
+  '  /* …すべての --color-brand-* と --color-accent-* 変数を再バインド */',
+  '}',
+].join('\n')
+
+export const paletteSnippet5Items = [
+  {
+    id: 'code',
+    label: 'コード',
+    name: 'color-palettes-5.css',
+    code: paletteSnippet5Code,
+    content: createElement(HighlightedCode, { language: 'css', code: paletteSnippet5Code }),
+  },
+]
+
+<CodeBlock items={paletteSnippet5Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+`ixia-ui-react/themes` にある組み込みパレットのファイルが完全なリファレンスです。一つをコピーして色相を変更してください。ベーススタイルシートは `neutral`、`red`、`orange`、`amber`、`yellow`、`lime`、`green`、`emerald`、`teal`、`cyan`、`sky`、`blue`、`indigo`、`violet`、`pink`、`rose` について `50` から `950` までのプリミティブスケールを提供しています（例：`var(--teal-600)`）。

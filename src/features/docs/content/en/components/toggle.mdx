@@ -1,0 +1,38 @@
+---
+title: Toggle
+description: A two-state button that can be pressed on or off.
+baseUI: https://base-ui.com/react/components/toggle
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/toggle
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-toggle--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Toggle } from 'ixia-ui-react/toggle'
+```
+
+## Usage
+
+```tsx preview
+<Toggle defaultPressed>Save for later</Toggle>
+```
+
+Use `aria-label` for an icon-only toggle. Inside a `ToggleGroup`, provide a unique `value` for every toggle.
+
+## API Reference
+
+`Toggle` wraps [Base UI Toggle](https://base-ui.com/react/components/toggle) and accepts its props.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | — | Identifies this toggle inside a group. |
+| `pressed` | `boolean` | — | Controlled pressed state. |
+| `defaultPressed` | `boolean` | `false` | Initial uncontrolled pressed state. |
+| `onPressedChange` | `(pressed: boolean, eventDetails) => void` | — | Called when the pressed state changes. |
+| `disabled` | `boolean` | `false` | Prevents interaction. |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | Button size; inherits a parent `ToggleGroup` size unless overridden. |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | Color tone. |
+| `children` | `React.ReactNode` \| `(state: ToggleState) => React.ReactNode` | — | Label or content function receiving `pressed` and `disabled`. |
+| Other props | Base UI `Toggle` props and native button attributes | — | Includes `aria-*` and `className`; the rendered button element is fixed. |

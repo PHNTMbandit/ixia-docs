@@ -1,0 +1,44 @@
+---
+title: スライダー
+description: つまみをドラッグして値または範囲を選択できます。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/slider
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-slider--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Slider } from 'ixia-ui-react/slider'
+```
+
+## 使い方
+
+表示ラベルがない場合は、`aria-label` でつまみに名前を付けます。
+
+```tsx preview
+<Slider aria-label="音量" defaultValue={40} min={0} max={100} />
+```
+
+`Slider` はトラックとつまみを自動で作成します。`defaultValue` には単一値または範囲を示す配列を指定できます。ラッパーは生成されたすべてのつまみに同じ `aria-label` を適用するため、範囲スライダーの各つまみに異なるラベルを付けることはできません。
+
+## API リファレンス
+
+`Slider` は [Base UI Slider](https://base-ui.com/react/components/slider) をラップし、ルートのプロパティを受け取ります。
+
+| プロパティ / パーツ | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `min` | `number` | `0` | 選択できる最小値です。 |
+| `max` | `number` | `100` | 選択できる最大値です。 |
+| `step` | `number` | `1` | 選択値の増分です。 |
+| `value` | `number` \| `number[]` | — | 制御される値です。範囲の場合は配列を指定します。 |
+| `defaultValue` | `number` \| `number[]` | `min` | 非制御モードの初期値です。範囲の場合は配列を指定します。 |
+| `onValueChange` | `(value: number \| number[], eventDetails) => void` | — | 値が変わったときに呼び出されます。 |
+| `aria-label` | `string` | `'Slider'` | 生成される各つまみに適用するアクセシブルな名前です。 |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | トラックとつまみの大きさです。 |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | スライダーの色です。 |
+| `showIndicator` | `boolean` | `true` | トラックの塗りつぶし部分を表示します。 |
+| `showThumbOnHover` | `boolean` | `true` | トラック上でのホバー中およびドラッグ中につまみを表示します。 |
+| `showTooltip` | `boolean` | `true` | つまみの操作中に値のツールチップを表示します。 |
+| `Slider.Thumb` `hide` | `boolean` | `false` | つまみ自体ではなく、つまみのツールチップを隠します。 |
+| その他のルートプロパティ | `Slider.Root` のプロパティ | — | `orientation`、`disabled`、`name`、ネイティブ属性などが含まれます。 |

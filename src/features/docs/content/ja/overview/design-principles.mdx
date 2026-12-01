@@ -1,0 +1,169 @@
+---
+title: 基礎
+description: すべての Ixia UI コンポーネントを支えるデザイントークン — カラートーン、サーフェス、余白、角丸、影。
+order: 4
+category: Overview
+---
+
+import { createElement } from 'react'
+import { HighlightedCode } from './src/features/docs/components/highlighted-code'
+
+Ixia UI は Tailwind のデフォルトテーマを独自のセマンティックトークンに置き換えます。コンポーネントはこれらのトークンを使用しており、同じユーティリティを独自のマークアップでも使うことで、カスタム UI をライブラリと揃えられます。
+
+> Tailwind のデフォルトのカラー、余白、角丸、影のスケールはリセットされます。`bg-red-500` や `p-4` のようなユーティリティは生成されないため、代わりに `bg-error-default` や `p-md` などの Ixia UI トークンを使ってください。
+
+## カラートーン
+
+カラーは色相ではなく意図で命名されています。各トーンはライトモードとダークモードで異なる色に解決され、brand と accent のトーンはアクティブな [カラーパレット](/docs/styling/colors) に応じて変わります。
+
+<ToneSwatches />
+
+| トーン    | 用途                                     |
+| --------- | ---------------------------------------- |
+| `brand`   | 主要なアクションやブランドを象徴する要素 |
+| `accent`  | 補助的な強調やハイライト                 |
+| `neutral` | 標準的で控えめな UI                      |
+| `success` | 確認や完了の状態                         |
+| `info`    | 役立つ、重大ではない情報                 |
+| `warning` | 注意が必要な状況                         |
+| `error`   | エラーや破壊的なアクション               |
+
+すべてのトーンは同じロールのセットを提供し、`{utility}-{tone}-{role}` の形式で使います。例：`bg-brand-container`、`text-error-on-container`。
+
+| ロール                                         | 目的                                     |
+| ---------------------------------------------- | ---------------------------------------- |
+| `default`、`muted`、`subtle`                   | 塗りとテキスト（強い順）                 |
+| `on-default`                                   | `default` の上に置くテキストとアイコン   |
+| `container`、`container-low`、`container-high` | カード、アラート、バッジ向けの色付き背景 |
+| `on-container`、`on-container-muted`           | コンテナの上に置くテキストとアイコン     |
+| `border`、`border-strong`                      | 枠線と区切り線                           |
+| `shadow`                                       | 色付きの影                               |
+
+export const snippet1Code = `<div className="rounded-lg border border-success-border bg-success-container p-md text-success-on-container">
+  Your changes were saved.
+</div>`
+
+export const snippet1Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'foundations-1.tsx',
+    code: snippet1Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet1Code }),
+  },
+]
+
+<CodeBlock items={snippet1Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+<Preview>
+  <div className="rounded-lg border border-success-border bg-success-container p-md text-success-on-container">変更を保存しました。</div>
+</Preview>
+
+## サーフェス
+
+サーフェスはコンテンツを載せるニュートラルなレイヤーです。対応する `text-on-surface` のカラーと組み合わせて使います。
+
+<SurfaceSwatches />
+
+| トークン                                                                      | 用途                                                       |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `surface-background`                                                          | ページの背景                                               |
+| `surface`、`surface-2`、`surface-3`                                           | カード、ポップオーバー、メニューなどの浮き上がったレイヤー |
+| `surface-low`                                                                 | ウェルやトラックなどの凹んだ領域                           |
+| `surface-inverse`                                                             | ツールチップなどの高コントラスト要素                       |
+| `on-surface`、`on-surface-variant`、`on-surface-muted`、`on-surface-disabled` | テキスト（主要から無効まで）                               |
+| `border`、`border-strong`                                                     | 一般的な枠線                                               |
+| `surface-focus-ring`                                                          | フォーカスの輪郭線（ブランドカラーに追従）                 |
+
+## 余白
+
+余白トークンは可変で、各値は小さいビューポートから大きいビューポートまで滑らかに拡大縮小します。`p-md`、`gap-sm`、`mt-xl` など、あらゆる余白ユーティリティで使えます。
+
+<TokenScale scale="spacing" />
+
+`md-lg` や `sm-lg` のようなペアトークンは、より広い範囲で拡大します。モバイルとデスクトップで余白をはっきり変えたい場合に使ってください（例：`py-lg-xl`）。
+
+## 角丸
+
+<TokenScale scale="radius" />
+
+## 影
+
+影はテーマの影の色を使うため、ライトモードとダークモードに適応します。インセットシャドウ（`inset-shadow-*`）と背景ぼかし（`blur-*`）も同じ `2xs`〜`2xl` のスケールを使います。
+
+<TokenScale scale="shadow" />
+
+## コンポーネントのプロパティ
+
+コンポーネントはカスタムクラスではなく、一貫したプロパティで意図を表現します。
+
+- `tone` — 上記のカラートーンのいずれか。
+- `variant` — `fill`、`elevated`、`outline`、`soft`、`ghost`、`link` などの見た目。
+- `size` — `extraSmall`、`small`、`medium`、`large` などのサイズ。
+
+export const snippet2Code = `<Button tone="brand">Continue</Button>
+<Button tone="neutral" variant="outline">Cancel</Button>
+<Button tone="error" variant="soft">Delete</Button>`
+
+export const snippet2Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'foundations-2.tsx',
+    code: snippet2Code,
+    content: createElement(HighlightedCode, { language: 'tsx', code: snippet2Code }),
+  },
+]
+
+<CodeBlock items={snippet2Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+<Preview>
+  <Button tone="brand">続ける</Button>
+  <Button tone="neutral" variant="outline">キャンセル</Button>
+  <Button tone="error" variant="soft">削除</Button>
+</Preview>
+
+## トークンのカスタマイズ
+
+すべてのユーティリティは `--ixia-*` の CSS 変数を参照します。スタイルをインポートした後に変数を上書きすると、システム全体を調整できます。
+
+export const snippet3Code = [
+  "@import 'ixia-ui-react/styles';",
+  '',
+  ':root {',
+  '  --ixia-radius-md: 10px;',
+  '  --ixia-radius-lg: 14px;',
+  '}',
+].join('\n')
+
+export const snippet3Items = [
+  {
+    id: 'code',
+    label: 'Code',
+    name: 'foundations-3.css',
+    code: snippet3Code,
+    content: createElement(HighlightedCode, { language: 'css', code: snippet3Code }),
+  },
+]
+
+<CodeBlock items={snippet3Items}>
+  <CodeBlock.Window>
+    <CodeBlock.Actions>
+      <CodeBlock.Copy />
+    </CodeBlock.Actions>
+  </CodeBlock.Window>
+</CodeBlock>
+
+ブランドカラーとアクセントカラーを変更する場合は、個々の変数を上書きするのではなく、[カラーパレット](/docs/styling/colors) を使用または作成してください。

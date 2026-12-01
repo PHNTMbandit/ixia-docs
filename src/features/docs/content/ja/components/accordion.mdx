@@ -1,0 +1,232 @@
+---
+title: アコーディオン
+description: 見出しを積み重ねたセットで、展開・折りたたみによって関連する内容を表示します。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/accordion
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-accordion--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Accordion } from 'ixia-ui-react/accordion'
+```
+
+## 使い方
+
+```tsx preview
+import { ShieldCheckIcon, UserIcon } from '@phosphor-icons/react';
+import { Accordion } from 'ixia-ui-react/accordion';
+
+<Accordion defaultValue={['account']} className="w-full">
+  <Accordion.Item value="account">
+    <Accordion.Header>
+      <Accordion.HeaderContent>
+        <Accordion.Icon><UserIcon aria-hidden="true" /></Accordion.Icon>
+        <Accordion.Title>アカウントの詳細</Accordion.Title>
+        <Accordion.Subtitle>プロフィールを管理</Accordion.Subtitle>
+      </Accordion.HeaderContent>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>名前、メールアドレス、プロフィール写真を更新します。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item value="security">
+    <Accordion.Header>
+      <Accordion.HeaderContent>
+        <Accordion.Icon><ShieldCheckIcon aria-hidden="true" /></Accordion.Icon>
+        <Accordion.Title>セキュリティ</Accordion.Title>
+        <Accordion.Subtitle>アカウントを保護</Accordion.Subtitle>
+      </Accordion.HeaderContent>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>パスワードとアクティブなセッションを管理します。</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## ゴースト
+
+`variant="ghost"` プロパティを使うと、最小限のゴーストスタイルのアコーディオンを表示できます。
+
+```tsx preview
+<Accordion variant="ghost" className="w-full">
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Title>アカウントの状態を確認するにはどうすればよいですか？</Accordion.Title>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>アカウント設定を開くと、現在の状態と必要な操作を確認できます。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Title>アカウントを安全に保つにはどうすればよいですか？</Accordion.Title>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>強力なパスワードを使用し、アクティブなセッションを定期的に確認してください。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Title>連絡先情報を更新するにはどうすればよいですか？</Accordion.Title>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>アカウント設定を開いて、メールアドレスまたは電話番号を変更してください。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Title>アカウントについてサポートを受けるにはどこに連絡すればよいですか？</Accordion.Title>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>サポートに連絡し、アカウントに登録されているメールアドレスをお知らせください。</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## トーン
+
+各 `Accordion.Item` の `tone` プロパティで、異なる視覚スタイルを適用します。
+
+```tsx preview
+<Accordion className="w-full">
+  <Accordion.Item tone="brand">
+    <Accordion.Header><Accordion.Title>ブランド</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>ブランドガイドラインと共有アセット。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item tone="accent">
+    <Accordion.Header><Accordion.Title>アクセント</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>ワークスペースの最新機能を確認します。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item tone="neutral">
+    <Accordion.Header><Accordion.Title>ニュートラル</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>ワークスペースの一般情報。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item tone="error">
+    <Accordion.Header><Accordion.Title>エラー</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>最新のインポートで発生したエラーを確認してください。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item tone="info">
+    <Accordion.Header><Accordion.Title>情報</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>この設定に関する追加情報。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item tone="success">
+    <Accordion.Header><Accordion.Title>成功</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>ワークスペースのバックアップが完了しました。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item tone="warning">
+    <Accordion.Header><Accordion.Title>警告</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>この設定を変更する前に、影響を確認してください。</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## サイズ
+
+各 `Accordion.Item` の `size` プロパティで、高さと間隔を調整します。
+
+```tsx preview
+<Accordion className="w-full">
+  <Accordion.Item size="small">
+    <Accordion.Header><Accordion.Title>小</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>コンパクトな設定と補足情報。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item size="medium">
+    <Accordion.Header><Accordion.Title>中</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>標準のアイテムサイズです。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item size="large">
+    <Accordion.Header><Accordion.Title>大</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>目立たせたいセクションと補足情報。</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## 複数のパネル
+
+`multiple` が `false` の場合でも、展開中の値は常に配列です。
+
+```tsx preview
+<Accordion multiple defaultValue={['email', 'push']} className="w-full">
+  <Accordion.Item value="email">
+    <Accordion.Header><Accordion.Title>メール通知</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>毎日の概要をメールで受け取ります。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item value="push">
+    <Accordion.Header><Accordion.Title>プッシュ通知</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>デバイスで更新情報を受け取ります。</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item value="sms" disabled>
+    <Accordion.Header><Accordion.Title>SMS 通知</Accordion.Title><Accordion.ExpandIcon /></Accordion.Header>
+    <Accordion.Panel>電話番号を追加すると SMS 通知を有効にできます。</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## アイコンとサブタイトル
+
+```tsx preview
+import { InfoIcon } from '@phosphor-icons/react';
+
+<Accordion className="w-full">
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.HeaderContent>
+        <Accordion.Icon><InfoIcon aria-hidden="true" /></Accordion.Icon>
+        <Accordion.Title>ワークスペースの設定</Accordion.Title>
+        <Accordion.Subtitle>名前と公開範囲</Accordion.Subtitle>
+      </Accordion.HeaderContent>
+      <Accordion.ExpandIcon />
+    </Accordion.Header>
+    <Accordion.Panel>他のメンバーに対するワークスペースの表示方法を選択します。</Accordion.Panel>
+  </Accordion.Item>
+</Accordion>
+```
+
+## API リファレンス
+
+Accordion は [Base UI Accordion](https://base-ui.com/react/components/accordion) をラップしています。閉じたパネル内の一致するコンテンツをブラウザーのページ内検索で表示するには、`hiddenUntilFound` を使用します。
+
+### Accordion
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `variant` | `'surface'` \| `'ghost'` | `'surface'` | グループの背景スタイルです。 |
+| `withSeparator` | `boolean` | `true` | アイテム間に区切り線を追加します。 |
+| `multiple` | `boolean` | `false` | 複数のパネルを同時に開いたままにできます。 |
+| `defaultValue` | `AccordionProps['defaultValue']` | - | 初期状態で展開するアイテム値の配列です。 |
+| `value` | `AccordionProps['value']` | - | 制御モードで展開する値の配列です。 |
+| `onValueChange` | `AccordionProps['onValueChange']` | - | 新しい配列とイベントの詳細を受け取ります。 |
+| `disabled` | `boolean` | `false` | すべてのアイテムの操作を無効にします。 |
+| `hiddenUntilFound` | `boolean` | `false` | 閉じたコンテンツもブラウザー検索の対象にします。 |
+| `keepMounted` | `boolean` | `false` | 閉じたパネルを DOM に保持します。 |
+
+### Accordion.Item
+
+アイテムのサイズとトーンは個別に設定できます。ルートを無効にすると、すべてのアイテムが無効になります。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `value` | `AccordionItemProps['value']` | 生成 ID | 初期展開または制御された展開でアイテムを識別します。 |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | アイテムのセマンティックカラーです。 |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | アイテムのタイポグラフィとアイコンのサイズを設定します。 |
+| `disabled` | `boolean` | `false` | このアイテムの操作を無効にします。 |
+| `onOpenChange` | `AccordionItemProps['onOpenChange']` | - | アイテムの開閉状態とイベントの詳細を受け取ります。 |
+
+### Accordion.Header
+
+ヘッダーは `h3` としてレンダーされます。周囲の見出し階層に合わせるには `render` を使用してください。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `render` | `AccordionHeaderProps['render']` | - | トリガーではなく、見出し要素を置き換えます。 |
+| `children` | `React.ReactNode` | - | ラベルの内容と任意の展開アイコンです。 |
+
+### Accordion.Panel
+
+パネルで上書きしない限り、マウントに関するプロパティはルートから継承されます。`hiddenUntilFound` は `keepMounted` より優先されます。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `hiddenUntilFound` | `boolean` | 継承 | ブラウザー検索でこのパネルを表示できるようにします。 |
+| `keepMounted` | `boolean` | 継承 | 閉じた状態でもこのパネルをマウントしたままにします。 |
+| `children` | `React.ReactNode` | - | 折りたたみ可能なコンテンツです。 |
+
+`HeaderContent`、`Title`、`Subtitle`、`Icon`、`ExpandIcon` はネイティブの `div` プロパティを受け取ります。`ExpandIcon` に子要素がない場合は、シェブロンを表示します。

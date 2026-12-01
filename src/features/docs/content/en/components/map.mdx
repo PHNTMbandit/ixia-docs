@@ -1,0 +1,49 @@
+---
+title: Map
+description: An interactive map for displaying geographic data.
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-map-google-map--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Map } from 'ixia-ui-react/map'
+```
+
+## Usage
+
+```tsx preview
+<Map
+  layers={[
+    { id: 'markers', kind: 'marker', name: 'Locations', visible: true },
+  ]}
+>
+  <Map.LayerList>
+    {(layer) => (
+      <Map.LayerItem key={layer.id} layer={layer}>
+        <Map.LayerName />
+      </Map.LayerItem>
+    )}
+  </Map.LayerList>
+</Map>
+```
+
+`Map` provides layer data and visibility context for its control parts; it does not render a map canvas. Place the controls inside your map implementation. To make `Map.LayerVisibilityToggle` change visibility, update the `layers` state from `onVisibilityChange`.
+
+The built-in `Map.LayerList` trigger is icon-only; verify that it has an accessible name before exposing it to users.
+
+## API Reference
+
+The root accepts `MapLayerConfig[]`; a layer is either a marker overlay (`kind: 'marker'`) or a DeckGL layer (`kind: 'deckgl'`, with `visualLayer` and `layerProps`). The package also exports `MapLayerGroupConfig` for grouped layer controls.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `layers` | `MapLayerConfig[]` | Required | Layer definitions shared with map controls. |
+| `onVisibilityChange` | `(layer: MapLayerConfig, visible: boolean) => void` | — | Called by `Map.LayerVisibilityToggle` with the requested visibility. |
+| `children` | `React.ReactNode` | — | Map canvas and/or composed controls. |
+| `Map.LayerItem` `layer` | `MapLayerConfig` | Required | Layer represented by the item. |
+| `Map.LayerItem` `fadeWhenInvisible` | `boolean` | `true` | Reduces opacity when `layer.visible` is `false`. |
+| `Map.LayerList` `children` | `(layer: MapLayerConfig) => React.ReactNode` | Required | Renders each layer entry in the list. |
+
+`Map.LayerList` and `Map.LayerGroupList` render their children as functions of each layer or group. A visibility toggle defaults to the layer's `visible` value, treating an omitted value as visible.

@@ -1,0 +1,99 @@
+---
+title: Badge
+description: A small label that highlights a status, count, or category.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/badge
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-badge--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Badge } from 'ixia-ui-react/badge'
+```
+
+## Usage
+
+Place a label, count, or icon inside `Badge` to display it as a compact tag.
+
+```tsx preview
+<Badge>Badge</Badge>
+```
+
+## Variants
+
+Use the `variant` prop on `Badge` to switch between a solid fill, a bordered outline, or a soft tinted container.
+
+```tsx preview
+<Badge variant="fill">Fill</Badge>
+<Badge variant="outline">Outline</Badge>
+<Badge variant="soft">Soft</Badge>
+```
+
+## Tones
+
+Use the `tone` prop on `Badge` to set its semantic color.
+
+```tsx preview
+<Badge tone="brand">Brand</Badge>
+<Badge tone="accent">Accent</Badge>
+<Badge tone="neutral">Neutral</Badge>
+<Badge tone="error">Error</Badge>
+<Badge tone="info">Info</Badge>
+<Badge tone="success">Success</Badge>
+<Badge tone="warning">Warning</Badge>
+```
+
+## Sizes
+
+Use the `size` prop on `Badge` to scale its height, text, and icons together.
+
+```tsx preview
+<Badge size="medium">Medium</Badge>
+<Badge size="large">Large</Badge>
+```
+
+## With Icons
+
+Place an icon before the label inside `Badge`; it is sized to match the text automatically.
+
+```tsx preview
+import { CheckCircleIcon, WarningIcon } from '@phosphor-icons/react';
+
+<Badge tone="success" variant="soft"><CheckCircleIcon /> Verified</Badge>
+<Badge tone="warning" variant="outline"><WarningIcon /> Needs review</Badge>
+```
+
+## Icon Only
+
+Place a single icon inside `Badge` without a label to render a square, padding-free badge.
+
+```tsx preview
+import { CheckCircleIcon, WarningIcon } from '@phosphor-icons/react';
+
+<Badge size="medium" tone="success"><CheckCircleIcon /></Badge>
+<Badge size="large" tone="warning"><WarningIcon /></Badge>
+```
+
+## Counts
+
+Place a number inside `Badge` to use it as a count indicator.
+
+```tsx preview
+<Badge tone="error">12</Badge>
+<Badge tone="warning">3</Badge>
+<Badge tone="success">52</Badge>
+```
+
+## API Reference
+
+Badge renders a non-interactive `div`, accepts [common DOM props](https://react.dev/reference/react-dom/components/common), and exports the `BadgeProps` type.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'fill'` \| `'outline'` \| `'soft'` | `'fill'` | Visual treatment of the badge. |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'brand'` | Semantic color of the badge. |
+| `size` | `'medium'` \| `'large'` | `'medium'` | Controls the badge, text, and icon size. |
+| `children` | `React.ReactNode` | - | Label, count, or icon to display. |
+| `className` | `string` | - | Adds CSS classes to the root element. |
+| `ref` | `React.Ref<HTMLDivElement>` | - | Ref to the root element. |

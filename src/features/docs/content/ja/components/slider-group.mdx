@@ -1,0 +1,42 @@
+---
+title: スライダーグループ
+description: レイアウトと状態を共有する関連スライダーをまとめます。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/slider-group
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-slider-group--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { SliderGroup } from 'ixia-ui-react/slider-group'
+```
+
+## 使い方
+
+値を連動する入力や表示と同期させるには `SliderGroup.Slider` を使用します。スライダーにアクセシブルな名前を付けてください。グループの視覚的なラベルは、プログラム上スライダーと関連付けられていません。
+
+```tsx preview
+<SliderGroup className="max-w-md" defaultValue={35}>
+  <SliderGroup.Label>音量</SliderGroup.Label>
+  <SliderGroup.Slider aria-label="音量" min={0} max={100} step={1} />
+  <SliderGroup.Value />
+  <SliderGroup.Input />
+  <SliderGroup.Description>再生音量を調整します。</SliderGroup.Description>
+</SliderGroup>
+```
+
+## API リファレンス
+
+| パーツ / プロパティ | 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `SliderGroup` `value` | `number` \| `number[]` | — | 制御される共有値です。 |
+| `SliderGroup` `defaultValue` | `number` \| `number[]` | — | 共有値の初期値です。 |
+| `SliderGroup` `onValueChange` | `(value: number[]) => void` | — | 更新された共有値を受け取ります。 |
+| `SliderGroup` `children` | `React.ReactNode` | — | ラベル、スライダー、値表示、入力、説明、アイコンの各パーツです。 |
+| `SliderGroup.Slider` | `Slider` のプロパティ | `min={0}`、`max={100}`、`step={1}` | グループの値に連動するスライダーです。グループの値が未設定の場合は、その `defaultValue` が初期値になります。 |
+| `SliderGroup.Label` | `span` のプロパティ | — | 視覚的なラベルです。このパーツはアクセシブルな名前を自動設定しないため、スライダーに `aria-label` を指定してください。 |
+| `SliderGroup.Description` | `p` のプロパティ | — | 補足説明のテキストです。 |
+| `SliderGroup.Value` | `span` のプロパティ | — | 子要素の後に現在の主値を表示します。 |
+| `SliderGroup.Input` | `value`、`onChange`、`type` を除く `Input` のプロパティ | `type="number"`、`aria-label="Value"` | 主スライダーの値と同期し、グループの最小値、最大値、刻み幅に従う数値フィールドです。 |
+| `SliderGroup.Icon` | `div` のプロパティ | — | 先頭または末尾のアイコン用レイアウトスロットです。 |

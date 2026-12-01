@@ -1,0 +1,52 @@
+---
+title: セパレーター
+description: コンテンツのグループ間に表示する区切り線です。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/separator
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-separator--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Separator } from 'ixia-ui-react/separator'
+```
+
+## 使い方
+
+```tsx preview
+<div className="w-full max-w-sm space-y-sm">
+  <div>
+    <strong>プロフィール設定</strong>
+    <p>アカウントの詳細を管理します。</p>
+  </div>
+  <Separator weight="thin" />
+  <div>
+    <strong>通知</strong>
+    <p>更新情報の受け取り方法を選択します。</p>
+  </div>
+</div>
+```
+
+## 垂直方向
+
+```tsx preview
+<div className="flex h-12 items-center gap-sm">
+  <span>概要</span>
+  <Separator orientation="vertical" variant="strong" />
+  <span>アクティビティ</span>
+</div>
+```
+
+## API リファレンス
+
+`Separator` は [Base UI Separator](https://base-ui.com/react/components/separator) をラップし、そのセパレーター用プロパティを受け取ります。`style` プロパティは Ixia の視覚スタイルのバリアントであり、React ネイティブの `style` オブジェクトではありません。
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | 区切り線の向きを設定します。 |
+| `variant` | `'default'` \| `'strong'` | `'default'` | 区切り線の色の強さを設定します。 |
+| `weight` | `'thick'` \| `'medium'` \| `'thin'` \| `'thinnest'` | `'thinnest'` | 区切り線の太さを設定します。 |
+| `style` | `'rounded'` \| `'square'` | `'rounded'` | 線の端の形状を設定します。 |
+| `children` | `React.ReactNode` | - | 任意の中央揃えラベルを表示します。 |
+| `labelClassName` | `string` | - | ラベルに CSS クラスを追加します。 |

@@ -1,0 +1,55 @@
+---
+title: Context Menu
+description: A menu of actions that opens on right-click or long-press.
+baseUI: https://base-ui.com/react/components/context-menu
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/context-menu
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-context-menu--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { ContextMenu } from 'ixia-ui-react/context-menu'
+```
+
+## Usage
+
+```tsx preview
+<ContextMenu>
+  <ContextMenu.Trigger
+    tabIndex={0}
+    className="rounded-lg border border-border bg-surface p-lg"
+  >
+    Right-click or long-press for document actions
+  </ContextMenu.Trigger>
+  <ContextMenu.Popup>
+    <ContextMenu.Item>Open</ContextMenu.Item>
+    <ContextMenu.Item>Duplicate</ContextMenu.Item>
+    <ContextMenu.Separator />
+    <ContextMenu.Item tone="error">Delete</ContextMenu.Item>
+  </ContextMenu.Popup>
+</ContextMenu>
+```
+
+Keep the same actions available through visible controls; context menus are an enhancement, not the only way to reach them. Focus the trigger and use the context-menu key or Shift+F10 to open it from the keyboard.
+
+## API Reference
+
+The root and parts accept Base UI Context Menu props unless listed here. `ContextMenu.Popup` adds the portal and positioning; items use standard menu keyboard navigation.
+
+### `ContextMenu`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultOpen` | `boolean` | `false` | Opens the menu initially when uncontrolled. |
+| `open` | `boolean` | - | Controls whether the menu is open. |
+| `highlightItemOnHover` | `boolean` | `true` | Highlights an item when the pointer moves over it. |
+
+### `ContextMenu.Item` and `ContextMenu.SubmenuTrigger`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `'accent'` \| `'brand'` \| `'error'` \| `'info'` \| `'neutral'` \| `'success'` \| `'warning'` | `'neutral'` | Sets the semantic item color. |
+
+Other parts include `Trigger`, `Popup`, `Separator`, `Group`, `GroupLabel`, `CheckboxItem`, `RadioGroup`, `RadioItem`, `Submenu`, and `Shortcut`; their remaining props follow Base UI. See the [Base UI API reference](https://base-ui.com/react/components/context-menu#api-reference).

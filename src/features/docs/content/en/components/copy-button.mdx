@@ -1,0 +1,35 @@
+---
+title: Copy Button
+description: A button that copies a value to the clipboard and confirms success.
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/copy-button
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-copy-button--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { CopyButton } from 'ixia-ui-react/copy-button'
+```
+
+## Usage
+
+```tsx preview
+<CopyButton content="https://example.com/docs" timeout={2000}>
+  {(copied) => (copied ? 'Copied link' : 'Copy documentation link')}
+</CopyButton>
+```
+
+Copying uses the Clipboard API and requires a secure context such as HTTPS or localhost. The render function receives `true` only after a successful copy.
+
+## API Reference
+
+`CopyButton` accepts Button props except `children`, which is its copied-state render function.
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `content` | `string` | - | Text written to the clipboard; required. |
+| `children` | `(copied: boolean) => React.ReactNode` | - | Renders button content for the current copied state. |
+| `timeout` | `number` | `2000` | Keeps the copied state visible for this many milliseconds. |
+| `aria-label` | `string` | - | Names the button, especially when its content is icon-only. |
+| `className` | `string` | - | Adds classes to the underlying Button. |

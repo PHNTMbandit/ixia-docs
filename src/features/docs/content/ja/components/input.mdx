@@ -1,0 +1,61 @@
+---
+title: 入力フィールド
+description: 1 行のデータを入力するためのテキストフィールドです。
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/input
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-input--overview
+category: Component
+---
+
+## インポート
+
+```tsx
+import { Input } from 'ixia-ui-react/input'
+```
+
+## 使い方
+
+```tsx preview
+<div className="flex max-w-sm flex-col gap-xs">
+  <label htmlFor="work-email">勤務先のメールアドレス</label>
+  <Input id="work-email" name="email" type="email" placeholder="name@example.com" />
+</div>
+```
+
+## ファイル入力
+
+```tsx preview
+<Input
+  type="file"
+  name="attachments"
+  multiple
+  maxFiles={3}
+  maxFileSize={5000000}
+  fileUploadButtonLabel="添付ファイルを選択"
+  placeholder="最大 3 ファイル、各 5 MB"
+/>
+```
+
+ファイル型とカラー型ではカスタムコントロールをレンダーします。ファイルボタンには必ず見えるラベルを指定してください。検証状態のスタイルには `aria-invalid` を使い、各テキスト入力をラベルと関連付けます。
+
+## API リファレンス
+
+その他のプロパティは Base UI Input とネイティブの input 属性に準じます。
+
+### `Input`
+
+| プロパティ | 値 / 型 | デフォルト | 説明 |
+| --- | --- | --- | --- |
+| `type` | `React.HTMLInputTypeAttribute` | `'text'` | ネイティブの入力タイプを選択します。 |
+| `variant` | `'ghost'` \| `'outline'` \| `'primary'` \| `'secondary'` | `'primary'` | 入力フィールドの表面スタイルを設定します。 |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | 入力フィールドの高さとタイポグラフィを設定します。 |
+| `compact` | `boolean` | `false` | `type="color"` の場合に、色見本だけのボタンを表示します。 |
+| `maxFiles` | `number` | - | `type="file"` の場合に選択できるファイル数を制限します。 |
+| `maxFileSize` | `number` | - | `type="file"` の場合にファイルごとの最大サイズをバイト数で制限します。 |
+| `fileUploadButtonLabel` | `string` | - | ファイル選択ボタンのラベルです。 |
+| `fileUploadButtonIcon` | `React.ReactNode` | `<Icon name="upload" />` | ファイル選択ボタンのアイコンを置き換えます。 |
+| `clearFilesLabel` | `string` | `'Remove files'` | ファイルクリアボタンのアクセシブルな名前です。 |
+| `filesSelectedLabel` | `(count: number) => string` | `` (count) => `${count} files selected` `` | 選択されたファイル数を表示する文字列を生成します。 |
+| `maxFilesErrorLabel` | `(maxFiles: number) => string` | `` (max) => `You can select up to ${max} file${max === 1 ? '' : 's'}.` `` | ファイル数の検証エラーを表示する文字列を生成します。 |
+| `maxFileSizeErrorLabel` | `(fileName: string, maxFileSize: string) => string` | `` (name, size) => `"${name}" exceeds the maximum size of ${size}.` `` | ファイルサイズの検証エラーを表示する文字列を生成します。 |
+
+`type="color"` の場合、`value` と `defaultValue` がどちらも指定されていなければ、初期値は `#000000` です。制御されたテキスト値では、Base UI `Input` は `value`、`defaultValue`、`onValueChange` もサポートします。詳細は[API リファレンス](https://base-ui.com/react/components/input#api-reference)を参照してください。

@@ -1,0 +1,100 @@
+---
+title: Combobox
+description: An input combined with a list for filtering and selecting options.
+baseUI: https://base-ui.com/react/components/combobox
+source: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/combobox
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-combobox--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Combobox } from 'ixia-ui-react/combobox'
+```
+
+## Usage
+
+```tsx preview
+<Combobox items={['Apple', 'Banana', 'Orange']}>
+  <Combobox.Input aria-label="Fruit" placeholder="Choose a fruit" />
+  <Combobox.Popup>
+    <Combobox.Empty>No fruits found.</Combobox.Empty>
+    <Combobox.List>
+      {(fruit) => (
+        <Combobox.Item key={fruit} value={fruit}>
+          {fruit}
+        </Combobox.Item>
+      )}
+    </Combobox.List>
+  </Combobox.Popup>
+</Combobox>
+```
+
+`Combobox.Popup` supplies its own portal and positioning. Type to filter, use the arrow keys to move through options, Enter to select, and Escape to close. Combobox is for predefined options, not free-form search; use Autocomplete when arbitrary text is valid.
+
+## Input inside the popup
+
+```tsx preview
+<Combobox items={['Apple', 'Banana', 'Orange']}>
+  <Combobox.Trigger placeholder="Choose a fruit" />
+  <Combobox.Popup>
+    <Combobox.Input inline aria-label="Filter fruits" placeholder="Type to filter" />
+    <Combobox.Empty>No fruits found.</Combobox.Empty>
+    <Combobox.List>
+      {(fruit) => (
+        <Combobox.Item key={fruit} value={fruit}>
+          {fruit}
+        </Combobox.Item>
+      )}
+    </Combobox.List>
+  </Combobox.Popup>
+</Combobox>
+```
+
+`Combobox.Trigger` is the accessible selection control for this pattern; `Combobox.Input` filters after the popup opens.
+
+## API Reference
+
+The root and parts accept Base UI Combobox props unless listed here. `Combobox.Input` renders its clear and open controls by default; `Combobox.Popup` renders through a portal.
+
+### `Combobox`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `readonly any[] \| ComboboxItemCollection<unknown, any>` | - | Provides the options rendered by the list. |
+| `multiple` | `boolean` | `false` | Allows selecting more than one option. |
+| `value` | `unknown \| null` | - | Controls the selected value. |
+| `defaultValue` | `unknown \| null` | - | Sets the initial selected value when uncontrolled. |
+
+### `Combobox.Input`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'ghost'` \| `'outline'` \| `'primary'` \| `'secondary'` | `'primary'` | Sets the input surface. |
+| `size` | `'small'` \| `'medium'` \| `'large'` | `'medium'` | Sets the input size. |
+| `inline` | `boolean` | `false` | Renders an inline input for use inside the popup. |
+
+### `Combobox.Trigger`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | - | Displays the unselected value and supplies the trigger's accessible name. |
+
+### `Combobox.Popup`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `sideOffset` | `number` | `20` | Sets the distance from the input. |
+| `className` | `string` | - | Adds classes to the positioning element. |
+
+### `Combobox.List` and `Combobox.Item`
+
+| Prop | Values / type | Default | Description |
+| --- | --- | --- | --- |
+| `List.children` | `React.ReactNode \| ((item: unknown) => React.ReactNode)` | - | Renders the items supplied to the root. |
+| `Item.value` | `unknown` | - | Identifies the selectable item; required. |
+| `Item.children` | `React.ReactNode` | - | Supplies the visible option label. |
+
+`Combobox.Empty` accepts Base UI Empty props and displays its children when filtering finds no options. See the [Base UI API reference](https://base-ui.com/react/components/combobox#api-reference).
+Other parts include `Chip`, `Chips`, `Collection`, `Group`, `GroupLabel`, `Status`, `Value`, and `VirtualizedList`; their remaining props follow Base UI.

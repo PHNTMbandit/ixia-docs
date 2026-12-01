@@ -1,0 +1,102 @@
+---
+title: Breadcrumb
+description: Shows the current page's location within a navigational hierarchy.
+baseUI: https://github.com/PHNTMbandit/ixia-ui-react/tree/main/src/components/breadcrumb
+storybook: https://main--6a7fca830b3d8b6d0f981f9a.chromatic.com/?path=/docs/components-breadcrumb--overview
+category: Component
+---
+
+## Import
+
+```tsx
+import { Breadcrumb } from 'ixia-ui-react/breadcrumb';
+```
+
+## Usage
+
+Compose `Breadcrumb.Link`, `Breadcrumb.Separator`, and `Breadcrumb.Item` inside `Breadcrumb` to show a page path. Use `Breadcrumb.Link` for earlier locations, `Breadcrumb.Item` for the current page, and `Breadcrumb.Separator` between each location.
+
+```tsx preview
+import { BookIcon, HouseIcon } from '@phosphor-icons/react';
+
+<Breadcrumb className="flex-wrap bg-surface rounded-md p-xs">
+  <Breadcrumb.Link>
+    <HouseIcon weight="bold" />
+    Home
+  </Breadcrumb.Link>
+  <Breadcrumb.Separator />
+  <Breadcrumb.Link>
+    <BookIcon weight="bold" />
+    Documentation
+  </Breadcrumb.Link>
+  <Breadcrumb.Separator />
+  <Breadcrumb.Item>Components</Breadcrumb.Item>
+</Breadcrumb>
+```
+
+## Collapsed Path
+
+Use `Breadcrumb.Ellipsis` as a `Popover.Trigger` to reveal hidden locations in a long path. Set `nativeButton={false}` on `Popover.Trigger` because `Breadcrumb.Ellipsis` renders a `div`.
+
+```tsx preview
+import { BookIcon, DotsThreeIcon, HouseIcon } from '@phosphor-icons/react';
+import { Popover } from 'ixia-ui-react/popover';
+
+<Breadcrumb className="flex-wrap bg-surface rounded-md p-xs">
+  <Breadcrumb.Link>
+    <HouseIcon weight="bold" />
+    Home
+  </Breadcrumb.Link>
+  <Breadcrumb.Separator />
+  <Popover>
+    <Popover.Trigger nativeButton={false}>
+      <Breadcrumb.Ellipsis>
+        <DotsThreeIcon weight="bold" />
+      </Breadcrumb.Ellipsis>
+    </Popover.Trigger>
+    <Popover.Panel side="bottom">
+      <Popover.Header>
+        <Popover.Title>More locations</Popover.Title>
+      </Popover.Header>
+      <Popover.Content className="flex flex-col items-start">
+        <Breadcrumb.Link>Workspace</Breadcrumb.Link>
+        <Breadcrumb.Link>Projects</Breadcrumb.Link>
+      </Popover.Content>
+    </Popover.Panel>
+  </Popover>
+  <Breadcrumb.Separator />
+  <Breadcrumb.Link>
+    <BookIcon weight="bold" />
+    Documentation
+  </Breadcrumb.Link>
+  <Breadcrumb.Separator />
+  <Breadcrumb.Item>Breadcrumb</Breadcrumb.Item>
+</Breadcrumb>
+```
+
+## Custom Separator
+
+Place a dot inside `Breadcrumb.Separator` to replace the default chevron with a custom separator.
+
+```tsx preview
+<Breadcrumb className="flex-wrap bg-surface rounded-md p-xs">
+  <Breadcrumb.Link>Home</Breadcrumb.Link>
+  <Breadcrumb.Separator>·</Breadcrumb.Separator>
+  <Breadcrumb.Link>Documentation</Breadcrumb.Link>
+  <Breadcrumb.Separator>·</Breadcrumb.Separator>
+  <Breadcrumb.Item>Components</Breadcrumb.Item>
+</Breadcrumb>
+```
+
+## API Reference
+
+`Breadcrumb` renders a `nav` element and accepts [common DOM props](https://react.dev/reference/react-dom/components/common). Each compound part accepts props for its rendered element and exports a corresponding type.
+
+| Part | Element | Description |
+| --- | --- | --- |
+| `Breadcrumb.Link` | `div` | Displays an earlier location in the path. |
+| `Breadcrumb.Item` | `div` | Displays the current location, typically as the last item. |
+| `Breadcrumb.Separator` | `div` | Separates locations and renders a chevron by default. |
+| `Breadcrumb.Ellipsis` | `div` | Indicates omitted locations and renders an ellipsis by default. |
+
+The package exports `BreadcrumbProps`, `BreadcrumbLinkProps`, `BreadcrumbItemProps`, `BreadcrumbSeparatorProps`, and `BreadcrumbEllipsisProps`.
