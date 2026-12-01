@@ -1,5 +1,5 @@
-import { getThemeByValue } from "ixia-ui-react/hooks";
-import type { ThemeValue } from "ixia-ui-react/hooks";
+import { getThemeByValue } from 'ixia-ui-react/hooks'
+import type { ThemeValue } from 'ixia-ui-react/hooks'
 import {
   Select,
   SelectItem,
@@ -8,24 +8,24 @@ import {
   SelectTitle,
   SelectTrigger,
   SelectValue,
-} from "ixia-ui-react/select";
-import { cn } from "ixia-ui-react/utils";
-import type { ComponentProps } from "react";
+} from 'ixia-ui-react/select'
+import { cn } from 'ixia-ui-react/utils'
+import type { ComponentProps } from 'react'
 
-import { useTheme } from "@/hooks/use-theme";
-import { themes } from "@/utils/themes";
+import { useTheme } from '@/hooks/use-theme'
+import { themes } from '@/utils/themes'
 
-type ThemeSelectProps = ComponentProps<typeof SelectTrigger>;
+type ThemeSelectProps = ComponentProps<typeof SelectTrigger>
 
 export function ThemeSelect({ className, ref, ...props }: ThemeSelectProps) {
   const { theme, setTheme } = useTheme(),
     handleThemeChange = (value: ThemeValue | null) => {
       if (value === null) {
-        return;
+        return
       }
 
-      setTheme(value);
-    };
+      setTheme(value)
+    }
 
   return (
     <Select<ThemeValue>
@@ -36,14 +36,14 @@ export function ThemeSelect({ className, ref, ...props }: ThemeSelectProps) {
       itemToStringLabel={(value) => getThemeByValue(value, themes)?.label ?? value}
       itemToStringValue={(value) => value}
     >
-      <SelectTrigger variant="ghost" className={cn("", className)} ref={ref} {...props}>
+      <SelectTrigger variant="ghost" className={cn('', className)} ref={ref} {...props}>
         <SelectValue>
           {(value: ThemeValue) => {
-            const selectedTheme = getThemeByValue(value, themes);
+            const selectedTheme = getThemeByValue(value, themes)
             if (!selectedTheme) {
-              return undefined;
+              return undefined
             }
-            return <selectedTheme.icon />;
+            return <selectedTheme.icon />
           }}
         </SelectValue>
       </SelectTrigger>
@@ -60,5 +60,5 @@ export function ThemeSelect({ className, ref, ...props }: ThemeSelectProps) {
         </SelectList>
       </SelectPopup>
     </Select>
-  );
+  )
 }

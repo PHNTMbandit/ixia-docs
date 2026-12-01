@@ -6,65 +6,65 @@ import {
   PaletteIcon,
   ShieldCheckIcon,
   TextAaIcon,
-} from "@phosphor-icons/react/dist/ssr";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Alert } from "ixia-ui-react/alert";
-import { Avatar } from "ixia-ui-react/avatar";
-import { Badge } from "ixia-ui-react/badge";
-import { BentoBox } from "ixia-ui-react/bento-box";
-import { Button } from "ixia-ui-react/button";
-import { IconContainer } from "ixia-ui-react/icon-container";
-import { Meter } from "ixia-ui-react/meter";
-import { Switch } from "ixia-ui-react/switch";
+} from '@phosphor-icons/react/dist/ssr'
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { Alert } from 'ixia-ui-react/alert'
+import { Avatar } from 'ixia-ui-react/avatar'
+import { Badge } from 'ixia-ui-react/badge'
+import { BentoBox } from 'ixia-ui-react/bento-box'
+import { Button } from 'ixia-ui-react/button'
+import { IconContainer } from 'ixia-ui-react/icon-container'
+import { Meter } from 'ixia-ui-react/meter'
+import { Switch } from 'ixia-ui-react/switch'
 
-import { docsHead } from "@/features/docs/utils/seo";
+import { docsHead } from '@/features/docs/utils/seo'
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute('/')({
     component: Home,
     head: () =>
       docsHead({
         description:
-          "A TypeScript-first React component library built on Base UI and Tailwind CSS 4, with semantic design tokens, six color palettes, and light and dark themes.",
+          'A TypeScript-first React component library built on Base UI and Tailwind CSS 4, with semantic design tokens, six color palettes, and light and dark themes.',
       }),
   }),
   FEATURES = [
     {
       description:
-        "Interactive components wrap Base UI primitives, so keyboard support, focus management, and ARIA wiring come from a dedicated accessibility layer.",
+        'Interactive components wrap Base UI primitives, so keyboard support, focus management, and ARIA wiring come from a dedicated accessibility layer.',
       icon: ShieldCheckIcon,
-      title: "Built on Base UI",
+      title: 'Built on Base UI',
     },
     {
       description:
-        "Colors are named by intent — brand, neutral, error — and every component reads them through CSS variables you can override.",
+        'Colors are named by intent — brand, neutral, error — and every component reads them through CSS variables you can override.',
       icon: CubeIcon,
-      title: "Semantic design tokens",
+      title: 'Semantic design tokens',
     },
     {
       description:
-        "Six built-in palettes and light, dark, or system color schemes, switchable at runtime with a single attribute.",
+        'Six built-in palettes and light, dark, or system color schemes, switchable at runtime with a single attribute.',
       icon: PaletteIcon,
-      title: "Themeable by default",
+      title: 'Themeable by default',
     },
     {
       description:
-        "Compound components such as Dialog, Select, and Sidebar expose each part, so you control layout without forking the library.",
+        'Compound components such as Dialog, Select, and Sidebar expose each part, so you control layout without forking the library.',
       icon: FlowArrowIcon,
-      title: "Composable APIs",
+      title: 'Composable APIs',
     },
     {
       description:
-        "Every component and hook ships with type declarations, and variant props are typed unions you can autocomplete.",
+        'Every component and hook ships with type declarations, and variant props are typed unions you can autocomplete.',
       icon: TextAaIcon,
-      title: "TypeScript-first",
+      title: 'TypeScript-first',
     },
     {
       description:
-        "Fluid spacing and type scales adapt between mobile and desktop without breakpoint-specific overrides.",
+        'Fluid spacing and type scales adapt between mobile and desktop without breakpoint-specific overrides.',
       icon: DevicesIcon,
-      title: "Responsive tokens",
+      title: 'Responsive tokens',
     },
-  ];
+  ]
 
 function Showcase() {
   return (
@@ -117,7 +117,7 @@ function Showcase() {
         <Switch defaultChecked>Email alerts</Switch>
       </div>
     </div>
-  );
+  )
 }
 
 function Home() {
@@ -188,12 +188,12 @@ function Home() {
         </p>
         <Button
           nativeButton={false}
-          render={<Link to="/docs/overview/$slug" params={{ slug: "quick-start" }} />}
+          render={<Link to="/docs/overview/$slug" params={{ slug: 'quick-start' }} />}
         >
           Read the installation guide
           <ArrowRightIcon aria-hidden />
         </Button>
       </section>
     </div>
-  );
+  )
 }

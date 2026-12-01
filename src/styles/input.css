@@ -1,10 +1,10 @@
-@import "ixia-ui-react/styles";
-@import "ixia-ui-react/themes/hogarth";
-@import "ixia-ui-react/themes/mabel";
-@import "ixia-ui-react/themes/maculata";
-@import "ixia-ui-react/themes/monadelpha";
-@import "ixia-ui-react/themes/venus";
-@import "ixia-ui-react/themes/viridiflora";
+@import 'ixia-ui-react/styles';
+@import 'ixia-ui-react/themes/hogarth';
+@import 'ixia-ui-react/themes/mabel';
+@import 'ixia-ui-react/themes/maculata';
+@import 'ixia-ui-react/themes/monadelpha';
+@import 'ixia-ui-react/themes/venus';
+@import 'ixia-ui-react/themes/viridiflora';
 
 .shiki {
   font-family: var(--font-mono);

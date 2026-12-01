@@ -1,34 +1,34 @@
-import type { QueryClient } from "@tanstack/react-query";
+import type { QueryClient } from '@tanstack/react-query'
 import {
   HeadContent,
   ScriptOnce,
   Scripts,
   createRootRouteWithContext,
-} from "@tanstack/react-router";
-import { DrawerProvider } from "ixia-ui-react/drawer";
-import { ToastProvider } from "ixia-ui-react/toast";
+} from '@tanstack/react-router'
+import { DrawerProvider } from 'ixia-ui-react/drawer'
+import { ToastProvider } from 'ixia-ui-react/toast'
 
-import { Header } from "@/components/header";
+import { Header } from '@/components/header'
 import {
   ColorPaletteProvider,
   getColorPaletteScript,
   getInitialColorPalette,
-} from "@/features/color-palette/hooks/use-color-palette";
-import { HighlightTheme } from "@/features/highlight";
-import { ThemeProvider } from "@/hooks/use-theme";
-import { getLocale } from "@/paraglide/runtime";
+} from '@/features/color-palette/hooks/use-color-palette'
+import { HighlightTheme } from '@/features/highlight'
+import { ThemeProvider } from '@/hooks/use-theme'
+import { getLocale } from '@/paraglide/runtime'
 
-import appCss from "../styles/input.css?url";
+import appCss from '../styles/input.css?url'
 
 export interface MyRouterContext {
-  queryClient: QueryClient;
+  queryClient: QueryClient
 }
 
 // oxlint-disable-next-line sort-keys -- Router requires loader before head.
 export const Route = createRootRouteWithContext<MyRouterContext>()({
   beforeLoad: async () => {
-    if (typeof document !== "undefined") {
-      document.documentElement.setAttribute("lang", getLocale());
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('lang', getLocale())
     }
   },
 
@@ -37,32 +37,32 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     links: [
       {
         href: appCss,
-        rel: "stylesheet",
+        rel: 'stylesheet',
       },
     ],
     meta: [
       {
-        charSet: "utf8",
+        charSet: 'utf8',
       },
       {
-        content: "width=device-width, initial-scale=1",
-        name: "viewport",
+        content: 'width=device-width, initial-scale=1',
+        name: 'viewport',
       },
       {
-        title: "Ixia UI — React components for polished product interfaces",
+        title: 'Ixia UI — React components for polished product interfaces',
       },
       {
         content:
-          "Ixia UI is a TypeScript-first React component library built on Base UI and Tailwind CSS 4, with semantic design tokens, color palettes, and light and dark themes.",
-        name: "description",
+          'Ixia UI is a TypeScript-first React component library built on Base UI and Tailwind CSS 4, with semantic design tokens, color palettes, and light and dark themes.',
+        name: 'description',
       },
     ],
   }),
   shellComponent: RootDocument,
-});
+})
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const { colorPalette } = Route.useLoaderData();
+  const { colorPalette } = Route.useLoaderData()
 
   return (
     <html data-brand={colorPalette} lang={getLocale()} suppressHydrationWarning>
@@ -89,5 +89,5 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <Scripts />
       </body>
     </html>
-  );
+  )
 }

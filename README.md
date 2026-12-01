@@ -55,14 +55,14 @@ docs component map and router-aware links), and `DocsPageTableOfContents` (fixed
 positioning). Routes compose Content Page's parts directly:
 
 ```tsx
-import { ContentPage } from "@/features/content-page";
+import { ContentPage } from '@/features/content-page'
 import {
   DocsPageContent,
   DocsPageTableOfContents,
   docsPageLink,
-} from "@/features/docs/components/page";
+} from '@/features/docs/components/page'
 
-<ContentPage page={page} pages={pages} link={docsPageLink("/docs/components/$slug")}>
+;<ContentPage page={page} pages={pages} link={docsPageLink('/docs/components/$slug')}>
   <ContentPage.Header>
     <ContentPage.Header.Category />
     <ContentPage.Header.Heading>
@@ -79,7 +79,7 @@ import {
   </ContentPage.Header>
   <DocsPageContent code={page.mdx} />
   <DocsPageTableOfContents />
-</ContentPage>;
+</ContentPage>
 ```
 
 `link` keeps the layout router-agnostic: it returns the element Ixia's `Button` renders, here
