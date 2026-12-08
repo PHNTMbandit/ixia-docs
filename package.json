@@ -81,7 +81,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/browser-playwright": "catalog:",
     "commitizen": "^4.3.2",
-    "cz-conventional-changelog": "^3.3.0",
+    "cz-conventional-changelog": "^5.0.0",
     "jsdom": "^31.0.1",
     "oxlint-tailwindcss": "^1.17.2",
     "playwright": "^1.65.1",
