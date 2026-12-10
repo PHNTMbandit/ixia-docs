@@ -12,8 +12,6 @@ export function getRouter() {
       defaultPreload: 'intent',
       defaultPreloadStaleTime: 0,
       routeTree,
-      scrollRestoration: true,
-      scrollRestorationBehavior: 'instant',
     })
 
   setupRouterSsrQueryIntegration({ queryClient: context.queryClient, router })
