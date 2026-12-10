@@ -41,7 +41,7 @@
     "chroma-js": "3.3.0",
     "class-variance-authority": "^0.7.1",
     "github-slugger": "^2.0.0",
-    "ixia-ui-react": "2.9.0",
+    "ixia-ui-react": "2.10.0",
     "mdast-util-to-string": "^4.0.0",
     "nitro": "3.0.261103-rc",
     "react": "^19.3.1",
